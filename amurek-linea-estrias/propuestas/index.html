@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AMUREK · Tres propuestas de línea gráfica</title>
+<link rel="stylesheet" href="comun/base.css">
+<style>
+  body { background: var(--papel); color: var(--tinta); --acento: var(--profunda); }
+  .nav { --punto: var(--profunda); position: absolute; }
+  .cab { padding: clamp(150px, 24vh, 230px) var(--margen) clamp(56px, 9vh, 100px); display: grid; gap: 34px; }
+  .cab .titular { max-width: 12ch; }
+  .cab .bajada { max-width: 58ch; }
+  .ruta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px clamp(14px, 2.4vw, 40px); align-items: center; padding: clamp(48px, 8vh, 90px) var(--margen); border-top: 1px solid rgba(10, 10, 10, .14); }
+  .ruta__img { grid-column: 1 / 8; display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 800 / 468; background: #e9ece9; }
+  .ruta__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .8s cubic-bezier(.16, .84, .2, 1); }
+  .ruta__img:hover img { scale: 1.03; }
+  .ruta__txt { grid-column: 8 / 13; display: grid; gap: 20px; justify-items: start; }
+  .ruta:nth-of-type(even) .ruta__img { grid-column: 6 / 13; order: 2; }
+  .ruta:nth-of-type(even) .ruta__txt { grid-column: 1 / 6; }
+  .ruta dl { margin: 0; display: grid; gap: 8px; font-size: .94rem; }
+  .ruta dl div { display: grid; grid-template-columns: 62px 1fr; gap: 12px; }
+  .ruta dt { font-weight: 600; }
+  .ruta dd { margin: 0; color: #4d504f; }
+  .tono { display: flex; width: 100%; max-width: 420px; height: 34px; overflow: hidden; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .12); }
+  .tono i { display: block; height: 100%; }
+  .tono__n { margin: -8px 0 0; font-size: .82rem; color: #5d615f; }
+  .comun { background: var(--tinta); color: var(--papel); padding: clamp(80px, 13vh, 150px) var(--margen) 120px; --acento: var(--menta); }
+  .comun ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none; }
+  .comun li { padding-top: 20px; border-top: 1px solid rgba(245, 245, 243, .2); }
+  .comun b { display: block; margin-bottom: 10px; font: 600 1.2rem/1.2 var(--titular); }
+  .comun span { color: rgba(245, 245, 243, .68); }
+  @media (max-width: 900px) { .ruta__img, .ruta:nth-of-type(even) .ruta__img { grid-column: 1 / -1; order: 0; } .ruta__txt, .ruta:nth-of-type(even) .ruta__txt { grid-column: 1 / -1; } .comun ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="nav" data-tema="claro"><a class="nav__logo" href="./" data-logo></a><nav class="nav__enlaces"><a href="gota/">Gota</a><a href="estrias/">Estrías</a><a href="capas/">Capas</a></nav></header>
+
+<main>
+  <section class="cab" data-tema="claro">
+    <h1 class="titular">Tres maneras de ver una mente<span class="punto">.</span></h1>
+    <p class="bajada">Propuestas nuevas, con aire editorial. Cada una usa un solo recurso de cristal y lo repite en la carga, la portada, las secciones y el cierre, para que toda la web se lea como una misma marca.</p>
+  </section>
+
+  <section class="ruta" data-tema="claro">
+    <a class="ruta__img ver" href="gota/"><img src="miniaturas/gota.jpg" alt="Portada de la propuesta Gota: gotas de cristal sobre un titular grande"></a>
+    <div class="ruta__txt ver" style="--i:1">
+      <p class="rotulo">Propuesta 1</p>
+      <h2 class="titulo">Gota<span class="punto">.</span></h2>
+      <p class="bajada">El punto del logo se vuelve cristal líquido. Cada mente es una gota; cuando dos se tocan, se funden y aparece la idea.</p>
+      <dl><div><dt>WebGL</dt><dd>Gotas que refractan los titulares y se unen con el scroll y el cursor.</dd></div><div><dt>2D</dt><dd>Lente de aumento sobre el retrato y los servicios.</dd></div><div><dt>Tono</dt><dd>Claro, limpio, mucho aire.</dd></div></dl>
+      <div class="tono" role="img" aria-label="Proporción: papel 72, tinta 17, profunda 8, menta 3"><i style="width:72%;background:#F5F5F3"></i><i style="width:17%;background:#0A0A0A"></i><i style="width:8%;background:#0B5C45"></i><i style="width:3%;background:#74EDC0"></i></div>
+      <p class="tono__n">Papel · tinta · profunda · menta</p>
+      <a class="subrayado" href="gota/">Abrir Gota</a>
+    </div>
+  </section>
+
+  <section class="ruta" data-tema="claro">
+    <a class="ruta__img ver" href="estrias/"><img src="miniaturas/estrias.jpg" alt="Portada de la propuesta Estrías: un retrato detrás de vidrio acanalado"></a>
+    <div class="ruta__txt ver" style="--i:1">
+      <p class="rotulo">Propuesta 2</p>
+      <h2 class="titulo">Estrías<span class="punto">.</span></h2>
+      <p class="bajada">Vidrio acanalado sobre personas. Cada cabeza percibe con su propio patrón; donde se encuentran, la imagen se aclara.</p>
+      <dl><div><dt>WebGL</dt><dd>Retratos que cambian estría por estría y se abren donde miras.</dd></div><div><dt>2D</dt><dd>Lamas de cristal que se alinean en cada servicio.</dd></div><div><dt>Tono</dt><dd>Fotográfico, de revista, sereno.</dd></div></dl>
+      <div class="tono" role="img" aria-label="Proporción: tinta 50, papel 34, profunda 13, menta 3"><i style="width:50%;background:#0A0A0A"></i><i style="width:34%;background:#F5F5F3"></i><i style="width:13%;background:#0B5C45"></i><i style="width:3%;background:#74EDC0"></i></div>
+      <p class="tono__n">Tinta · papel · profunda · menta</p>
+      <a class="subrayado" href="estrias/">Abrir Estrías</a>
+    </div>
+  </section>
+
+  <section class="ruta" data-tema="claro">
+    <a class="ruta__img ver" href="capas/"><img src="miniaturas/capas.jpg" alt="Portada de la propuesta Capas: una lámina de vidrio con el dibujo de un cerebro"></a>
+    <div class="ruta__txt ver" style="--i:1">
+      <p class="rotulo">Propuesta 3</p>
+      <h2 class="titulo">Capas<span class="punto">.</span></h2>
+      <p class="bajada">Cortes de vidrio de una mente. Separados muestran patrones distintos; una señal los cruza y, alineados, forman la idea completa.</p>
+      <dl><div><dt>3D</dt><dd>Láminas grabadas que se abren, se conectan y se alinean.</dd></div><div><dt>2D</dt><dd>Curvas que se dibujan en la carga, los cortes y el cierre.</dd></div><div><dt>Tono</dt><dd>Calmo, de galería, preciso.</dd></div></dl>
+      <div class="tono" role="img" aria-label="Proporción: niebla 68, tinta 17, profunda 13, menta 2"><i style="width:68%;background:#E4EAE7"></i><i style="width:17%;background:#0A0A0A"></i><i style="width:13%;background:#0B5C45"></i><i style="width:2%;background:#74EDC0"></i></div>
+      <p class="tono__n">Niebla (tono derivado de la profunda) · tinta · profunda · menta</p>
+      <a class="subrayado" href="capas/">Abrir Capas</a>
+    </div>
+  </section>
+</main>
+
+<section class="comun" data-tema="oscuro">
+  <h2 class="titulo">Lo que se mantiene<span class="punto">.</span></h2>
+  <ul>
+    <li><b>El logo</b><span>Sin cambios. El punto toma menta sobre oscuro y profunda sobre claro.</span></li>
+    <li><b>La letra</b><span>Inter Tight para titulares grandes, Inter para leer.</span></li>
+    <li><b>El gesto</b><span>Titular con punto final en color y rótulos con punto redondo.</span></li>
+    <li><b>El material</b><span>Cristal en una sola forma por propuesta. El menta se usa con medida.</span></li>
+  </ul>
+</section>
+
+<script type="module">
+  import { montar } from './comun/base.js';
+  montar('tablero');
+</script>
+</body>
+</html>

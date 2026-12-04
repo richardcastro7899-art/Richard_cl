@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AMUREK · Propuesta 2 «Estrías»</title>
+<link rel="stylesheet" href="../comun/base.css">
+<link rel="stylesheet" href="estrias.css">
+</head>
+<body class="estrias">
+<div class="carga" id="carga" aria-hidden="true"><canvas></canvas></div>
+
+<header class="nav" data-tema="oscuro">
+  <a class="nav__logo" href="./" data-logo></a>
+  <nav class="nav__enlaces" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#lecturas">Cómo trabajamos</a><a href="#idea">Nosotros</a><a class="subrayado" href="#cierre">Hablemos</a></nav>
+</header>
+
+<main>
+  <section class="h" id="inicio" data-tema="oscuro">
+    <div class="h__fija">
+      <canvas class="h__cv" aria-label="Retratos vistos a través de un vidrio acanalado que se aclara"></canvas>
+      <h1 class="h__titulos">
+        <span class="h__t is-on">Nadie percibe<br>igual<span class="punto">.</span></span>
+        <span class="h__t">Cada mirada abre<br>un camino<span class="punto">.</span></span>
+        <span class="h__t">Ahí empieza<br>la idea<span class="punto">.</span></span>
+      </h1>
+      <p class="h__nota">Agencia creativa en Ecuador. Marca, video, contenido, campañas y web con un solo equipo.</p>
+      <ol class="h__pasos" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+    </div>
+  </section>
+
+  <section class="seccion idea" id="idea" data-tema="claro">
+    <p class="rotulo ver">Lo que creemos</p>
+    <p class="idea__texto">Una misma marca se ve distinta desde cada cabeza. Nuestro trabajo es encontrar el punto donde todas las miradas se conectan.</p>
+  </section>
+
+  <section class="seccion lecturas" id="lecturas" data-tema="oscuro">
+    <div class="lecturas__cab"><h2 class="titulo ver">Cuatro lecturas<br>de una idea<span class="punto">.</span></h2><p class="bajada ver" style="--i:1">Cada etapa mira tu proyecto con un patrón distinto. Pasa sobre cada una para verla con claridad.</p></div>
+    <div class="lecturas__caja">
+      <canvas class="lecturas__cv" aria-hidden="true"></canvas>
+      <ol class="lecturas__lista">
+        <li tabindex="0"><div class="lecturas__marco" data-foto="puffer"></div><h3 class="subtitulo">Pensamos tu idea.</h3><p>Entendemos tu negocio, tu público y lo que quieres lograr.</p></li>
+        <li tabindex="0"><div class="lecturas__marco" data-foto="knit"></div><h3 class="subtitulo">La conectamos.</h3><p>Ordenamos todo y definimos la idea central que guía el trabajo.</p></li>
+        <li tabindex="0"><div class="lecturas__marco" data-foto="n-ice"></div><h3 class="subtitulo">Le damos forma.</h3><p>Diseñamos, producimos y desarrollamos, con avances en cada etapa.</p></li>
+        <li tabindex="0"><div class="lecturas__marco" data-foto="n-sport"></div><h3 class="subtitulo">Y la lanzamos.</h3><p>Publicamos, medimos lo que funciona y te lo entregamos listo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion serv" id="servicios" data-tema="claro">
+    <h2 class="titulo ver">Un solo equipo<span class="punto">.</span></h2>
+    <ul class="serv__lista">
+      <li tabindex="0" data-foto="woman-final"><h3>Branding</h3><p>Identidad, voz y sistema visual que se reconocen y se recuerdan.</p></li>
+      <li tabindex="0" data-foto="showreel"><h3>Audiovisual</h3><p>Video, fotografía y animación para que tu marca se vea y se sienta.</p></li>
+      <li tabindex="0" data-foto="knit"><h3>Redes y contenido</h3><p>Contenido, diseño y comunidad con una misma voz.</p></li>
+      <li tabindex="0" data-foto="w-man1"><h3>Marketing digital</h3><p>Campañas que conectan con tu público, medidas para invertir mejor.</p></li>
+      <li tabindex="0" data-foto="w-dsadas"><h3>Web y software</h3><p>Sitios, tiendas y software a la medida: rápidos y claros.</p></li>
+    </ul>
+    <div class="lamas" aria-hidden="true"></div>
+  </section>
+
+  <section class="cierre" id="cierre" data-tema="oscuro">
+    <canvas class="cierre__cv" aria-hidden="true"></canvas>
+    <h2 class="solo-lectores">Hablemos.</h2>
+    <div class="cierre__pie"><p class="bajada">Cuéntanos cómo lo ves tú. Respondemos en un día hábil con los siguientes pasos.</p><a class="subrayado" href="mailto:hola@amurek.com">hola@amurek.com</a></div>
+  </section>
+</main>
+
+<footer class="pie" data-tema="oscuro">
+  <p class="pie__frase">Donde tu idea encuentra forma<span class="punto">.</span></p>
+  <div class="pie__cols">
+    <div><b>Servicios</b><span>Branding</span><span>Audiovisual</span><span>Redes y contenido</span></div>
+    <div><b>Más</b><span>Marketing digital</span><span>Web y software</span></div>
+    <div><b>Contacto</b><a href="mailto:hola@amurek.com">hola@amurek.com</a><span>Ecuador</span></div>
+    <div><b>Redes</b><span>Instagram</span><span>TikTok</span><span>Behance</span></div>
+  </div>
+</footer>
+<script type="module" src="estrias.js"></script>
+</body>
+</html>

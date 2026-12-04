@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AMUREK · Propuesta 3 «Capas»</title>
+<link rel="stylesheet" href="../comun/base.css">
+<link rel="stylesheet" href="capas.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body class="capas">
+<div class="carga" id="carga" aria-hidden="true"><canvas></canvas></div>
+
+<header class="nav" data-tema="claro">
+  <a class="nav__logo" href="./" data-logo></a>
+  <nav class="nav__enlaces" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#cortes">Cómo trabajamos</a><a href="#inicio">Nosotros</a><a class="subrayado" href="#cierre">Hablemos</a></nav>
+</header>
+
+<main>
+  <section class="h" id="inicio" data-tema="claro">
+    <div class="h__fija">
+      <canvas class="h__cv" aria-label="Láminas de vidrio grabadas que se separan y vuelven a alinearse hasta formar una mente"></canvas>
+      <div class="h__textos">
+        <div class="h__t is-on"><h1 class="titulo">Pensar tiene<br>capas<span class="punto">.</span></h1><p class="bajada">Agencia creativa en Ecuador. Desliza para abrirlas.</p></div>
+        <div class="h__t"><h2 class="titulo">Cada una, un<br>patrón distinto<span class="punto">.</span></h2><p class="bajada">Ninguna cabeza ordena las cosas igual. Ahí está la riqueza.</p></div>
+        <div class="h__t"><h2 class="titulo">Algo cruza de<br>una a otra<span class="punto">.</span></h2><p class="bajada">Una señal que pasa por todas: la idea que las conecta.</p></div>
+        <div class="h__t"><h2 class="titulo">Alineadas, son<br>una idea<span class="punto">.</span></h2><p class="bajada">Escuchamos, conectamos, damos forma y lanzamos.</p><a class="subrayado" href="#cortes">Ver cómo trabajamos</a></div>
+      </div>
+      <div class="h__marcas" aria-hidden="true"><p>Escuchamos</p><p>Conectamos</p><p>Damos forma</p><p>Lanzamos</p></div>
+    </div>
+  </section>
+
+  <section class="seccion cortes" id="cortes" data-tema="claro">
+    <div class="cortes__cab"><h2 class="titulo ver">Cuatro cortes de<br>un mismo proyecto<span class="punto">.</span></h2><p class="bajada ver" style="--i:1">Cada etapa dibuja una parte. Pasa sobre una para ver cómo se completa.</p></div>
+    <ol class="cortes__lista">
+      <li class="ver" tabindex="0"><canvas></canvas><h3 class="subtitulo">Pensamos tu idea.</h3><p>Una conversación para entender tu negocio y lo que quieres lograr.</p></li>
+      <li class="ver" style="--i:1" tabindex="0"><canvas></canvas><h3 class="subtitulo">La conectamos.</h3><p>Ordenamos la información y definimos la idea central.</p></li>
+      <li class="ver" style="--i:2" tabindex="0"><canvas></canvas><h3 class="subtitulo">Le damos forma.</h3><p>Diseñamos, producimos y desarrollamos, contigo.</p></li>
+      <li class="ver" style="--i:3" tabindex="0"><canvas></canvas><h3 class="subtitulo">Y la lanzamos.</h3><p>Publicamos, medimos y te entregamos todo listo.</p></li>
+    </ol>
+  </section>
+
+  <section class="seccion serv" id="servicios" data-tema="claro">
+    <div class="serv__fila">
+      <div class="serv__cab"><h2 class="titulo">Un solo<br>equipo<span class="punto">.</span></h2><p class="bajada">Cinco especialidades superpuestas, como una sola cabeza.</p></div>
+      <ol class="serv__pila">
+        <li style="--n:0"><figure><img src="../comun/fotos/woman-final.webp" alt="" loading="lazy"></figure><div><h3>Branding</h3><p>Identidad, voz y sistema visual que se reconocen y se recuerdan.</p></div></li>
+        <li style="--n:1"><figure><img src="../comun/fotos/showreel.webp" alt="" loading="lazy"></figure><div><h3>Audiovisual</h3><p>Video, fotografía y animación para que tu marca se vea y se sienta.</p></div></li>
+        <li style="--n:2"><figure><img src="../comun/fotos/knit.webp" alt="" loading="lazy"></figure><div><h3>Redes y contenido</h3><p>Contenido, diseño y comunidad con una misma voz.</p></div></li>
+        <li style="--n:3"><figure><img src="../comun/fotos/puffer.webp" alt="" loading="lazy"></figure><div><h3>Marketing digital</h3><p>Campañas que conectan con tu público, medidas para invertir mejor.</p></div></li>
+        <li style="--n:4"><figure><img src="../comun/fotos/w-dsadas.webp" alt="" loading="lazy"></figure><div><h3>Web y software</h3><p>Sitios, tiendas y software a la medida: rápidos y claros.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cierre" id="cierre" data-tema="oscuro">
+    <canvas class="cierre__cv" aria-hidden="true"></canvas>
+    <div class="cierre__txt"><h2 class="titular">Hablemos<span class="punto">.</span></h2><p class="bajada">Trae lo que tienes en la cabeza, aunque esté desordenado. Respondemos en un día hábil.</p><a class="subrayado" href="mailto:hola@amurek.com">hola@amurek.com</a></div>
+  </section>
+</main>
+
+<footer class="pie" data-tema="oscuro">
+  <p class="pie__frase">Donde tu idea encuentra forma<span class="punto">.</span></p>
+  <div class="pie__cols">
+    <div><b>Servicios</b><span>Branding</span><span>Audiovisual</span><span>Redes y contenido</span></div>
+    <div><b>Más</b><span>Marketing digital</span><span>Web y software</span></div>
+    <div><b>Contacto</b><a href="mailto:hola@amurek.com">hola@amurek.com</a><span>Ecuador</span></div>
+    <div><b>Redes</b><span>Instagram</span><span>TikTok</span><span>Behance</span></div>
+  </div>
+</footer>
+<script type="module" src="capas.js"></script>
+</body>
+</html>
