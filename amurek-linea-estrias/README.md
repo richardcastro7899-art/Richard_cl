@@ -11,10 +11,11 @@ propuestas, las exploraciones, la versión actual del inicio y los materiales de
 | --- | --- |
 | [`web-estrias/`](web-estrias/) | **Versión actual** del inicio (tercera ronda sobre Estrías). Dentro, `_version-1/` y `_version-2/` guardan las rondas anteriores |
 | [`propuestas/`](propuestas/) | Las **tres propuestas**: Gota, Estrías y Capas |
+| [`exploraciones/0-hilo-masa-y-vacio/`](exploraciones/0-hilo-masa-y-vacio/) | Punto de partida, de la sesión anterior: «hilo, masa y vacío» |
 | [`exploraciones/1-piezas/`](exploraciones/1-piezas/) | Primera exploración: piezas que conectan |
 | [`exploraciones/2-hilo/`](exploraciones/2-hilo/) | Segunda: el hilo (solo carga y entrada) |
 | [`exploraciones/3-sinapsis-de-cristal/`](exploraciones/3-sinapsis-de-cristal/) | Tercera: sinapsis de cristal |
-| [`materiales/`](materiales/) | Paleta, capturas de observaciones y capturas de la versión actual |
+| [`materiales/`](materiales/) | Paleta, capturas y las [imágenes y videos de referencia](materiales/referencias/) |
 
 ## Cómo verlo en tu computadora
 
@@ -24,6 +25,7 @@ Se necesita [Node.js](https://nodejs.org). Entra a la carpeta que quieras ver y 
 | --- | --- | --- |
 | `web-estrias` | `node serve.mjs 5270` | http://localhost:5270 |
 | `propuestas` | `node serve.mjs 5260` | http://localhost:5260 |
+| `exploraciones/0-hilo-masa-y-vacio` | `node serve.mjs 5220` | http://localhost:5220 |
 | `exploraciones/1-piezas` | `node serve.mjs 5230` | http://localhost:5230 |
 | `exploraciones/2-hilo` | `node serve.mjs 5240` | http://localhost:5240 |
 | `exploraciones/3-sinapsis-de-cristal` | `node serve.mjs 5250` | http://localhost:5250 |
@@ -195,15 +197,24 @@ Los cortes de sierra que hubo que corregir en las estrías:
 - [Awwwards, sitio del año 2024](https://www.awwwards.com/annual-awards-2024/site-of-the-year) y [caso Igloo Inc](https://awwwards.com/igloo-inc-case-study.html)
 - [Fichas de Truchet](https://en.wikipedia.com/wiki/Truchet_tile)
 
-### Archivos de referencia que no están en el repositorio
+### Imágenes y videos de referencia
 
-El repositorio es público y estos archivos son de terceros, así que siguen solo en la computadora:
+**Son de terceros** y algunas imágenes llevan marca de agua. Están solo como referencia de trabajo:
+no usarlas en la web ni en piezas publicadas sin tener la licencia.
 
-- Videos: `389859_medium.mp4`, `312139_medium.mp4`, `359787_medium.mp4`, `378375_medium.mp4`,
-  `27669-365224683_medium.mp4` y `63331-506377495_medium.mp4` (este muestra autos en una calle y no se usó).
-- Cuatro imágenes de vidrio, algunas con marca de agua de bancos de imágenes: una torsión azul
-  iridiscente, una cinta azul y dorada sobre fondo oscuro, dos aros oscuros con reflejos de colores
-  y una cinta transparente lila sobre fondo claro.
+| Video | Peso y nota |
+| --- | --- |
+| [`389859_medium.mp4`](materiales/referencias/videos/389859_medium.mp4) | 12 MB |
+| [`312139_medium.mp4`](materiales/referencias/videos/312139_medium.mp4) | 3 MB |
+| [`359787_medium.mp4`](materiales/referencias/videos/359787_medium.mp4) | 31 MB |
+| [`378375_medium.mp4`](materiales/referencias/videos/378375_medium.mp4) | 6 MB |
+| [`27669-365224683_medium.mp4`](materiales/referencias/videos/27669-365224683_medium.mp4) | 7 MB |
+| [`63331-506377495_medium.mp4`](materiales/referencias/videos/63331-506377495_medium.mp4) | 7 MB. Autos en una calle: no se usó |
+
+| | |
+| --- | --- |
+| ![Torsión azul](materiales/referencias/imagenes/1-torsion-azul-iridiscente.webp) | ![Cinta azul y dorada](materiales/referencias/imagenes/2-cinta-azul-y-dorada.png) |
+| ![Aros con reflejos](materiales/referencias/imagenes/3-aros-con-reflejos.png) | ![Cinta lila](materiales/referencias/imagenes/4-cinta-transparente-lila.png) |
 
 ## Archivos de la versión actual (`web-estrias/assets/est/`)
 
@@ -286,3 +297,7 @@ Los pedidos tal como se enviaron. Muchos son dictados por voz: «giro», «geo»
 ### 10. Subir todo al repositorio
 
 > Ahora, mira, quiero que me subas todo esto al repositorio de Richard. Además, quiero que crees un punto MD con todas las instrucciones o las cosas que hemos estado hablando aquí en esta sesión y todos los materiales o cosas que sirvan, por ejemplo, el tema de las tres propuestas que tú me hiciste antes de empezar a trabajar. También quiero que lo subas al repositorio. Eso también quisiera que lo subas. Entonces, súbeme eso, porfa.
+
+### 11. Subir también imágenes y videos
+
+> A ver, necesito que subas todo, hasta las imágenes y videos. Todo, todo. Porque eso nadie lo va a publicar, solamente para trabajarlo y que tenga un modo. Así que súbelo. El repositorio ahí mismo, por favor.
