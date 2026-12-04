@@ -1,15 +1,18 @@
 # AMUREK · línea gráfica «el punto y el cristal»
 
 Todo lo trabajado en la sesión del 3 y 4 de diciembre de 2026: instrucciones, decisiones, las tres
-propuestas, las exploraciones, la versión actual del inicio y los materiales de referencia.
+propuestas, las exploraciones, las versiones del inicio y los materiales de referencia.
 
-**Estado:** nada de esto está publicado. amurek.com sigue igual.
+**Estado:** el trabajo actual está en `web-claro/`: **Cristal claro** gustó (`v1.html`) y la ronda
+siguiente, **red neuronal de vidrio** (`index.html`), está en trabajo. El detalle está en
+[`web-claro/README.md`](web-claro/README.md). La línea Estrías se descartó. Nada de esto está publicado y amurek.com sigue igual.
 
 ## Qué hay en esta carpeta
 
 | Carpeta | Qué es |
 | --- | --- |
-| [`web-estrias/`](web-estrias/) | **Versión actual** del inicio (tercera ronda sobre Estrías). Dentro, `_version-1/` y `_version-2/` guardan las rondas anteriores |
+| [`web-claro/`](web-claro/) | **Propuesta actual**: solo el home, «Cristal claro» |
+| [`web-estrias/`](web-estrias/) | Línea Estrías, descartada. En la raíz está la cuarta ronda; `_version-1/`, `_version-2/` y `_version-3/` guardan las anteriores |
 | [`propuestas/`](propuestas/) | Las **tres propuestas**: Gota, Estrías y Capas |
 | [`exploraciones/0-hilo-masa-y-vacio/`](exploraciones/0-hilo-masa-y-vacio/) | Punto de partida, de la sesión anterior: «hilo, masa y vacío» |
 | [`exploraciones/1-piezas/`](exploraciones/1-piezas/) | Primera exploración: piezas que conectan |
@@ -23,6 +26,7 @@ Se necesita [Node.js](https://nodejs.org). Entra a la carpeta que quieras ver y 
 
 | Carpeta | Comando | Dirección |
 | --- | --- | --- |
+| `web-claro` | `node serve.mjs 5280` | http://localhost:5280 |
 | `web-estrias` | `node serve.mjs 5270` | http://localhost:5270 |
 | `propuestas` | `node serve.mjs 5260` | http://localhost:5260 |
 | `exploraciones/0-hilo-masa-y-vacio` | `node serve.mjs 5220` | http://localhost:5220 |
@@ -30,7 +34,7 @@ Se necesita [Node.js](https://nodejs.org). Entra a la carpeta que quieras ver y 
 | `exploraciones/2-hilo` | `node serve.mjs 5240` | http://localhost:5240 |
 | `exploraciones/3-sinapsis-de-cristal` | `node serve.mjs 5250` | http://localhost:5250 |
 
-En la versión actual, `?intro` repite la carga y la entrada, y `?sin` va directo a la portada.
+En `web-estrias`, `?intro` repite la carga y la entrada, y `?sin` va directo a la portada.
 
 ## Marca
 
@@ -53,7 +57,8 @@ En la versión actual, `?intro` repite la carga y la entrada, y `?sin` va direct
 Ideas que conectan: personas, mentes neurodivergentes, conexiones neuronales. **Sin ser literal.**
 Es una **agencia creativa**: editorial, elegante y atractiva, sin exagerar.
 Referencia principal: [nk.studio](https://nk.studio).
-Material de la línea: **vidrio acanalado (estrías)**.
+Material de la línea: **vidrio liso y claro**, una sola pieza con borde biselado. El vidrio acanalado
+(estrías) quedó descartado.
 
 ## Instrucciones y preferencias
 
@@ -89,14 +94,28 @@ Material de la línea: **vidrio acanalado (estrías)**.
 - Cortes de sierra en las estrías.
 - Punto o canica negra en el cierre.
 - Imágenes de distintos tamaños o escalonadas.
+- Filtro de imagen encendido, y también dejar las fotos con sus colores originales.
+- Un círculo de fondo detrás de las opiniones.
+- Fondos en movimiento detrás de los titulares.
+- La línea de estrías completa: «luce muy rara, sobrecargada y sin coherencia visual».
 
 ### Forma de trabajo
 - Preferible entregar antes y recibir correcciones a hacer repasos largos.
 - No publicar sin que se pida. La web publicada no se modifica desde este trabajo.
 
-## Estado actual, sección por sección
+## Propuesta actual: Cristal claro
 
-| Sección | Lo que se pidió | Cómo está |
+Parte de la portada publicada en amurek.com y usa un solo recurso de vidrio, repetido de la portada
+al cierre. Prioriza el aire y una idea por pantalla. La descripción completa, las capturas y lo que
+se comprobó están en [`web-claro/README.md`](web-claro/README.md).
+
+![Portada de Cristal claro](web-claro/capturas/1-portada.jpg)
+
+La pantalla de carga y la entrada inmersiva se harán cuando el home esté aprobado.
+
+## Historial: Estrías, tercera ronda, sección por sección
+
+| Sección | Lo que se pidió | Cómo estaba |
 | --- | --- | --- |
 | Carga | Gusta el punto que aparece al centro. Mejorar cómo aparecen las letras y alinearla con el resto | El punto viaja a su sitio, el logo se revela por columnas como las estrías y la pantalla sale como persiana |
 | Entrada con scroll | Gusta la transición desde el punto. Presentarla de otra forma | Ventana de láminas que giran con tres retratos: «Nadie percibe igual», «Cada mirada abre un camino», «Ahí empieza la idea». Luego forman la escultura de la portada. Se puede saltar |
@@ -112,7 +131,7 @@ Material de la línea: **vidrio acanalado (estrías)**.
 | Planes | Gustan | Tarjetas iguales |
 | Cierre y pie | Como la web original, con cristal y sin punto negro | Texto y lista sobre menta, ola vista a través de estrías y pie con «amurek» grande |
 
-### Capturas de la versión actual
+### Capturas de la tercera ronda
 
 | Entrada | Portada |
 | --- | --- |
@@ -175,7 +194,9 @@ alineados, forman la idea completa.
 | 4 | Propuestas nuevas, editoriales, como NK Studio | **Gota, Estrías y Capas** | Elige Estrías |
 | 5 | Cuidar cortes de sierra, que los trabajos se vean y usar el punto como firma | **Estrías**, primera versión del inicio | La dirección gusta bastante |
 | 6 | Letras de la carga, portada, imágenes, color, showreel, proyectos, servicios, opiniones y proceso | Segunda ronda | La portada no convence |
-| 7 | Portada editorial, nueva entrada, líneas de fondo, filtro tenue, proyectos rápidos, proceso y cierre | **Tercera ronda (actual)** | Pendiente de revisión |
+| 7 | Portada editorial, nueva entrada, líneas de fondo, filtro tenue, proyectos rápidos, proceso y cierre | **Tercera ronda** | Se aleja del vidrio; se siente cargada |
+| 8 | Más cristal, una sola línea, fondos quietos, portada desde la publicada, servicios con imagen, opiniones sin círculo y nueva carga e inmersiva | **Cuarta ronda**: un solo vidrio acanalado en toda la web | Rechazada: rara, sobrecargada y sin coherencia |
+| 9 | Otra propuesta, solo el home, con estética de agencia creativa y buscando en la red | **Cristal claro** | Pendiente de revisión |
 
 ### Observaciones con captura
 
@@ -216,38 +237,22 @@ no usarlas en la web ni en piezas publicadas sin tener la licencia.
 | ![Torsión azul](materiales/referencias/imagenes/1-torsion-azul-iridiscente.webp) | ![Cinta azul y dorada](materiales/referencias/imagenes/2-cinta-azul-y-dorada.png) |
 | ![Aros con reflejos](materiales/referencias/imagenes/3-aros-con-reflejos.png) | ![Cinta lila](materiales/referencias/imagenes/4-cinta-transparente-lila.png) |
 
-## Archivos de la versión actual (`web-estrias/assets/est/`)
-
-| Archivo | Qué hace |
-| --- | --- |
-| `laminas.js` | Láminas de vidrio en 3D (entrada y portada) |
-| `intro.js` | Entrada inmersiva y portada |
-| `cristal.js` | Vidrio menta acanalado en 3D (servicios y proceso) |
-| `lineas.js` | Líneas de vidrio detrás de titulares claros (`data-lineas`) |
-| `ola.js` | Ola del cierre |
-| `escenas.js` | Proyectos, servicios y proceso |
-| `motor.js` | Vidrio acanalado en WebGL2 (carga y planes) |
-| `carga.js` | Pantalla de carga |
-| `marca.js` | Logo (trazos sin modificar) |
-| `inicio.js` | Resto del inicio |
-| `estrias.css` | Estilos |
-| `lente.js` | Ya no se usa |
-
 ## Pendiente
 
-- Revisar la tercera ronda.
+- Revisar la propuesta Cristal claro.
+- Pantalla de carga y entrada inmersiva en la misma línea, cuando el home esté aprobado.
 - Aplicar la línea a las demás páginas, que conservan el diseño anterior.
 - El inicio nuevo no usa `main.js`: faltan el aviso de cookies, la analítica y «Preferencias de cookies».
+- Dar botón de pausa a los videos de fondo.
 - Quitar `noindex` de `index.html` antes de publicar.
 - Reemplazar fotos, videos, opiniones, cifras y nombres de referencia, y revisar licencias.
-- Probar en teléfonos reales, Safari y Firefox, y medir la fluidez en un equipo sin tarjeta gráfica dedicada.
-- Se revisó en escritorio y en móvil simulado.
+- Probar en teléfonos reales, Safari y Firefox, y pasar axe, Lighthouse y un lector de pantalla.
 
 ## Para retomar el trabajo en otra sesión
 
 1. Leer este documento completo, incluidos los mensajes originales de abajo.
-2. Trabajar sobre `web-estrias/`.
-3. Mantener la línea: estrías, punto menta, tipografía y logo sin cambios.
+2. Trabajar sobre `web-claro/`.
+3. Mantener la línea: vidrio liso y claro, punto menta, tipografía y logo sin cambios, y mucho aire.
 4. No publicar ni tocar la web publicada sin que se pida.
 
 ## Anexo: mensajes originales
@@ -301,3 +306,15 @@ Los pedidos tal como se enviaron. Muchos son dictados por voz: «giro», «geo»
 ### 11. Subir también imágenes y videos
 
 > A ver, necesito que subas todo, hasta las imágenes y videos. Todo, todo. Porque eso nadie lo va a publicar, solamente para trabajarlo y que tenga un modo. Así que súbelo. El repositorio ahí mismo, por favor.
+
+### 12. Cuarta ronda de observaciones
+
+> Siento que te estas alejando mucho del tema de los cristales o del glass o del vidrio. siento que ya se esta alejando de la opcion de la propuesta que me hiciste elegir de esas 3 propuesta. lee el .md para que entiendas. ademas el backgorund que va de fondo en los titulos debe ser estatico y no en movimiento. cambiame el hero, te dije que tomes como punto inicial el que ya se habia creado en la pagina oficial de amurek.com, ademas los filtros de las imagenes no se nota mucho el filtro que se usa. trata que no luzca tan encendido pero tampoco que se note el color de las imagenes. se debe crear una sola linea grafica, que todo sea coherente asi como nk.studio , trata de analiza a nk y ver como ellos llevan su linea grafica, puedes buscar en referencia de otras web de agencias creativa, referencia visuales, video, imagenes, texturas. que tengan el concepto de cristales o glass, o todo lo que tu estas trabajando de vidrio. que se sienta que todo es una misma linea grafica. que la párte donde se presenta los servicios en vez de presentar esa forma, puedes hacer que la forma ayude a transicionar y presentar la imagen del servicio para que sea mejor en poder ver de que trata el servicio, busca que la forma hecha por webgl, animacion 2d o 3d, se adapte y se integre como un recurso, no que luzca separado en esa seccion. puedes mejorar esa seccion. en los comentarios de clientes no me gusta que este ese circulo de fondo en el background. siento que actualmente la web sale mucho de la estetica elegante que se estaba creando y se siento muy cargada. trata de que luzca como vidrio o glass, actualmente eso no luce asi. puedes usar webgl, animacion 2d y animacion 3d donde consideres. asi mismo dame otra propuesta que se alinea con la linea grafica para la pantalla de carga y la parte inmersiva. antes de hacer todo esto quiero que descargues e instales todas las skills necesarias que necesites para dar el mejor acabado y trabajo web que puedes hacer
+
+> ya instale los pluguins es necesario crear una sesion nueva para que los uses. usalos todos
+
+> tu puedes abrir una sesion nueva y continuar con lo que te pedi, usando todo todo los plugins y skills que necesitas para este trabajo?
+
+### 13. Descartar Estrías y pedir otra propuesta
+
+> No me gusta como quedo la web, luce muy rara sobrecargada y sin coherencia visual. no me gusta esa linea grafica. dame otra propuesta que se alinee a todo lo que yo queria que vaya con la estetica de una agencia creativa. dame solo el home para ver como queda. busca en red

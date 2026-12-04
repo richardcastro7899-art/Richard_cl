@@ -1,4 +1,11 @@
-# AMUREK · inicio «el punto y el cristal» (4 dic 2026, tercera ronda)
+# AMUREK · inicio «el punto y el cristal» (4 dic 2026, línea Estrías)
+
+> **Línea descartada.** La cuarta ronda, que es la que está en esta carpeta, se rechazó: «luce muy
+> rara, sobrecargada y sin coherencia visual». La propuesta nueva está en [`../web-claro/`](../web-claro/).
+>
+> La tercera ronda quedó en `_version-3/`. En `assets/est/`, los archivos `carga.js`, `intro.js`,
+> `laminas.js`, `lineas.js`, `ola.js` y `lente.js` son restos de rondas anteriores que ya no se usan.
+> El texto de abajo describe la tercera ronda.
 
 Copia de la web publicada con **pantalla de carga, parte inmersiva e inicio nuevos**.
 No está publicada. La carpeta publicada (`amurek-v3-publicar`) no se tocó.

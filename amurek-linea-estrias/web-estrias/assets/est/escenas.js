@@ -1,4 +1,4 @@
-/* AMUREK · escenas de cristal: vitrina de proyectos, mapa del equipo y proceso */
+/* AMUREK · escenas: vitrina de proyectos y proceso */
 import { cristal } from './cristal.js';
 import { $, $$, lim, mezcla, entre, eio, quieto, animar, puntero } from './base.js';
 
@@ -18,15 +18,21 @@ export function vitrina() {
     figs.forEach((f, n) => { f.classList.remove('entra'); f.classList.toggle('is-antes', n === antes); f.classList.toggle('is-on', n === i); });
     void figs[i].offsetWidth; figs[i].classList.add('entra');
     hoja.classList.remove('pasa'); void hoja.offsetWidth; hoja.classList.add('pasa');
-    tabs.forEach((b, n) => b.setAttribute('aria-selected', n === i));
+    tabs.forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
     escena.setAttribute('aria-label', `Ver el proyecto ${tabs[i].querySelector('b').textContent}`);
     video();
     reloj = setTimeout(() => { figs.forEach((f) => f.classList.remove('is-antes', 'entra')); video(); }, 560);
   }
   tabs.forEach((b, n) => {
+    b.tabIndex = n ? -1 : 0;
     b.addEventListener('click', () => ir(n));
     b.addEventListener('pointerenter', (ev) => ev.pointerType === 'mouse' && ir(n));
     b.addEventListener('focus', () => ir(n));
+    b.addEventListener('keydown', (ev) => {
+      const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+      const meta = paso ? (n + paso + tabs.length) % tabs.length : ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 : -1;
+      if (meta >= 0) { ev.preventDefault(); tabs[meta].focus(); }
+    });
   });
   /* deslizar con el dedo sobre la obra */
   let x0 = null;
@@ -48,47 +54,6 @@ export function vitrina() {
 
 const giraY = ([x, y, z, r], a) => [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a), r];
 const giraX = ([x, y, z, r], a) => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a), r];
-
-/* ---------- servicios: un solo equipo, cinco disciplinas conectadas a tu idea ---------- */
-export function equipoUnido() {
-  const filas = $$('.serv__lista > li'), mapa = $('.serv__mapa'), cv = $('canvas', mapa), nodos = $$('.serv__nodo', mapa);
-  let sel = 0, giro = Math.PI / 2, toque = 0;
-  const peso = filas.map((_, i) => (i ? 0 : 1));
-  const elegir = (k) => {
-    sel = k; toque = performance.now();
-    filas.forEach((li, i) => { li.classList.toggle('is-on', i === k); li.querySelector('button').setAttribute('aria-expanded', i === k); });
-    nodos.slice(1).forEach((n, i) => n.classList.toggle('is-on', i === k));
-  };
-  filas.forEach((li, i) => li.querySelector('button').addEventListener('click', () => elegir(i)));
-  nodos.slice(1).forEach((n, i) => n.addEventListener('click', () => elegir(i)));
-  const C = cristal(cv); if (!C) return mapa.classList.add('sin-gl');
-  animar(mapa, (t, dt) => {
-    const paso = Math.PI * 2 / 5, quiere = Math.PI / 2 - sel * paso;
-    let falta = Math.atan2(Math.sin(quiere - giro), Math.cos(quiere - giro));
-    giro += falta * Math.min(1, dt * (quieto ? 99 : 2.6));
-    const caja = cv.getBoundingClientRect(), dentro = puntero.activo && puntero.x > caja.left && puntero.x < caja.right && puntero.y > caja.top && puntero.y < caja.bottom;
-    const mx = dentro ? (puntero.x - caja.left) / caja.width - .5 : 0, my = dentro ? (puntero.y - caja.top) / caja.height - .5 : 0;
-    const vaiven = quieto ? 0 : Math.sin(t * .42) * .1, incl = .56 + my * .26;
-    peso.forEach((v, i) => (peso[i] = v + ((i === sel ? 1 : 0) - v) * Math.min(1, dt * 4)));
-    const nucleo = [0, .14 + (quieto ? 0 : Math.sin(t * .9) * .018), 0, .35];
-    const cinco = peso.map((p, i) => {
-      const a = giro + i * paso + vaiven + mx * .5, R = 1.22;
-      return giraX([Math.cos(a) * R, quieto ? 0 : Math.sin(t * .8 + i * 1.9) * .05, Math.sin(a) * R, .16 + p * .1], incl);
-    });
-    /* el impulso: una gota que viaja de la idea a la disciplina elegida */
-    const gota = (f) => { const k = quieto ? .5 : (t * .46 + f) % 1, a = nucleo, b = cinco[sel]; return [mezcla(a[0], b[0], k), mezcla(a[1], b[1], k), mezcla(a[2], b[2], k), .125 * Math.sin(Math.PI * k) * peso[sel]]; };
-    const bolas = [nucleo, ...cinco, gota(0), gota(.5)];
-    const ligas = [...peso.map((p, i) => [0, i + 1, .02 + p * .03]), ...peso.map((_, i) => [i + 1, (i + 1) % 5 + 1, .008])];
-    const alto = caja.height, escala = Math.min(.64, caja.width / alto * .58);
-    C.pintar({ bolas, ligas, k: .2, escala, t, dt });
-    nodos.forEach((n, i) => {
-      const b = bolas[i], [px, py, s] = C.proyecta(b, escala), bajo = b[3] * s * escala * alto / 2;
-      n.style.translate = `${px.toFixed(1)}px ${(i ? py + bajo + 10 : py - bajo - 40).toFixed(1)}px`;
-      n.style.opacity = i ? mezcla(.45, 1, lim((b[2] + 1.1) / 2.2)) : 1;
-      n.style.zIndex = Math.round(b[2] * 10) + 20;
-    });
-  });
-}
 
 /* ---------- proceso: una sola pieza de cristal que cambia de forma con cada etapa ---------- */
 const PARES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 3], [0, 5], [2, 6], [1, 4]];

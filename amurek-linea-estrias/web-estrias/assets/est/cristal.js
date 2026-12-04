@@ -1,15 +1,15 @@
 /* =========================================================
-   AMUREK · vidrio menta en 3D (WebGL2)
+   AMUREK · vidrio claro en 3D (WebGL2)
    Ocho esferas, las conexiones entre ellas y tres aros se funden en una sola
-   pieza de cristal acanalado, delante de la misma pared de estrías del resto de
-   la web. El material sirve para el equipo (servicios) y el proceso.
+   pieza de cristal transparente, delante de la misma lámina de estrías del
+   resto de la web. Es la forma que cambia en el proceso.
    ========================================================= */
 const VERT = `#version 300 es
 in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
 
 const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 uRes, uCen;
+uniform vec2 uRes;
 uniform vec4 uB[8], uA[3];
 uniform vec3 uL[12];
 uniform float uK, uEsc, uRadio, uPaso;
@@ -38,28 +38,29 @@ vec3 normal(vec3 p){
   const vec2 e = vec2(1., -1.) * .0035;
   return normalize(e.xyy * mapa(p + e.xyy) + e.yyx * mapa(p + e.yyx) + e.yxy * mapa(p + e.yxy) + e.xxx * mapa(p + e.xxx));
 }
+float cuad(float x){ return x * x; }
+/* la luz que hay detrás de la lámina: dos franjas inclinadas, quietas */
+vec3 luces(vec2 q){
+  float a = dot(q - vec2(.12, .04), vec2(.83, .56)), b = dot(q + vec2(.5, .1), vec2(.9, .43));
+  vec3 c = TINTA + PROF * (.62 * exp(-a * a * 5.5) + .3 * exp(-b * b * 22.));
+  return c + CLARO * (.3 * exp(-cuad((a - .05) * 9.)) + .17 * exp(-cuad((b + .02) * 15.)));
+}
 /* fondo: la pared de estrías de toda la web. Cada estría es una lente que corta
    la luz de atrás en una tira nítida; todo vuelve a tinta antes del borde */
 vec3 fondo(vec2 u, float asp){
   float lejos = 1. - smoothstep(.56, .99, max(abs(u.x) / asp, abs(u.y)));
   float x = u.x / uPaso, f = fract(x) - .5;
-  vec2 q = vec2((floor(x) + .5 - f * 1.5) * uPaso, u.y) - uCen;
-  float halo = exp(-dot(q, q) * 2.4);
-  float disco = 1. - smoothstep(.6, .78, length(q));
-  vec3 c = TINTA;
-  c += mix(PROF, MENTA, halo * halo) * (halo * .2 + disco * .085) * lejos;
-  c += CLARO * exp(-pow((f - .37) * 22., 2.)) * (.024 + halo * .13 + disco * .05) * lejos;
-  c += CLARO * exp(-pow((f + .41) * 30., 2.)) * (.008 + halo * .035) * lejos;
-  c *= 1. - .46 * smoothstep(.34, .5, abs(f)) * lejos;
-  return c;
+  vec2 q = vec2((floor(x) + .5 + f * 1.7 - sin(f * 6.2831853) * .12) * uPaso, u.y);
+  vec3 c = luces(q);
+  c *= 1. - .34 * smoothstep(.28, .5, abs(f));
+  c += CLARO * (exp(-cuad((f - .34) * 18.)) * .06 + exp(-cuad((f + .44) * 40.)) * .07);
+  return mix(TINTA, c, lejos);
 }
-/* el estudio que se refleja y se ve a través del cristal: cajas de luz y estrías */
+/* el estudio que se refleja en el cristal: cajas de luz sobre un cuarto oscuro */
 vec3 estudio(vec3 d){
-  vec3 c = mix(vec3(.015, .09, .065), MENTA * .8, smoothstep(-.75, .85, d.y + d.x * .25));
-  c += vec3(.92, 1., .96) * (exp(-pow((d.x - .62) * 8., 2.)) * .85 + exp(-pow((d.x + .74) * 13., 2.)) * .5);
-  c += vec3(1.) * exp(-pow((d.y - .78) * 7., 2.)) * .55;
-  float f = fract(d.x * 5.2 + .12) - .5;
-  c *= .8 + .34 * smoothstep(.34, .02, abs(f));
+  vec3 c = mix(vec3(.012, .04, .031), vec3(.3, .46, .4), smoothstep(-.6, .95, d.y + d.x * .22));
+  c += vec3(.94, 1., .97) * (exp(-cuad((d.x - .6) * 9.)) * 1.05 + exp(-cuad((d.x + .72) * 15.)) * .7);
+  c += vec3(1.) * exp(-cuad((d.y - .8) * 8.)) * .8;
   return c;
 }
 vec3 cristal(vec3 p, vec3 rd, vec2 u){
@@ -68,23 +69,25 @@ vec3 cristal(vec3 p, vec3 rd, vec2 u){
   for (int i = 0; i < 20; i++) { float d = -mapa(p + dentro * t); if (d < .004) break; t += max(d, .035); }
   grosor = t;
   vec3 q = p + dentro * t, n2 = -normal(q);
-  /* la piel va acanalada: las mismas estrías, ahora talladas en la pieza */
+  /* la piel va apenas acanalada: las mismas estrías, talladas en la pieza */
   float f = fract(p.x * 6.4 + .5) - .5;
-  vec3 canal = vec3(sin(f * 3.14159) * .52, 0., 0.), ne = normalize(n + canal);
-  dentro = refract(rd, ne, 1. / 1.42);
-  vec3 sale = refract(dentro, normalize(n2 - canal * .6), 1.42);
+  vec3 canal = vec3(sin(f * 3.14159) * .3, 0., 0.), ne = normalize(n + canal);
+  dentro = refract(rd, ne, 1. / 1.46);
+  vec3 sale = refract(dentro, normalize(n2 - canal * .5), 1.46);
   if (dot(sale, sale) < .01) sale = reflect(dentro, n2);
-  vec3 tinte = exp(-grosor * vec3(1.55, .3, .62));
-  vec3 pasa = estudio(sale) * tinte + MENTA * (1. - exp(-grosor * .7)) * .34;
-  pasa += fondo(u + sale.xy * .34, 1.6) * .6;
+  /* vidrio claro: deja ver la pared, torcida y con el color separado */
+  vec3 tinte = exp(-grosor * vec3(.36, .06, .13));
+  vec2 d = sale.xy * .62;
+  vec3 pasa = vec3(fondo(u + d * 1.08, 1.6).r, fondo(u + d, 1.6).g, fondo(u + d * .92, 1.6).b) * 1.7;
+  pasa = (pasa + estudio(sale) * .17 + CLARO * .018) * tinte;
   float cara = clamp(dot(n, -rd), 0., 1.);
-  float fr = .045 + .955 * pow(1. - clamp(dot(ne, -rd), 0., 1.), 4.);
-  vec3 c = mix(pasa, estudio(reflect(rd, ne)) * 1.15, fr);
-  vec3 L = normalize(vec3(-.5, .75, .55));
-  c += pow(max(dot(reflect(rd, ne), L), 0.), 55.) * .9;
-  c += MENTA * pow(1. - cara, 2.2) * .28;
-  c *= 1. - .34 * smoothstep(.36, .5, abs(f));
-  c += CLARO * exp(-pow((f - .3) * 19., 2.)) * (.1 + .2 * cara);
+  float fr = .035 + .965 * pow(1. - clamp(dot(ne, -rd), 0., 1.), 3.4);
+  vec3 reflejo = reflect(rd, ne), c = mix(pasa, estudio(reflejo) * 1.12, fr);
+  c += pow(max(dot(reflejo, normalize(vec3(-.5, .72, .56))), 0.), 110.) * 1.15;
+  c += pow(max(dot(reflejo, normalize(vec3(.74, .12, .66))), 0.), 240.) * .8;
+  c += CLARO * pow(1. - cara, 5.) * .5;
+  c += CLARO * exp(-cuad((f - .31) * 22.)) * (.035 + .07 * cara);
+  c *= 1. - .16 * smoothstep(.38, .5, abs(f));
   return c;
 }
 void main(){
@@ -118,7 +121,7 @@ export function cristal(lienzo) {
   g.useProgram(pr);
   const buf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
   const a = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
-  const u = {}; ['uRes', 'uCen', 'uB', 'uA', 'uL', 'uK', 'uEsc', 'uRadio', 'uPaso'].forEach((n) => (u[n] = g.getUniformLocation(pr, ['uB', 'uA', 'uL'].includes(n) ? `${n}[0]` : n)));
+  const u = {}; ['uRes', 'uB', 'uA', 'uL', 'uK', 'uEsc', 'uRadio', 'uPaso'].forEach((n) => (u[n] = g.getUniformLocation(pr, ['uB', 'uA', 'uL'].includes(n) ? `${n}[0]` : n)));
   const B = new Float32Array(32), A = new Float32Array(12), L = new Float32Array(36);
   let calidad = 1.3, lentos = 0;
 
@@ -138,7 +141,7 @@ export function cristal(lienzo) {
       g.uniform4fv(u.uB, B); g.uniform4fv(u.uA, A); g.uniform3fv(u.uL, L);
       /* la estría mide lo mismo que en la página, en cualquier pantalla */
       const paso = (r.width < 520 ? 30 : 46) * 2 / Math.max(1, r.height);
-      g.uniform2f(u.uRes, w, h); g.uniform2f(u.uCen, Math.sin(t * .23) * .16, .04 + Math.cos(t * .19) * .08); g.uniform1f(u.uK, Math.max(.02, k)); g.uniform1f(u.uEsc, escala); g.uniform1f(u.uRadio, radio + k * .5 + .05); g.uniform1f(u.uPaso, paso);
+      g.uniform2f(u.uRes, w, h); g.uniform1f(u.uK, Math.max(.02, k)); g.uniform1f(u.uEsc, escala); g.uniform1f(u.uRadio, radio + k * .5 + .05); g.uniform1f(u.uPaso, paso);
       g.drawArrays(g.TRIANGLES, 0, 3);
     },
     /* dónde cae un punto del espacio sobre el lienzo, en fracciones de ancho y alto */
