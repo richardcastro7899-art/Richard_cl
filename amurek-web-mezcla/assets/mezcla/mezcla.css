@@ -1,10 +1,11 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 11)
+   AMUREK · mezcla · línea «Neurona» (ronda 12)
    1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta profunda #0B5C45.
    2. El concepto: la idea como una chispa que enciende la actividad del cerebro. Un solo fondo animado, el «mapa de
-      actividad» (fondos.js, WebGL: curvas de nivel finísimas), cuenta la chispa en las secciones oscuras: nace en la
-      entrada, rodea el video de «Ideas en movimiento», sigue la atención en servicios y se junta en la chispa del
-      cierre. La marca de agua es un fragmento del mismo mapa a tinta. Las secciones alternan tinta y papel:
+      actividad» (fondos.js, WebGL: curvas de nivel finísimas), cuenta la chispa: nace en la entrada y forma el
+      isotipo, rodea el video de «Ideas en movimiento», sigue la atención en servicios, cuenta el proceso (chispa →
+      ideas que se unen → isotipo → crecimiento), sigue el plan elegido y, en el cierre, la menta se deshace en
+      líneas de grabado hacia el footer. La marca de agua son tres arcos finos en la esquina. Las secciones alternan tinta y papel:
       portada · qué hacemos · video y reels · proyectos y cifras · servicios · equipo · proceso · clientes ·
       planes · preguntas · cierre y footer.
    3. Un solo sistema editorial (ronda 10), el mismo en cada sección:
@@ -12,7 +13,8 @@
       · título grande que termina en el punto de la marca (menta sobre tinta, menta profunda sobre papel);
       · el párrafo a la derecha, en la misma columna; listas con líneas finas, sin tarjetas;
       · un botón (rectángulo y punto) para la acción principal; lo secundario es un enlace subrayado con flecha.
-   4. Las imágenes llevan el filtro de la marca, suave (duotono tinta → menta al 38 %); el color se enciende al elegir.
+   4. Las imágenes llevan el filtro de la marca (ronda 12, tipo nk): duotono tinta → menta al 62 % sobre la foto casi
+      sin color (saturación al 15 %); el color se enciende al elegir.
    5. Un solo radio (--mz-r) para imágenes y 6 px para botones. Nada vivo detrás de texto sin un claro para leer.
    ========================================================= */
 
@@ -71,10 +73,12 @@ html.ad #faq .mz-cab__k { margin-bottom: calc(18px - 1.2rem); }
 .mz-reel { position: relative; background: var(--mz-tinta); color: var(--mz-papel); }
 .js .mz-reel { height: 250vh; }
 .mz-reel__fija { position: sticky; top: 0; display: grid; place-content: center; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
-.mz-reel__t { position: relative; z-index: 1; margin: 0; font: 600 clamp(3rem, min(10.4vw, 19vh), 12rem)/1.02 var(--f-display); letter-spacing: -.05em; text-align: center; }
+/* ronda 12: la frase se abre en dos y el video queda justo en el centro de la pantalla, entre «Ideas en» y «movimiento.» */
+.mz-reel__t { position: relative; z-index: 1; margin: 0; font: 600 clamp(3rem, min(10vw, 17vh), 11.5rem)/1.02 var(--f-display); letter-spacing: -.05em; text-align: center; }
 .mz-reel__l { display: block; white-space: nowrap; }
 .mz-reel__w { display: inline-block; }
-.mz-reel__hueco { display: inline-block; width: 1.72em; height: .74em; margin-left: .04em; }
+.mz-reel__hueco { display: block; width: 2.7em; height: 1.52em; margin: .16em auto; }
+@media (max-width: 700px) { .mz-reel__t { font-size: 14.5vw; } .mz-reel__hueco { width: 4.3em; height: 2.42em; margin-block: .22em; } }
 .mz-reel__v { position: absolute; z-index: 2; left: 3.4%; top: 12%; width: 93.2%; height: 82%; padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: #000; color: var(--mz-papel); cursor: pointer; }
 .mz-reel__v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mz-reel__v:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: 4px; }
@@ -107,6 +111,9 @@ html.ad #faq .mz-cab__k { margin-bottom: calc(18px - 1.2rem); }
 .mz-proc__marcas li.is-on { color: var(--mz-papel); }
 .mz-proc__marcas li.is-on::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--mz-menta); }
 .mz-proc .center { margin-top: clamp(8px, 2vw, 24px); }
+/* ronda 12: los rótulos de la última etapa (el dibujo es el mapa en WebGL) */
+.mz-proc__rot { position: absolute; z-index: 1; font: 500 .7rem/1 var(--f-mono, "Roboto Mono", monospace); letter-spacing: .06em; text-transform: uppercase; color: rgba(245, 245, 243, .5); opacity: 0; pointer-events: none; white-space: nowrap; }
+.mz-proc__rot.is-der { translate: -100% 0; }
 @media (max-width: 880px) {
   .mz-proc__cuerpo { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mz-proc__escena { order: -1; z-index: 2; top: 58px; height: 42vh; min-height: 290px; margin-inline: calc(var(--gut) * -1); background: var(--mz-tinta); box-shadow: 0 14px 16px 2px var(--mz-tinta); }
@@ -115,6 +122,9 @@ html.ad #faq .mz-cab__k { margin-bottom: calc(18px - 1.2rem); }
   .mz-proc__pasos { padding-bottom: 22vh; }
   .mz-proc__pasos > li { min-height: 46vh; }
   .mz-proc__pasos h3 { font-size: clamp(2rem, 9vw, 3rem); }
+  /* en el teléfono las etapas que no están activas casi se apagan: así se lee la que corresponde al dibujo */
+  .mz-proc__pasos h3, .mz-proc__pasos .ad-dot { color: rgba(245, 245, 243, .24); }
+  .mz-proc__pasos h3 + p { color: rgba(245, 245, 243, .3); }
 }
 
 /* =========================================================
@@ -310,9 +320,11 @@ html.ad #planes.mz-pl .mz-cab__p { color: rgba(245, 245, 243, .74); }
   .mz-pl__it:hover::before { scale: 1 1; }
   .mz-pl__it:hover .mz-pl__t::after { color: var(--mz-menta); }
 }
-html.ad :is(#planes, #cta) .btn--light { border-color: var(--mz-papel); background: var(--mz-papel); color: var(--mz-tinta); }
-html.ad :is(#planes, #cta) .btn--light .dot { background: var(--mz-profunda); opacity: 1; }
-html.ad :is(#planes, #cta) .btn--light:hover { background: #FFFFFF; }
+html.ad #planes .btn--light { border-color: var(--mz-papel); background: var(--mz-papel); color: var(--mz-tinta); }
+html.ad #planes .btn--light .dot { background: var(--mz-profunda); opacity: 1; }
+html.ad #planes .btn--light:hover { background: #FFFFFF; }
+/* ronda 12: el fondo de Planes, el mapa más quieto con un foco por plan (fondos.js, WebGL) */
+.mz-pl__gl { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 .mz-pl__meet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: clamp(26px, 3vw, 40px); --mz-l: var(--mz-menta); }
 .mz-pl__meet p { max-width: 62ch; margin: 0; line-height: 1.55; color: rgba(245, 245, 243, .7); }
 .mz-pl__meet b { font-weight: 600; color: var(--mz-papel); }
@@ -341,18 +353,24 @@ html.ad #faq .faq3__card p span { color: #4A4A48; }
 html.ad #foot .foot7__fld { border-radius: 8px; }
 html.ad #foot .foot7__fld .btn { border-radius: 5px; }
 
-/* ---------- cierre (ronda 11): sobre tinta, que sigue sin corte en el footer; la lista lleva el punto de la marca ---------- */
-html.ad #cta { background: var(--mz-papel); color: var(--mz-papel); }
-html.ad #cta .cta3__panel { background: var(--mz-tinta); }
-html.ad #cta .cta3__in .h1 { color: var(--mz-papel); }
-html.ad #cta .cta3__in > p { color: rgba(245, 245, 243, .74); }
-html.ad #cta .ad-cta-dot { color: var(--mz-menta); }
-html.ad #cta .cta3__list li { color: rgba(245, 245, 243, .86); }
-html.ad #cta .cta3__list i { width: 6px; height: 6px; border-radius: 50%; background: var(--mz-menta); }
-
-/* ---------- cierre · las curvas del mapa se juntan en la chispa y bajan al footer (fondos.js, WebGL) ---------- */
+/* ---------- cierre (ronda 12): la menta de la marca detrás del texto, que se deshace en líneas de grabado hasta la
+   tinta del footer (fondos.js, WebGL). Texto en tinta sobre menta; el botón principal, lleno en tinta.
+   Sin WebGL (o antes de que se pinte) el panel es menta lisa, para que el texto siempre se lea. ---------- */
+html.ad #cta { background: var(--mz-tinta); color: var(--mz-tinta); }
+html.ad #cta .cta3__panel { background: var(--mz-menta); }
+html.ad #cta.con-gl .cta3__panel { background: var(--mz-tinta); }
+html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(var(--mz-menta) 0 68%, var(--mz-tinta) 68%); }
+html.ad #cta .cta3__in .h1 { color: var(--mz-tinta); }
+html.ad #cta .cta3__in > p { color: rgba(10, 10, 10, .78); }
+html.ad #cta .ad-cta-dot { color: var(--mz-profunda); }
+html.ad #cta .cta3__list li { color: rgba(10, 10, 10, .86); }
+html.ad #cta .cta3__list i { width: 6px; height: 6px; border-radius: 50%; background: var(--mz-profunda); }
+html.ad #cta .cta3__btn { border-color: var(--mz-tinta); background: var(--mz-tinta); color: var(--mz-papel); }
+html.ad #cta .cta3__btn .dot { background: var(--mz-menta); opacity: 1; }
+html.ad #cta .cta3__btn:hover { background: #1F1F1F; }
+html.ad #cta .cta3__btn:focus-visible { outline: 2px solid var(--mz-tinta); outline-offset: 4px; }
 html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-@media (max-width: 700px) { html.ad #cta .cta3__panel { padding-bottom: 220px; } }
+@media (max-width: 700px) { html.ad #cta .cta3__panel { padding-bottom: 240px; } }
 
 /* =========================================================
    ENTRADA INMERSIVA · un recorrido de cinco pasos con el mapa de actividad; la última pantalla invita a entrar

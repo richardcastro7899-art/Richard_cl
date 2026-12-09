@@ -1,17 +1,19 @@
 /* =========================================================
-   AMUREK · entrada inmersiva · «el mapa de actividad» (ronda 11; antes, la neurona)
+   AMUREK · entrada inmersiva · «el mapa de actividad» (ronda 11; más viva en la ronda 12)
    No es una carga: es un recorrido corto que invita a entrar. Cada gesto (rueda, deslizar, flechas o un toque)
    avanza un paso y el mapa (fondos.js, el mismo de Servicios) cambia con él:
      0 «Todo empieza con una chispa.»            negro y un solo punto menta, con sus primeras curvas
-     1 «Una idea se conecta con otra…»            las curvas se abren como ondas; aparece otra idea y se unen
-     2 «…y encuentra a las personas correctas.»   aparecen más ideas en el mapa y sus curvas se conectan
-     3 «Así nace una marca que se recuerda.»      todas se juntan en una sola, más grande y tranquila
-     4 «Tu idea puede ser la siguiente.»          la invitación: un gesto más (o el botón) y se entra
-   Al entrar, el mapa se abre hacia la chispa y se desvanece sobre la portada. Se puede volver atrás.
-   Una vez por sesión (?intro la fuerza).
+     1 «Una idea se conecta con otra…»            las curvas se abren como ondas; aparece otra idea, se unen y un
+                                                  pulso menta recorre la unión
+     2 «…y encuentra a las personas correctas.»   aparecen más ideas y un pulso va de la chispa a cada una
+     3 «Así nace una marca que se recuerda.»      las curvas toman la forma exacta del isotipo de AMUREK y la chispa
+                                                  crece hasta ser su punto
+     4 «Tu idea puede ser la siguiente.»          el isotipo se suelta en ondas; un gesto más (o el botón) y se entra
+   Al entrar, las curvas pasan por delante con un destello menta y se abre la portada. Se puede volver atrás.
+   En escritorio el cursor atrae apenas las curvas. Una vez por sesión (?intro la fuerza).
    ========================================================= */
 import { $, quieto } from './base.js';
-import { entrada } from './fondos.js?v=6';
+import { entrada } from './fondos.js?v=12';
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 
@@ -50,14 +52,15 @@ function montar() {
   const OTRAS = [c(.25, .63, .8, .12), c(.8, .2, .7, .1), c(.85, .66, .6, .1), c(.13, .19, .55, .09), c(.6, .09, .5, .08)];
   const ESTADOS = [
     { rev: .07, ruido: .2, centros: [c(SX, SY, .9, .16), cero, cero, cero, cero, cero] },
-    { rev: .55, ruido: .28, onda: 1, centros: [c(SX, SY, 1, .16), OTRAS[0], cero, cero, cero, cero] },
-    { rev: 1.6, ruido: .34, onda: 1, centros: [c(SX, SY, 1, .16), ...OTRAS] },
-    { rev: 1.6, ruido: .28, centros: [c(SX, SY, 1.7, .22), cero, cero, cero, cero, cero] },
+    { rev: .55, ruido: .28, onda: 1, puentes: [1], centros: [c(SX, SY, 1, .16), OTRAS[0], cero, cero, cero, cero] },
+    { rev: 1.6, ruido: .34, onda: 1, puentes: [2, 3, 4, 5, 1], centros: [c(SX, SY, 1, .16), ...OTRAS] },
+    { rev: 1.6, ruido: .26, onda: 1, iso: 1, centros: [c(SX, SY, 1.5, .2), cero, cero, cero, cero, cero] },
     { rev: 1.6, ruido: .24, late: 1, centros: [c(SX, SY, 1.25, .19), cero, cero, cero, cero, cero] },
   ];
   if (n) { n.u.chispa.y = SY; n.u.centros.forEach((cc) => { cc.y = SY; }); n.u.rev = 0; }
   const aplicar = (e, dur) => {
-    G.to(n.u, { rev: e.rev, ruido: e.ruido, duration: dur, ease: 'power2.inOut', overwrite: 'auto' });
+    G.to(n.u, { rev: e.rev, ruido: e.ruido, iso: e.iso || 0, duration: e.iso ? dur * 1.25 : dur, ease: 'power2.inOut', overwrite: 'auto' });
+    (e.puentes || []).forEach((j, q) => G.fromTo(n.u.puentes[j], { k: 0 }, { k: 1.4, duration: 1.5, delay: .55 + q * .16, ease: 'power1.inOut', overwrite: 'auto' }));
     e.centros.forEach((cc, i) => G.to(n.u.centros[i], { ...cc, duration: dur, delay: i ? .12 + i * .08 : 0, ease: 'power2.inOut', overwrite: 'auto' }));
     G.to(n.u.chispa, { a: 1, late: e.late || 0, duration: 1.2, ease: 'power2.out', overwrite: 'auto' });
     if (e.onda) G.fromTo(n.u.onda, { r: 0, f: .9 }, { r: 1.1, f: 0, duration: 2.6, ease: 'power1.out', overwrite: 'auto' });
@@ -89,7 +92,8 @@ function montar() {
     const tl = G.timeline();
     if (n) {
       G.fromTo(n.u.onda, { r: 0, f: 1 }, { r: 1.2, f: 0, duration: 1.6, ease: 'power1.out', overwrite: 'auto' });
-      tl.to(n.u, { zoom: 7, duration: 1.7, ease: 'power2.in' }, 0)
+      tl.to(n.u, { zoom: 7, iso: 0, duration: 1.7, ease: 'power2.in' }, 0)
+        .to(n.u, { destello: 1, duration: .7, ease: 'power2.out' }, .1)
         .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .8)
         .to(n.u.chispa, { a: 0, duration: .5, ease: 'power1.in' }, 1.05);
     }

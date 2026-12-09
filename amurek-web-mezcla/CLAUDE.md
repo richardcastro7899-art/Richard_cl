@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 11 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 12 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -29,7 +29,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiarla.
 - **Un solo fondo animado: el «mapa de actividad»** (ronda 11, a pedido del usuario: le gusta el de Servicios y siente que hace juego con el humo de la portada).
-  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada, rodea el video de «Ideas en movimiento», sigue la atención en Servicios y se junta en la chispa del cierre. La marca de agua es un fragmento del mismo mapa a tinta.
+  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada y forma el isotipo, rodea el video de «Ideas en movimiento», sigue la atención en Servicios, cuenta las cuatro etapas del Proceso y sigue el plan elegido en Planes. En el cierre, la misma idea en líneas de grabado: la menta se deshace hacia el footer (ronda 12).
+  - La marca de agua son tres arcos finos en la esquina (ronda 12, aprobada por el usuario): son tres curvas del mismo mapa vistas de cerca, no otro estilo.
   - Cada sección le da un comportamiento distinto. Las secciones claras quedan sin fondo animado.
   - Ya no se dibuja la neurona literal (`neurona.js` quedó sin uso). No volver a mezclar otros estilos de fondo: neuronas, «esporas», arcos o anillos.
   - En la ronda 8 el usuario se molestó por repetir la neurona y las esporas de sección en sección.
@@ -68,7 +69,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - El isotipo aparece en «Le damos forma».
 - **Ronda 8** (correcciones del usuario → solución):
   - **Marca de agua** muy invasiva → neurona a tinta estilo Ramón y Cajal, en la esquina, cortada por el borde y quieta.
-  - **Filtro** de imágenes → más suave (38 %).
+  - **Filtro** de imágenes → más suave (38 %). (En la ronda 12 el usuario pidió lo contrario, tipo nk.studio: ver abajo.)
   - **Proyectos:** le gusta que cambie al bajar, pero no la línea al visor → la imagen crece como neurona desde una marca menta en el borde del visor.
   - **Servicios:** que resalten → fondo liso y separadores como axones con impulso (WebGL).
   - **Cifras:** la red era exagerada → conteo y una espiga (potencial de acción).
@@ -101,6 +102,16 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - Alternancia tinta y papel: Equipo antes de Proceso, Planes en tinta con las filas de Servicios, espacio completo en cada sección y una línea fina entre el video y Reels.
   - Investigación y fuentes en `INVESTIGACION-ronda11.md`.
 
+- **Ronda 12** (pedido: mejoras con investigación previa; el usuario aprobó todas las recomendaciones):
+  - **Entrada:** curvas más visibles y en menta cerca de las ideas; un pulso menta recorre cada unión; en «Así nace una marca» el mapa forma **el isotipo exacto** (distancia con signo del trazado, en `fondos.js`); destello menta al entrar; las curvas se acercan apenas al cursor.
+  - **Ideas en movimiento:** el video exactamente al centro: «Ideas en» / video / «movimiento.».
+  - **Marca de agua:** más pequeña y editorial: tres arcos finos en la esquina.
+  - **Proceso:** rehecho con el mismo mapa (WebGL): chispa → ideas que se unen → isotipo exacto → cresta que sube. En el teléfono, el dibujo y su texto coinciden.
+  - **Planes:** fondo tenue del mapa con un foco por plan; claros detrás de los textos.
+  - **Cierre:** panel menta que se deshace en líneas de grabado hacia la tinta del footer (el grosor de la línea es el tono).
+  - **Filtro de imágenes** (pedido expreso, con una captura de nk.studio): más intenso y casi sin color: duotono tinta → menta al 62 % sobre la foto con saturación al 15 %. El visor usa la misma fórmula.
+  - Investigación y fuentes en `INVESTIGACION-ronda12.md`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -110,7 +121,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
   - `inmersion.js`: la entrada.
   - `visor.js`: el visor de proyectos.
-  - `fondos.js`: el mapa de actividad en sus cuatro usos (entrada, video, servicios y cierre).
+  - `fondos.js`: el mapa de actividad en sus usos (entrada con el isotipo, video, servicios, proceso, planes y el grabado menta del cierre). Trae la distancia exacta al isotipo (`iso()`) para dibujarlo con curvas.
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.
