@@ -1,87 +1,111 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 8)
-   El concepto: la idea como una neurona que se enciende. Cada sección lo cuenta de otra manera, sin repetir:
-   - marca de agua: una neurona piramidal dibujada a tinta, al estilo de las láminas de Ramón y Cajal, que sale
-     de la esquina superior derecha y queda cortada por el borde (quieta, muy tenue)
+   AMUREK · mezcla · línea «Neurona» (ronda 9)
+   El concepto: la idea como una chispa/neurona que se enciende. Cada sección lo cuenta de otra manera, sin repetir:
+   - marca de agua: una neurona a tinta reducida a líneas finas y el punto de la marca, en la esquina; se dibuja una vez
    - showreel «Ideas en movimiento»: la neurona (neurona.js, WebGL) se enciende detrás del video
    - reels: cinta continua; solo se reproduce la pieza del centro
-   - proyectos: índice con visor (visor.js, WebGL): el proyecto nuevo crece en el visor como una neurona,
-     desde el punto del borde que mira al proyecto elegido
-   - servicios: filas iguales; las líneas entre ellas son axones con mielina (fondos.js, WebGL) y en el servicio
-     elegido el impulso salta de nodo en nodo
-   - cifras: un potencial de acción (una sola espiga) se dibuja bajo cada número mientras cuenta
-   - proceso: 2D, 64 puntos: idea (neurona) → red → el isotipo exacto en construcción → crecimiento
-   - planes: trazos de electroencefalograma que un barrido escribe despacio (fondos.js, WebGL)
-   - cierre: el paso al footer hecho de fibras que suben, como un grabado en líneas (fondos.js, WebGL)
+   - proyectos: índice con visor (visor.js, WebGL): «cortina de luz», la imagen nueva entra con un borde orgánico
+     suave y un zoom muy leve, en el sentido del scroll
+   - servicios: filas iguales sobre un «mapa de actividad» (fondos.js, WebGL): curvas de nivel que se juntan donde
+     está la atención
+   - cifras: contador mecánico, línea fina que se dibuja y la chispa al terminar
+   - proceso: 2D, 64 puntos: idea (neurona) → red → el isotipo exacto en construcción → crecimiento (gráfica limpia)
+   - planes: editorial, sin fondo animado (es donde se decide: lectura primero)
+   - cierre: «la chispa vuelve» (fondos.js, WebGL): el arco menta baja al footer y suelta anillos finísimos
    ========================================================= */
-import { $, $$, lim, mezcla, entre, eio, quieto, tacto, avance, animar, alVer, NS } from './base.js';
+import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
 import { neurona } from './neurona.js?v=4';
-import { visor } from './visor.js?v=2';
-import { axones, ritmo, fibras } from './fondos.js?v=2';
+import { visor } from './visor.js?v=3';
+import { actividad, chispa } from './fondos.js?v=3';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
 const conNeurona = (cv, ini) => { try { return neurona(cv, ini); } catch (e) { console.error(e); return null; } };
 
 /* ---------------------------------------------------------
-   MARCA DE AGUA · una neurona piramidal a tinta (como las láminas de Ramón y Cajal): el cuerpo en la esquina
-   superior derecha, cortado por el borde; la dendrita apical entra en la sección con unas pocas ramas.
-   Solo líneas, en menta profunda muy tenue. Quieta.
+   MARCA DE AGUA · una neurona a tinta reducida a lo esencial (ronda 9): solo líneas de un mismo grosor fino,
+   pocas ramas largas, y donde las ramas se juntan, el punto de la marca (sin cuerpo relleno). Sale de la
+   esquina superior derecha, cortada por el borde. Se dibuja una sola vez al entrar en la sección y queda quieta.
    --------------------------------------------------------- */
-function cajal(ctx, w, R) {
-  const r = azar(41);
-  ctx.strokeStyle = ctx.fillStyle = 'rgba(11,92,69,.2)';
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const trazo = (x, y, x2, y2, mx, my, a) => { ctx.lineWidth = a; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke(); };
-  const rama = (x, y, ang, len, ancho, nivel) => {
-    const dobla = (r() - .5) * .5;
-    const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
-    trazo(x, y, ex, ey, x + Math.cos(ang + dobla) * len * .55, y + Math.sin(ang + dobla) * len * .55, ancho);
-    if (nivel <= 0) return;
-    const abre = .3 + r() * .32, k = Math.max(.55, ancho * .66);
-    rama(ex, ey, ang - abre, len * (.58 + r() * .2), k, nivel - 1);
-    if (r() < .8) rama(ex, ey, ang + abre, len * (.58 + r() * .2), k, nivel - 1);
+function trazosCajal(w, R) {
+  const r = azar(23), trazos = [];
+  const sx = w - R * .2, sy = R * .1;
+  const curva = (x, y, x2, y2, mx, my, d0) => {
+    const pts = [];
+    let d = d0, px = x, py = y;
+    for (let i = 0; i <= 14; i++) {
+      const u = i / 14, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
+      const qx = a * x + b * mx + c * x2, qy = a * y + b * my + c * y2;
+      d += Math.hypot(qx - px, qy - py); pts.push([qx, qy, d]); px = qx; py = qy;
+    }
+    trazos.push(pts); return d;
   };
-  const sx = w - R * .16, sy = R * .08, ap = Math.PI * .7;
-  /* dendrita apical: entra en diagonal, se afina y abre un penacho al final */
-  let x = sx, y = sy, ang = ap, ancho = 2.2;
-  for (let i = 0; i < 6; i++) {
-    ang += (r() - .5) * .14;
-    const l = R * .13, nx = x + Math.cos(ang) * l, ny = y + Math.sin(ang) * l;
-    trazo(x, y, nx, ny, (x + nx) / 2, (y + ny) / 2, ancho);
-    if (i === 1 || i === 3) rama(nx, ny, ang + (i === 1 ? .95 : -.95), R * (.1 + r() * .04), ancho * .55, 2);
-    x = nx; y = ny; ancho *= .86;
+  const rama = (x, y, ang, len, nivel, d0) => {
+    const dobla = (r() - .5) * .45, ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+    const d = curva(x, y, ex, ey, x + Math.cos(ang + dobla) * len * .55, y + Math.sin(ang + dobla) * len * .55, d0);
+    if (nivel <= 0) return;
+    const abre = .34 + r() * .2;
+    rama(ex, ey, ang - abre, len * (.62 + r() * .14), nivel - 1, d);
+    rama(ex, ey, ang + abre, len * (.62 + r() * .14), nivel - 1, d);
+  };
+  /* dendrita apical: una línea larga que entra en diagonal, con dos ramas laterales y un penacho al final */
+  let x = sx, y = sy, ang = Math.PI * .7, d = 0;
+  for (let i = 0; i < 5; i++) {
+    ang += (r() - .5) * .12;
+    const l = R * .14, nx = x + Math.cos(ang) * l, ny = y + Math.sin(ang) * l;
+    d = curva(x, y, nx, ny, (x + nx) / 2 + (r() - .5) * 4, (y + ny) / 2, d);
+    if (i === 1) rama(nx, ny, ang + .9, R * .16, 1, d);
+    if (i === 3) rama(nx, ny, ang - .85, R * .13, 0, d);
+    x = nx; y = ny;
   }
-  for (const d of [-.45, .1, .55]) rama(x, y, ang + d, R * .12, ancho * .8, 2);
-  /* basales: alrededor del cuerpo; las de arriba y la derecha quedan fuera del cuadro */
-  for (const a of [-2.4, -1.25, -.15, .75, 1.55]) rama(sx, sy, a + (r() - .5) * .3, R * (.09 + r() * .05), 1.5, 2);
-  /* axón: fino, hacia abajo */
-  trazo(sx, sy, sx - R * .04, sy + R * .62, sx + R * .03, sy + R * .3, .8);
-  /* cuerpo: un triángulo apenas curvo que apunta a la apical */
-  const s = R * .04;
-  ctx.beginPath();
-  ctx.moveTo(sx + Math.cos(ap) * s * 1.9, sy + Math.sin(ap) * s * 1.9);
-  ctx.quadraticCurveTo(sx + Math.cos(ap + 1.2) * s * .9, sy + Math.sin(ap + 1.2) * s * .9, sx + Math.cos(ap + 2.4) * s, sy + Math.sin(ap + 2.4) * s);
-  ctx.quadraticCurveTo(sx + Math.cos(ap + Math.PI) * s * 1.2, sy + Math.sin(ap + Math.PI) * s * 1.2, sx + Math.cos(ap - 2.4) * s, sy + Math.sin(ap - 2.4) * s);
-  ctx.quadraticCurveTo(sx + Math.cos(ap - 1.2) * s * .9, sy + Math.sin(ap - 1.2) * s * .9, sx + Math.cos(ap) * s * 1.9, sy + Math.sin(ap) * s * 1.9);
-  ctx.fill();
+  rama(x, y, ang - .3, R * .14, 1, d);
+  rama(x, y, ang + .35, R * .11, 0, d);
+  /* basales y axón: pocas, casi todas salen del cuadro */
+  for (const a of [-2.2, -.2, 1.25]) rama(sx, sy, a, R * .13, 1, 0);
+  curva(sx, sy, sx - R * .05, sy + R * .5, sx + R * .03, sy + R * .26, 0);
+  return { trazos, punto: [sx, sy], largo: Math.max(...trazos.map((t) => t[t.length - 1][2])) };
 }
 function marcas() {
   $$('[data-marca]').forEach((host) => {
     const cv = document.createElement('canvas');
     cv.className = 'mz-marca'; cv.setAttribute('aria-hidden', 'true');
     host.prepend(cv);
-    const ctx = cv.getContext('2d'); let antes = '';
+    const ctx = cv.getContext('2d');
+    let antes = '', dib = null, u = quieto ? 1 : 0, w = 0, h = 0, dpr = 1;
     const pintar = () => {
-      const w = cv.clientWidth, h = cv.clientHeight, clave = `${w}x${h}`;
-      if (!w || !h || clave === antes) return; antes = clave;
-      const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      if (!dib) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      cajal(ctx, w, w < 700 ? Math.min(300, w * .6) : Math.min(420, Math.max(280, w * .26)));
+      const hasta = dib.largo * sale(u);
+      ctx.lineWidth = 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(11,92,69,.3)';
+      ctx.beginPath();
+      for (const t of dib.trazos) {
+        if (t[0][2] > hasta) continue;
+        ctx.moveTo(t[0][0], t[0][1]);
+        for (let i = 1; i < t.length; i++) {
+          const [x, y, d] = t[i];
+          if (d <= hasta) { ctx.lineTo(x, y); continue; }
+          const [x0, y0, d0] = t[i - 1], k = (hasta - d0) / (d - d0);
+          ctx.lineTo(x0 + (x - x0) * k, y0 + (y - y0) * k); break;
+        }
+      }
+      ctx.stroke();
+      ctx.fillStyle = `rgba(11,92,69,${(.6 * lim(u * 3)).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(dib.punto[0], dib.punto[1], 3, 0, 6.2832); ctx.fill();
     };
-    new ResizeObserver(pintar).observe(cv); pintar();
-    if (quieto) { cv.classList.add('is-in'); return; }
-    alVer(host, () => cv.classList.add('is-in'), .08);
+    const medir = () => {
+      w = cv.clientWidth; h = cv.clientHeight; const clave = `${w}x${h}`;
+      if (!w || !h || clave === antes) return; antes = clave;
+      dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      dib = trazosCajal(w, w < 700 ? Math.min(240, w * .46) : Math.min(440, Math.max(300, w * .27)));
+      pintar();
+    };
+    new ResizeObserver(medir).observe(cv); medir();
+    if (quieto) return;
+    alVer(host, () => {
+      const t0 = performance.now();
+      const paso = (ahora) => { u = lim((ahora - t0) / 1800); pintar(); if (u < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    }, .12);
   });
 }
 
@@ -195,34 +219,33 @@ function reels() {
 
 /* ---------------------------------------------------------
    PROYECTOS · índice con visor. El proyecto elegido (mouse, foco, o el que cruza el centro de la pantalla al bajar)
-   se enciende y crece dentro del visor como una neurona (visor.js), desde la marca menta del borde que queda a
-   la altura de su «Ver proyecto». Sin WebGL, la imagen se revela en círculo desde ese punto.
+   entra en el visor como una «cortina de luz» (visor.js): de abajo hacia arriba al bajar, de arriba hacia abajo al
+   subir, con un borde orgánico muy suave y un zoom leve. Sin WebGL, una cortina recta con CSS.
    Clic en la fila o en el visor: el visor de proyectos de main.js.
    --------------------------------------------------------- */
 function proyectos() {
   const idx = $('#proyectos .mz-idx'); if (!idx) return;
   const its = $$('.mz-idx__it', idx), capas = $$('.mz-idx__capa', idx), marco = $('.mz-idx__marco', idx);
-  const vers = its.map((it) => $('.mz-idx__ver', it));
   const medios = capas.map((c) => {
     const im = $('img', c), vd = $('video', c), op = im && im.style.objectPosition;
     return { src: im ? (im.currentSrc || im.src) : vd.poster, video: vd || null, pos: op ? op.split(' ').map((v) => parseFloat(v) / 100) : [.5, .5] };
   });
   let v = null;
   try { v = visor(marco, medios, { quieto }); idx.classList.add('con-gl'); } catch (e) { console.error(e); }
-  let act = 0, sobre = -1, z = 2, tPrev = 0, oy = 50;
+  let act = 0, sobre = -1, z = 2, tPrev = 0;
   capas[0].style.zIndex = z;
   const video = (k, on) => { const el = $('video', capas[k]); if (!el) return; if (on && !quieto) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause(); };
   const activar = (k) => {
     if (k === act) return;
-    const antes = act; act = k;
+    const antes = act, dir = k > antes ? 1 : -1; act = k;
     its.forEach((it, i) => it.classList.toggle('is-on', i === k));
-    if (v) v.ir(k);
+    if (v) v.ir(k, dir);
     else {
-      marco.style.setProperty('--oy', `${oy.toFixed(1)}%`);
+      marco.classList.toggle('is-sube', dir < 0);
       capas.forEach((c, i) => { if (i !== antes) c.classList.remove('is-prev'); if (i !== k) c.classList.remove('is-on'); });
       capas[antes].classList.add('is-prev');
       const c = capas[k]; c.style.zIndex = ++z; void c.offsetWidth; c.classList.add('is-on');
-      clearTimeout(tPrev); tPrev = setTimeout(() => capas[antes].classList.remove('is-prev'), 1200);
+      clearTimeout(tPrev); tPrev = setTimeout(() => capas[antes].classList.remove('is-prev'), 1300);
     }
     video(antes, false); video(k, idx.classList.contains('is-sobre'));
   };
@@ -238,28 +261,21 @@ function proyectos() {
   marco.addEventListener('click', () => $('.mz-idx__b', its[act]).click());
 
   animar(idx, () => {
-    if (innerWidth <= 900) return;
-    if (sobre < 0) {
-      let k = act, md = 1e9;
-      its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; k = i; } });
-      activar(k);
-    }
-    const pr = vers[act].getBoundingClientRect(), mr = marco.getBoundingClientRect();
-    if (!mr.height) return;
-    const f = lim((pr.top + pr.height / 2 - mr.top) / mr.height, .08, .92);
-    oy = f * 100;
-    if (v) v.origen(f);
+    if (innerWidth <= 900 || sobre >= 0) return;
+    let k = act, md = 1e9;
+    its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; k = i; } });
+    activar(k);
   });
 }
 
 /* ---------------------------------------------------------
-   SERVICIOS · cinco filas iguales. Las líneas que las separan son axones con mielina (WebGL, fondos.js):
-   en el servicio bajo el mouse (o el que está al centro de la pantalla) el impulso salta de nodo en nodo
-   por su línea de arriba y la de abajo. El resto del fondo es tinta lisa: lo que se lee son los servicios.
+   SERVICIOS · cinco filas iguales sobre un «mapa de actividad» (fondos.js, WebGL, ronda 9): curvas de nivel muy
+   finas que se mueven despacio, como un mapa de actividad del cerebro. Donde está tu atención (el mouse, o el
+   servicio al centro de la pantalla) las curvas se juntan y se encienden en menta. Muy tenue: se leen los servicios.
    --------------------------------------------------------- */
 function servicios() {
   const S = $('#servicios.mz-svc'); if (!S) return;
-  const its = $$('.mz-svc__it', S), cv = $('.mz-svc__gl', S), L = $('.mz-svc__l', S);
+  const its = $$('.mz-svc__it', S), cv = $('.mz-svc__gl', S);
   let encima = -1, activo = -2;
   const activar = (k) => {
     if (k === activo) return; activo = k;
@@ -278,60 +294,53 @@ function servicios() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) activar(its.indexOf(e.target)); }), { rootMargin: '-42% 0px -42% 0px' });
     its.forEach((it) => io.observe(it));
   }
-  let ax = null;
-  if (cv) { try { ax = axones(cv, { quieto }); S.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); } }
-  if (!ax) return;
-  const medirL = () => {
-    const sr = cv.getBoundingClientRect(), lr = L.getBoundingClientRect();
-    ax.lineas([lr.top - sr.top + .5].concat(its.map((it) => it.getBoundingClientRect().bottom - sr.top - .5)), lr.left - sr.left, lr.right - sr.left);
-  };
-  const ro = new ResizeObserver(medirL); ro.observe(L); ro.observe(S); medirL();
+  let mapa = null;
+  if (cv) { try { mapa = actividad(cv, { quieto }); S.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); } }
+  if (!mapa) return;
+  let mx = -1, my = -1;
+  S.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  S.addEventListener('pointerleave', () => { mx = -1; });
   animar(S, () => {
-    let k = encima >= 0 ? encima : activo;
+    const sr = cv.getBoundingClientRect();
+    if (mx >= 0 && encima >= 0) { mapa.foco(mx, my, 1); return; }
+    let k = activo;
     if (k < 0) { let md = 1e9; its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; k = i; } }); }
-    ax.activar(k, encima >= 0 || activo >= 0 ? 1 : .6);
+    const r = its[k].getBoundingClientRect();
+    mapa.foco(sr.width * .68, r.top + r.height / 2 - sr.top, activo >= 0 ? .85 : .55);
   });
 }
 
 /* ---------------------------------------------------------
-   CIFRAS · bajo cada número se dibuja un potencial de acción (una sola espiga, como en un registro neuronal)
-   mientras el número cuenta hasta su valor. Una vez, sin nada más.
+   CIFRAS · editorial (ronda 9): sobre cada cifra se dibuja una línea fina de izquierda a derecha; los dígitos
+   giran como un contador mecánico dentro de una ventana (números de ancho fijo) y, al terminar, se enciende
+   la chispa: el punto de la marca junto al número. Sin líneas de registro médico.
    --------------------------------------------------------- */
 function cifras() {
   const L = $('#testimonios .tsm__stats'); if (!L) return;
   const lis = $$('li', L); if (!lis.length) return;
   L.classList.add('mz-cifras');
   lis.forEach((li, i) => {
-    const b = $('b', li); if (!b) return;
     li.style.setProperty('--k', i);
-    const sv = document.createElementNS(NS, 'svg');
-    sv.setAttribute('class', 'mz-ap'); sv.setAttribute('viewBox', '0 0 160 24'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('focusable', 'false');
-    const pa = document.createElementNS(NS, 'path');
-    pa.setAttribute('d', 'M0 16H58c4 0 5.5 1.6 7.5 2.6L70 3.2l4.2 18.6c1.4 1.8 3.4-5.8 7.8-5.8H160');
-    pa.setAttribute('pathLength', '1');
-    sv.append(pa); b.after(sv);
+    const p = $('p', li);
+    if (p) { const n = document.createElement('span'); n.className = 'mz-cifras__n'; n.textContent = `${String(i + 1).padStart(2, '0')} —`; p.prepend(n, ' '); }
+    const num = $('.ad-num', li); if (!num) return;
+    const valor = num.textContent.trim();
+    num.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = valor;
+    const od = document.createElement('span'); od.className = 'mz-od'; od.setAttribute('aria-hidden', 'true');
+    [...valor].forEach((ch, j) => {
+      const col = document.createElement('span'); col.className = 'mz-od__c';
+      col.style.setProperty('--d', 10 + +ch); col.style.setProperty('--j', valor.length - 1 - j);
+      const tira = document.createElement('span'); tira.className = 'mz-od__t';
+      for (let k = 0; k < 20; k++) { const e = document.createElement('span'); e.textContent = k % 10; tira.append(e); }
+      col.append(tira); od.append(col);
+    });
+    num.append(sr, od);
+    const b = $('b', li), chispa = document.createElement('i'); chispa.className = 'mz-chispa'; chispa.setAttribute('aria-hidden', 'true');
+    if (b) b.append(chispa);
   });
-  if (quieto) { L.classList.add('is-in'); return; }
-  const nums = lis.map((li) => $('.ad-num', li));
-  const fines = nums.map((n) => (n ? parseInt(n.textContent, 10) || 0 : 0));
-  nums.forEach((n) => { if (n) { const b = n.closest('b'); b.style.minWidth = `${Math.ceil(b.getBoundingClientRect().width)}px`; n.textContent = '0'; } });
-  const io = new IntersectionObserver((es) => {
-    if (!es.some((e) => e.isIntersecting)) return; io.disconnect();
-    L.classList.add('is-in');
-    const t0 = performance.now();
-    const cuadro = (ahora) => {
-      let sigue = false;
-      nums.forEach((n, i) => {
-        if (!n) return;
-        const u = lim((ahora - t0 - 250 - i * 180) / 1300);
-        n.textContent = Math.round(fines[i] * (1 - Math.pow(1 - u, 3)));
-        if (u < 1) sigue = true;
-      });
-      if (sigue) requestAnimationFrame(cuadro);
-    };
-    requestAnimationFrame(cuadro);
-  }, { threshold: .5 });
-  io.observe(L);
+  if (quieto) { L.classList.add('is-in', 'quieto'); return; }
+  alVer(L, () => L.classList.add('is-in'), .45);
 }
 
 /* ---------------------------------------------------------
@@ -414,15 +423,15 @@ function proceso() {
   }
   while (e2.p.length < N) { oculto2[pon(0, 0, 0)] = 1; }
   const ISO = new Path2D('M147.24,198.53A56.085 56.085 0 1 1 186.66,144.97V201.06H160.54V144.97A29.965 29.965 0 1 0 147.24,169.88Z');
-  /* 3 · crecimiento: curva de 40 puntos y 12 barras */
-  const e3 = { p: [], a: [], r: [], flecha: true };
-  const curva = (u) => [-.42 + u * .84, .3 - .64 * Math.pow(u, 2.3)];
-  const CUR = 40;
-  for (let i = 0; i < CUR; i++) { e3.p.push(curva(i / (CUR - 1))); e3.r.push(i === CUR - 1 ? 5 : 1.7); if (i) e3.a.push([i - 1, i, 0]); }
-  for (let b = 0; b < (N - CUR) / 2; b++) {
-    const u = (b + .5) / ((N - CUR) / 2), [x, yc] = curva(u), i = CUR + b * 2;
-    e3.p.push([x, .36], [x, yc + .05]); e3.r.push(1.4, 2.2); e3.a.push([i, i + 1, 0]);
-    if (b) e3.a.push([i - 2, i, 0]);
+  /* 3 · crecimiento (ronda 9): una gráfica limpia y entera dentro de su cuadro. Curva de 40 puntos; 12 barras
+     que nacen de una base recta y llegan exactamente a un punto de la curva; la curva termina en la chispa. */
+  const e3 = { p: [], a: [], r: [] };
+  const GX0 = -.4, GX1 = .4, GYB = .27, GYT = -.29, CUR = 40, BAR = (N - CUR) / 2;
+  const curva = (u) => [GX0 + u * (GX1 - GX0), GYB - (GYB - GYT) * Math.pow(u, 2.2)];
+  for (let i = 0; i < CUR; i++) { e3.p.push(curva(i / (CUR - 1))); e3.r.push(i === CUR - 1 ? 4.5 : 1.5); if (i) e3.a.push([i - 1, i, 0]); }
+  for (let b = 0; b < BAR; b++) {
+    const ci = Math.round(3 + b * (CUR - 4) / (BAR - 1)), [x, y] = e3.p[ci], i = CUR + b * 2;
+    e3.p.push([x, GYB], [x, y]); e3.r.push(.9, 0); e3.a.push([i, i + 1, 0]);
   }
   const etapas = [e0, e1, e2, e3];
 
@@ -453,7 +462,7 @@ function proceso() {
     const S = Math.min(W, Hh) * .94, cx = W / 2, cy = Hh / 2;
     const i0 = Math.min(2, Math.floor(P)), fr = P - i0, A = etapas[i0], B = etapas[i0 + 1], eg = eio(lim(fr));
     const peso = [0, 1, 2, 3].map((k) => Math.max(0, 1 - Math.abs(P - k)));
-    const pf = Math.pow(peso[2], 2), vivo = quieto ? 0 : 1 - Math.min(1, peso[2] * 1.6);
+    const pf = Math.pow(peso[2], 2), vivo = quieto ? 0 : 1 - Math.min(1, (peso[2] + peso[3]) * 1.6);
     for (let i = 0; i < N; i++) {
       const e = eio(lim(fr * 1.5 - (i / N) * .5));
       const ax = A.p[i][0], ay = A.p[i][1], bx = B.p[i][0], by = B.p[i][1];
@@ -498,6 +507,7 @@ function proceso() {
       /* una señal recorre algunas conexiones */
       ctx.fillStyle = `rgba(225,255,242,${(.85 * w).toFixed(3)})`;
       if (E === e2) ctx.fillStyle = `rgba(225,255,242,${(.85 * w * (1 - pf)).toFixed(3)})`;
+      if (E === e3) return;
       for (let k = 0; k < E.a.length; k += 3) {
         const [a, b] = E.a[k], u = (t * .32 + k * .137) % 1;
         const x = pos[a * 2] + (pos[b * 2] - pos[a * 2]) * u, y = pos[a * 2 + 1] + (pos[b * 2 + 1] - pos[a * 2 + 1]) * u;
@@ -513,12 +523,22 @@ function proceso() {
       ctx.fillStyle = `rgba(${M},${(.95 * pf).toFixed(3)})`; ctx.beginPath(); ctx.arc(130.57, 144.97, 13.06, 0, 6.2832); ctx.fill();
       ctx.restore();
     }
-    /* la flecha del crecimiento */
+    /* el crecimiento: base y guías rectas, un anillo en la chispa final y dos rótulos pequeños */
     if (peso[3] > .01) {
-      const x = pos[(CUR - 1) * 2], y = pos[(CUR - 1) * 2 + 1], px = pos[(CUR - 3) * 2], py = pos[(CUR - 3) * 2 + 1];
-      const g = Math.atan2(y - py, x - px), l = S * .045;
-      ctx.strokeStyle = `rgba(${M},${(.8 * peso[3]).toFixed(3)})`; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(x - Math.cos(g - .5) * l, y - Math.sin(g - .5) * l); ctx.lineTo(x, y); ctx.lineTo(x - Math.cos(g + .5) * l, y - Math.sin(g + .5) * l); ctx.stroke();
+      const w3 = peso[3], px = (v) => Math.round(v) + .5;
+      const yb = px(cy + GYB * S), xa = cx + (GX0 - .03) * S, xz = cx + (GX1 + .03) * S;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(245,245,243,${(.22 * w3).toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(xa, yb); ctx.lineTo(xz, yb); ctx.stroke();
+      ctx.strokeStyle = `rgba(245,245,243,${(.07 * w3).toFixed(3)})`; ctx.beginPath();
+      for (const g of [.25, .5, .75]) { const y = px(cy + (GYB - (GYB - GYT) * g) * S); ctx.moveTo(xa, y); ctx.lineTo(xz, y); }
+      ctx.stroke();
+      const ex = pos[(CUR - 1) * 2], ey = pos[(CUR - 1) * 2 + 1];
+      ctx.strokeStyle = `rgba(${M},${(.5 * w3).toFixed(3)})`; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, 6.2832); ctx.stroke();
+      ctx.font = `500 ${S < 400 ? 10 : 11}px "Roboto Mono", ui-monospace, monospace`; ctx.fillStyle = `rgba(245,245,243,${(.5 * w3).toFixed(3)})`;
+      ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText('LANZAMIENTO', xa, yb + 12);
+      ctx.textAlign = 'right'; ctx.fillText('CRECIMIENTO', xz, yb + 12);
+      ctx.globalCompositeOperation = 'lighter';
     }
     /* los puntos, con un halo suave */
     for (let i = 0; i < N; i++) {
@@ -537,30 +557,13 @@ function proceso() {
 }
 
 /* ---------------------------------------------------------
-   PLANES · fondo papel con trazos de electroencefalograma (fondos.js, WebGL): un barrido los escribe despacio,
-   en menta profunda muy tenue, por los bordes y los espacios entre las tarjetas. Las tarjetas son lo que se ve.
-   --------------------------------------------------------- */
-function planes() {
-  const sec = $('#planes.mz-pl'); if (!sec) return;
-  const cv = document.createElement('canvas'); cv.className = 'mz-pl__gl'; cv.setAttribute('aria-hidden', 'true');
-  sec.prepend(cv);
-  let r; try { r = ritmo(cv, { quieto }); } catch (e) { console.error(e); cv.remove(); return; }
-  const cab = $('.mz-cab', sec), g = $('.mz-pl__g', sec), meet = $('.mz-pl__meet', sec);
-  const medirP = () => {
-    const sr = sec.getBoundingClientRect(), cr = cab.getBoundingClientRect(), gr = g.getBoundingClientRect();
-    const mr = meet ? meet.getBoundingClientRect() : gr, y = (v) => v - sr.top;
-    r.lineas([y(sr.top + (cr.top - sr.top) * .5), y((cr.bottom + gr.top) / 2), y(gr.top + gr.height * .5), y((gr.bottom + mr.top) / 2), y(mr.bottom + (sr.bottom - mr.bottom) * .5)]);
-  };
-  const ro = new ResizeObserver(medirP); ro.observe(sec); medirP();
-}
-
-/* ---------------------------------------------------------
-   CIERRE · el paso del menta al footer es un campo de fibras (fondos.js, WebGL): suben finas desde el footer,
-   se engrosan hasta volverse tinta, se mecen y se estiran hacia el cursor; por algunas sube una señal
+   CIERRE · «la chispa vuelve» (fondos.js, WebGL, ronda 9): el menta del cierre es el punto de la marca visto muy
+   de cerca; su borde baja al footer como un arco y desde él salen anillos finísimos, una señal que se propaga
+   y se apaga en la tinta. La página empieza con una chispa (la entrada) y termina con ella.
    --------------------------------------------------------- */
 function cierre() {
   const sec = $('#cta'), cv = sec && $('.mz-cta__gl', sec); if (!cv) return;
-  try { fibras(cv, sec, { quieto }); } catch (e) { console.error(e); cv.remove(); sec.classList.add('sin-gl'); }
+  try { chispa(cv, sec, { quieto }); } catch (e) { console.error(e); cv.remove(); sec.classList.add('sin-gl'); }
 }
 
 /* ---------------------------------------------------------
@@ -574,4 +577,4 @@ function entradas() {
   addEventListener('load', () => els.forEach((e) => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) e.classList.add('is-in'); }));
 }
 
-[marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);
+[marcas, showreel, reels, proyectos, servicios, cifras, proceso, cierre, entradas].forEach(seguro);

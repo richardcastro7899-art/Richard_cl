@@ -1,4 +1,4 @@
-# Amurek · web «Mezcla» (ronda 8, 9 dic 2026)
+# Amurek · web «Mezcla» (ronda 9, 9 dic 2026)
 
 La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`), solo en el **home**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
@@ -20,13 +20,13 @@ Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad
 | **Ideas en movimiento** | Sin cambios: la neurona crece detrás del video mientras baja a su lugar en la frase. |
 | **Filtro de la marca** | Duotono de tinta a menta mezclado al 38 % con la foto original desde la ronda 8 (`#ad-duo` en el index; el visor de proyectos usa la misma medida). El color real aparece al pasar el mouse. |
 | **Reels** | Cinta continua; solo se reproduce el del centro. |
-| **Proyectos** «índice y visor» | A la izquierda, los cuatro nombres en grande; a la derecha, el visor (`visor.js`, WebGL). Al bajar (o con el mouse) cambia el proyecto: **sin línea**; la imagen nueva **crece dentro del visor como una neurona** (lóbulos y fibras con un filo menta) desde una **marca menta en el borde izquierdo** del visor, a la altura de la píldora «Ver proyecto» del proyecto elegido. Clic en la fila o en el visor abre el proyecto. En el teléfono: una columna con la imagen arriba de cada nombre. |
-| **Servicios** «filas y axones» | Cinco filas iguales, mismo orden de antes. El fondo es tinta lisa; las **líneas entre filas son axones con mielina** (`fondos.js`, WebGL): segmentos con pequeños cortes, muy tenues, y en el servicio elegido (mouse o el del centro) un impulso que **salta de nodo en nodo** por su línea de arriba y la de abajo. |
-| **Cifras** (testimonios) | Sin red: cada número **cuenta** hasta su valor y debajo se dibuja una vez **un potencial de acción** (una sola espiga, como en un registro neuronal) en menta profunda. |
-| **Cómo trabajamos** | 64 puntos en 2D: **Pensamos tu idea** (neurona) → **La conectamos con tu público** (red) → **Le damos forma**: ahora es **el isotipo exacto** (mismo trazado que `AMUREK_isotipo_negro.svg`), recto, con sus anclas en los extremos y cuadrantes reales, manejadores, guías finas y rectas (círculos, ejes, corte) y las esquinas de un visor; en esta etapa los puntos no tiemblan → **Y la lanzamos** (curva de crecimiento). |
-| **Planes** | Fondo papel con **trazos de electroencefalograma** (`fondos.js`, WebGL) que un barrido escribe despacio, muy tenues, por los bordes y entre las tarjetas. Sin marca de agua. Botones «Agendar una reunión» y «WhatsApp» corregidos para que se lean sobre papel. |
-| **Cierre** | El paso del menta al footer ya no es la ola de halftone ni la neurona: es un **campo de fibras** (`fondos.js`, WebGL) que suben desde el footer como un grabado en líneas, se engrosan hasta volverse tinta, se mecen y se estiran un poco hacia el cursor; por algunas sube una señal clara. |
-| **Marca de agua** | En «Tu idea merece una marca que se note» y equipo: **una neurona piramidal dibujada a tinta**, al estilo de las láminas de Ramón y Cajal, con el cuerpo en la esquina superior derecha y **cortada por el borde**; la dendrita entra en la sección con pocas ramas. Solo líneas, menta profunda muy tenue, quieta. |
+| **Proyectos** «índice y visor» | A la izquierda, los cuatro nombres en grande con su número (01)–(04); a la derecha, el visor (`visor.js`, WebGL). Al bajar (o con el mouse) cambia el proyecto con una **«cortina de luz»**: la imagen nueva entra de abajo hacia arriba al bajar (de arriba hacia abajo al subir) con un borde orgánico muy suave y un filo menta casi invisible; a la vez se asienta de 106 % a 100 % y la anterior se oscurece. 1,3 s. Sin WebGL, una cortina recta con CSS. En el teléfono: una columna con la imagen arriba de cada nombre. |
+| **Servicios** «filas y mapa de actividad» | Cinco filas iguales con separadores finos. Detrás, un **mapa de actividad** (`fondos.js`, WebGL): curvas de nivel finísimas que se mueven muy despacio; donde está la atención (el mouse o el servicio al centro) se juntan y se encienden en menta. |
+| **Cifras** (testimonios) | Editorial: una línea fina se dibuja sobre cada cifra, los dígitos **giran como un contador mecánico** (números de ancho fijo) y al terminar se enciende **la chispa** (el punto de la marca). Etiquetas «01 —». |
+| **Cómo trabajamos** | 64 puntos en 2D: **Pensamos tu idea** (neurona) → **La conectamos con tu público** (red) → **Le damos forma**: ahora es **el isotipo exacto** (mismo trazado que `AMUREK_isotipo_negro.svg`), recto, con sus anclas en los extremos y cuadrantes reales, manejadores, guías finas y rectas (círculos, ejes, corte) y las esquinas de un visor; en esta etapa los puntos no tiemblan → **Y la lanzamos**: una gráfica limpia (base recta, barras que llegan justo a la curva, guías finas, la chispa al final y los rótulos LANZAMIENTO / CRECIMIENTO); sin temblor, y la etapa se queda en pantalla más tiempo. |
+| **Planes** | Editorial y **sin fondo animado** (es donde se decide). Papel, dos columnas separadas por una línea fina, **número grande** (04 etapas · 12 meses), lista con separadores y el botón al pie. Al pasar el mouse se dibuja una línea menta profunda bajo el número. |
+| **Cierre** | **«La chispa vuelve»** (`fondos.js`, WebGL): el menta del cierre es el punto de la marca visto de cerca; su borde baja al footer como un arco amplio y suelta **anillos finísimos** que se alejan y se apagan en la tinta. Con el scroll el arco se asienta; el cursor lo atrae apenas. |
+| **Marca de agua** | En «Tu idea merece una marca que se note» y equipo: una neurona a tinta **reducida a líneas** de un mismo grosor, pocas ramas y el **punto de la marca** donde se juntan (sin cuerpo relleno), en la esquina superior derecha y cortada por el borde. Se dibuja una sola vez al entrar y queda quieta. |
 
 ## Reglas de la línea
 
@@ -41,14 +41,14 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 ## Archivos
 
 `assets/mezcla/`: `neurona.js?v=4` (WebGL: hilos, puntas, sinapsis), `gl.js?v=1` (capa WebGL común y ruido),
-`visor.js?v=2` (WebGL: visor de proyectos), `fondos.js?v=2` (WebGL: axones de servicios, electroencefalograma de planes, fibras del cierre),
-`inmersion.js?v=9` (recorrido y luz de entrada), `mezcla.js?v=25` (marca de agua, showreel, reels, proyectos, servicios, cifras, proceso,
-planes, cierre, entradas), `mezcla.css?v=23`, `base.js`. `haz.js` y `hebras.js` quedaron sin uso desde la ronda 8.
+`visor.js?v=3` (WebGL: visor de proyectos, cortina de luz), `fondos.js?v=3` (WebGL: mapa de actividad de servicios y chispa del cierre),
+`inmersion.js?v=9` (recorrido y luz de entrada), `mezcla.js?v=26` (marca de agua, showreel, reels, proyectos, servicios, cifras, proceso,
+cierre, entradas), `mezcla.css?v=24`, `base.js`. `haz.js` y `hebras.js` quedaron sin uso desde la ronda 8.
 En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`.
 
-## Verificado (9 dic 2026, ronda 8)
+## Verificado (9 dic 2026, ronda 9)
 
-En escritorio (1440×900): la marca de agua en la esquina, el filtro más suave, el visor de proyectos creciendo al bajar y con el mouse
-(sin línea), los axones de servicios con el impulso, las cifras contando con su espiga, el isotipo recto en «Le damos forma», el
-electroencefalograma de planes y las fibras del cierre (también con el cursor). En móvil (375×812): marca de agua, servicios y cierre.
-Sin errores nuevos en consola. No se probó en Safari ni en un móvil real.
+En escritorio (1440×900): marca de agua dibujándose, cortina de luz del visor (cuadro a cuadro), mapa de actividad de servicios,
+cifras girando hasta su valor con la chispa, la gráfica final del proceso entera y quieta, planes editoriales, la chispa del cierre
+y `?still`. En móvil (390×844): marca de agua, servicios, cifras, proceso, planes y cierre. Sin errores en consola.
+No se probó en Safari ni en un móvil real.

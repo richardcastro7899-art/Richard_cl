@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 8 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada.**
+- Estado: **ronda 9 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -64,6 +64,16 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Planes:** quería otro fondo, no la espora → electroencefalograma tenue (WebGL).
   - **Cierre:** cambiar la ola de halftone que conecta con el footer → fibras en grabado (WebGL).
 
+- **Ronda 9** (correcciones del usuario → solución):
+  - **Marca de agua:** más minimalista → solo líneas de un grosor, pocas ramas y el punto de la marca; sin cuerpo relleno. Se dibuja una vez al entrar.
+  - **Proyectos:** la transición no era elegante → «cortina de luz» (WebGL): borde orgánico suave, zoom leve, en el sentido del scroll. Números (01)–(04).
+  - **Servicios:** faltaba fondo → «mapa de actividad» (WebGL): curvas de nivel finísimas que se juntan en menta donde está la atención.
+  - **Cifras:** la espiga parecía de medicina → contador mecánico, línea fina que se dibuja y la chispa al terminar.
+  - **Proceso:** la última etapa no se veía bien → gráfica limpia y alineada, sin temblor, y se queda más tiempo en pantalla.
+  - **Planes:** feos y con líneas de medicina → editorial en papel, sin fondo animado, número grande (04 / 12).
+  - **Cierre:** las fibras no iban con el concepto → «la chispa vuelve» (WebGL): arco menta y anillos finísimos hacia el footer.
+  - Encabezados de sección en monoespaciada: «(01) Proyectos» … «(07) Preguntas».
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -73,7 +83,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `neurona.js`: la neurona WebGL.
   - `inmersion.js`: la entrada.
   - `visor.js`: el visor de proyectos.
-  - `fondos.js`: los axones, el electroencefalograma y las fibras.
+  - `fondos.js`: el mapa de actividad (servicios) y la chispa del cierre.
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.
