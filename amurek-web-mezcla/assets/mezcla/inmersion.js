@@ -1,17 +1,17 @@
 /* =========================================================
-   AMUREK · entrada inmersiva · «la neurona» (ronda 6)
+   AMUREK · entrada inmersiva · «el mapa de actividad» (ronda 11; antes, la neurona)
    No es una carga: es un recorrido corto que invita a entrar. Cada gesto (rueda, deslizar, flechas o un toque)
-   avanza un paso y la neurona cambia con él:
-     0 «Todo empieza con una chispa.»            un punto de luz con apenas unos hilos
-     1 «Una idea se conecta con otra…»            la neurona se abre: cientos de hilos y sus sinapsis
-     2 «…y encuentra a las personas correctas.»   aparecen otras neuronas y la señal viaja entre ellas (la red)
-     3 «Así nace una marca que se recuerda.»      la red se apaga y la idea crece hasta llenar la pantalla
+   avanza un paso y el mapa (fondos.js, el mismo de Servicios) cambia con él:
+     0 «Todo empieza con una chispa.»            negro y un solo punto menta, con sus primeras curvas
+     1 «Una idea se conecta con otra…»            las curvas se abren como ondas; aparece otra idea y se unen
+     2 «…y encuentra a las personas correctas.»   aparecen más ideas en el mapa y sus curvas se conectan
+     3 «Así nace una marca que se recuerda.»      todas se juntan en una sola, más grande y tranquila
      4 «Tu idea puede ser la siguiente.»          la invitación: un gesto más (o el botón) y se entra
-   Al entrar, la neurona se enciende hasta llenar la pantalla de luz; la luz se disuelve y aparece la web.
-   Se puede volver atrás. Una vez por sesión (?intro la fuerza).
+   Al entrar, el mapa se abre hacia la chispa y se desvanece sobre la portada. Se puede volver atrás.
+   Una vez por sesión (?intro la fuerza).
    ========================================================= */
 import { $, quieto } from './base.js';
-import { neurona } from './neurona.js?v=4';
+import { entrada } from './fondos.js?v=6';
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 
@@ -38,28 +38,30 @@ function montar() {
   P.insertAdjacentHTML('beforeend',
     PASOS.map((p, k) => `<div class="mz-in__st" data-st="${k}"><p class="mz-in__h">${p.map(linea).join('<br>')}</p>${k === ultimo
       ? '<div class="mz-in__act"><button type="button" class="mz-in__entrar"><span>Entrar a AMUREK</span><i></i></button><a class="mz-in__otro" href="contacto.html">o cuéntanos tu idea</a></div>' : ''}</div>`).join('') +
-    '<p class="mz-in__guia" aria-hidden="true"><i></i><span>Desliza para continuar</span></p><div class="mz-in__luz" aria-hidden="true"></div>');
-  const sts = [...P.querySelectorAll('.mz-in__st')], guia = $('.mz-in__guia', P), boton = $('.mz-in__entrar', P), luz = $('.mz-in__luz', P), guiaTx = $('span', guia);
+    '<p class="mz-in__guia" aria-hidden="true"><i></i><span>Desliza para continuar</span></p>');
+  const sts = [...P.querySelectorAll('.mz-in__st')], guia = $('.mz-in__guia', P), boton = $('.mz-in__entrar', P), guiaTx = $('span', guia);
 
-  /* la neurona: un núcleo principal y cuatro más que aparecen en el paso de la red */
+  /* el mapa: la chispa al centro y hasta cinco ideas más */
   let n = null;
-  try {
-    n = neurona($('.mz-in__gl', P), {
-      nucleos: (a) => [[0, 0, 1], [-a * .74, .55, .42], [a * .76, .5, .4], [-a * .6, -.62, .38], [a * .68, -.6, .44]],
-      puentes: [[0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [2, 4]],
-      luz: 0, crece: .05, red: 0, esc: .9, ver: [1, 0, 0, 0, 0],
-    });
-  } catch (e) { console.error(e); }
+  try { n = entrada($('.mz-in__gl', P)); } catch (e) { console.error(e); }
   if (n) P.classList.add('con-gl');
-  const vv = n ? n.u.ver.map((v) => ({ v })) : [];
-
+  const SX = .5, SY = innerWidth < 700 ? .34 : .4;
+  const c = (x, y, peso, r) => ({ x, y, peso, r }), cero = c(SX, SY, 0, .1);
+  const OTRAS = [c(.25, .63, .8, .12), c(.8, .2, .7, .1), c(.85, .66, .6, .1), c(.13, .19, .55, .09), c(.6, .09, .5, .08)];
   const ESTADOS = [
-    { crece: .1, esc: .9, red: 0, luz: 1, ver: [1, 0, 0, 0, 0] },
-    { crece: 1, esc: 1, red: 0, luz: 1, ver: [1, 0, 0, 0, 0] },
-    { crece: 1, esc: .6, red: 1, luz: 1, ver: [1, 1, 1, 1, 1] },
-    { crece: 1.1, esc: 1.5, red: 0, luz: 1.12, ver: [1, 0, 0, 0, 0] },
-    { crece: 1, esc: .95, red: 0, luz: .7, ver: [1, 0, 0, 0, 0] },
+    { rev: .07, ruido: .2, centros: [c(SX, SY, .9, .16), cero, cero, cero, cero, cero] },
+    { rev: .55, ruido: .28, onda: 1, centros: [c(SX, SY, 1, .16), OTRAS[0], cero, cero, cero, cero] },
+    { rev: 1.6, ruido: .34, onda: 1, centros: [c(SX, SY, 1, .16), ...OTRAS] },
+    { rev: 1.6, ruido: .28, centros: [c(SX, SY, 1.7, .22), cero, cero, cero, cero, cero] },
+    { rev: 1.6, ruido: .24, late: 1, centros: [c(SX, SY, 1.25, .19), cero, cero, cero, cero, cero] },
   ];
+  if (n) { n.u.chispa.y = SY; n.u.centros.forEach((cc) => { cc.y = SY; }); n.u.rev = 0; }
+  const aplicar = (e, dur) => {
+    G.to(n.u, { rev: e.rev, ruido: e.ruido, duration: dur, ease: 'power2.inOut', overwrite: 'auto' });
+    e.centros.forEach((cc, i) => G.to(n.u.centros[i], { ...cc, duration: dur, delay: i ? .12 + i * .08 : 0, ease: 'power2.inOut', overwrite: 'auto' }));
+    G.to(n.u.chispa, { a: 1, late: e.late || 0, duration: 1.2, ease: 'power2.out', overwrite: 'auto' });
+    if (e.onda) G.fromTo(n.u.onda, { r: 0, f: .9 }, { r: 1.1, f: 0, duration: 2.6, ease: 'power1.out', overwrite: 'auto' });
+  };
   let paso = -1, hecho = false, libre = 0;
   const ir = (k) => {
     k = Math.max(0, Math.min(ultimo, k)); if (k === paso) return;
@@ -68,19 +70,14 @@ function montar() {
     guia.classList.toggle('is-final', k === ultimo);
     guiaTx.textContent = k === ultimo ? 'Desliza para entrar' : 'Desliza para continuar';
     P.dataset.paso = k;
-    if (n) {
-      const e = ESTADOS[k];
-      G.to(n.u, { crece: e.crece, esc: e.esc, red: e.red, luz: e.luz, duration: k === 0 ? 2.4 : 1.6, ease: 'power2.inOut', overwrite: 'auto' });
-      e.ver.forEach((v, i) => G.to(vv[i], { v, duration: 1.2, delay: v ? .2 + i * .08 : 0, ease: 'power2.out', overwrite: 'auto', onUpdate: () => { n.u.ver[i] = vv[i].v; } }));
-      if (k === 1 || k === 3) n.pulsar(1);
-    }
+    if (n) aplicar(ESTADOS[k], k === 0 ? 2.4 : 1.6);
     if (k === ultimo) setTimeout(() => boton.focus({ preventScroll: true }), 700);
     libre = performance.now() + (k === ultimo ? 1400 : 1050);
   };
   const sig = () => { if (performance.now() < libre) return; if (paso === ultimo) { entrar(); return; } ir(paso + 1); };
   const ant = () => { if (performance.now() < libre) return; ir(paso - 1); };
 
-  /* entrar: la neurona se enciende, una luz llena la pantalla y al disolverse ya está la web */
+  /* entrar: el mapa se abre hacia la chispa y se desvanece; debajo ya está la portada */
   const llegada = (d) => G.fromTo([...document.querySelectorAll('.hero4__top > *, .hero4__bot > *')], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1.1, stagger: .09, delay: d, ease: 'power3.out', clearProps: 'opacity,transform' });
   function entrar() {
     if (hecho) return; hecho = true;
@@ -90,16 +87,19 @@ function montar() {
     sts.forEach((st) => { if (st.classList.contains('is-on')) st.classList.add('is-fue'); st.classList.remove('is-on'); });
     guia.classList.add('is-fuera');
     const tl = G.timeline();
-    if (n) { n.pulsar(1); tl.to(n.u, { esc: 2.4, crece: 1.25, luz: 2.6, duration: 1.5, ease: 'power2.in' }, 0); }
-    tl.fromTo(luz, { opacity: 0, scale: .12 }, { opacity: 1, scale: 1, duration: 1.15, ease: 'power2.in' }, n ? .45 : 0);
+    if (n) {
+      G.fromTo(n.u.onda, { r: 0, f: 1 }, { r: 1.2, f: 0, duration: 1.6, ease: 'power1.out', overwrite: 'auto' });
+      tl.to(n.u, { zoom: 7, duration: 1.7, ease: 'power2.in' }, 0)
+        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .8)
+        .to(n.u.chispa, { a: 0, duration: .5, ease: 'power1.in' }, 1.05);
+    }
     tl.add(() => {
       scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
-      P.classList.add('is-luz'); n && n.parar();
       H.classList.remove('adp-on');
-      llegada(.25);
-    });
-    tl.to(luz, { opacity: 0, scale: 1.18, duration: 1.2, ease: 'power2.out' }, '+=.08');
-    tl.add(() => P.remove());
+      llegada(.2);
+    }, n ? .9 : 0);
+    tl.to(P, { opacity: 0, duration: 1, ease: 'power2.inOut' }, n ? .9 : 0);
+    tl.add(() => { n && n.parar(); P.remove(); });
   }
 
   /* gestos: rueda, teclas, deslizar o tocar */

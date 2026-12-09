@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 10 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 11 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -28,9 +28,11 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiarla.
-- **Un concepto distinto por sección.** La neurona completa vive solo en la entrada y en «Ideas en movimiento». Las demás secciones cuentan otra parte de ella.
-  - No repetir la neurona ni las «esporas» (puntos sueltos con conexiones) de sección en sección.
-  - En la ronda 8 el usuario se molestó justamente por eso.
+- **Un solo fondo animado: el «mapa de actividad»** (ronda 11, a pedido del usuario: le gusta el de Servicios y siente que hace juego con el humo de la portada).
+  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada, rodea el video de «Ideas en movimiento», sigue la atención en Servicios y se junta en la chispa del cierre. La marca de agua es un fragmento del mismo mapa a tinta.
+  - Cada sección le da un comportamiento distinto. Las secciones claras quedan sin fondo animado.
+  - Ya no se dibuja la neurona literal (`neurona.js` quedó sin uso). No volver a mezclar otros estilos de fondo: neuronas, «esporas», arcos o anillos.
+  - En la ronda 8 el usuario se molestó por repetir la neurona y las esporas de sección en sección.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
 - **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
   - etiqueta de sección = punto de 6 px y una palabra en monoespaciada;
@@ -38,8 +40,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - párrafo del encabezado a la derecha, en la misma línea en todas las secciones;
   - filas con línea fina en vez de tarjetas;
   - botón lleno solo para la acción principal y texto subrayado con flecha para lo secundario;
-  - un borde izquierdo común y un solo espacio entre secciones del mismo color.
+  - un borde izquierdo común.
   - Antes de diseñar algo nuevo, usa estas piezas. En la ronda 9 los planes tenían un diseño distinto y al usuario no le gustó.
+- **Alternar tinta y papel** (ronda 11): el usuario notaba que secciones seguidas del mismo color parecían una sola. Orden: portada · qué hacemos · video y reels · proyectos y cifras · servicios · equipo · proceso · clientes · planes · preguntas · cierre y footer. Cada sección con su espacio completo.
 - **No numerar nada:** ni secciones («01, 02…»), ni proyectos, ni cifras. Al usuario no le gusta.
 - **Animaciones** sobrias, nunca exageradas.
 - Nada de fondos difuminados ni manchas borrosas, teléfonos como forma, mosaicos con jerarquía desigual, ni la «canica negra».
@@ -93,16 +96,21 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - La marca de agua deja un claro alrededor del texto. La entrada perdió los rectángulos oscuros de la frase.
   - Investigación y diagnóstico completos en `INVESTIGACION-ronda10.md`.
 
+- **Ronda 11** (pedido: que la entrada, «Ideas en movimiento» y el cierre se sientan de la misma familia que Servicios y la portada, y que se note el cambio entre secciones):
+  - El mapa de actividad pasa a ser el único fondo animado: entrada (chispa → ondas → ideas que se unen → una marca; al entrar el mapa se abre sobre la portada), video (las curvas lo rodean y una onda al llegar), cierre en tinta (las curvas se juntan en la chispa, que baja al footer) y marca de agua (fragmento del mapa).
+  - Alternancia tinta y papel: Equipo antes de Proceso, Planes en tinta con las filas de Servicios, espacio completo en cada sección y una línea fina entre el video y Reels.
+  - Investigación y fuentes en `INVESTIGACION-ronda11.md`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
 - `assets/mezcla/` (el código de la línea):
   - `base.js`: utilidades.
   - `gl.js`: capa WebGL común y ruido.
-  - `neurona.js`: la neurona WebGL.
+  - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
   - `inmersion.js`: la entrada.
   - `visor.js`: el visor de proyectos.
-  - `fondos.js`: el mapa de actividad (servicios) y la chispa del cierre.
+  - `fondos.js`: el mapa de actividad en sus cuatro usos (entrada, video, servicios y cierre).
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.

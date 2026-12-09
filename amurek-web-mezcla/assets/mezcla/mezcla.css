@@ -1,11 +1,12 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 9)
+   AMUREK · mezcla · línea «Neurona» (ronda 11)
    1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta profunda #0B5C45.
-   2. El concepto: la idea como una chispa que se enciende. La neurona completa (neurona.js, WebGL) vive solo en
-      la entrada y en «Ideas en movimiento»; las demás secciones cuentan otra parte de ella, sin repetirse:
-      la marca de agua son líneas finas y el punto de la marca, los proyectos entran como una cortina de luz,
-      los servicios flotan sobre un mapa de actividad, las cifras giran y encienden la chispa, el proceso arma
-      el isotipo y termina en una gráfica limpia y el cierre devuelve la chispa.
+   2. El concepto: la idea como una chispa que enciende la actividad del cerebro. Un solo fondo animado, el «mapa de
+      actividad» (fondos.js, WebGL: curvas de nivel finísimas), cuenta la chispa en las secciones oscuras: nace en la
+      entrada, rodea el video de «Ideas en movimiento», sigue la atención en servicios y se junta en la chispa del
+      cierre. La marca de agua es un fragmento del mismo mapa a tinta. Las secciones alternan tinta y papel:
+      portada · qué hacemos · video y reels · proyectos y cifras · servicios · equipo · proceso · clientes ·
+      planes · preguntas · cierre y footer.
    3. Un solo sistema editorial (ronda 10), el mismo en cada sección:
       · etiqueta: el punto de la marca + el nombre de la sección en monoespaciada, sin números;
       · título grande que termina en el punto de la marca (menta sobre tinta, menta profunda sobre papel);
@@ -30,21 +31,21 @@
 .mz-k { display: flex; align-items: center; gap: .7em; margin: 0; font: 500 .76rem/1.2 var(--f-mono, "Roboto Mono", ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; color: #6E6E6C; }
 .mz-k::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--mz-profunda); }
 .mz-cab__k { grid-column: 1 / -1; margin-bottom: -6px; }
-:is(.mz-proc, .mz-svc, .mz-reels) .mz-k { color: rgba(245, 245, 243, .55); }
-:is(.mz-proc, .mz-svc, .mz-reels) .mz-k::before { background: var(--mz-menta); }
+:is(.mz-proc, .mz-svc, .mz-reels, .mz-pl) .mz-k { color: rgba(245, 245, 243, .55); }
+:is(.mz-proc, .mz-svc, .mz-reels, .mz-pl) .mz-k::before { background: var(--mz-menta); }
 .mz-cab__p { justify-self: end; max-width: 40ch; margin: 0; font-size: clamp(1rem, 1.15vw, 1.14rem); line-height: 1.6; color: var(--ink-2, #BDBDBA); text-wrap: pretty; }
 @media (max-width: 880px) { .mz-cab { grid-template-columns: minmax(0, 1fr); } .mz-cab__p { justify-self: start; } }
 /* el punto de la marca al final de cada título: menta sobre tinta, menta profunda sobre papel.
    Al revelar el título palabra por palabra, el punto no se separa de la última palabra. */
 .js .gen .ad-dot .w { display: inline; }
-html.ad :is(#hacemos, #proyectos, #cifras, #equipo, #testimonios, #planes, #faq) .ad-dot { color: var(--mz-profunda); }
+html.ad :is(#hacemos, #proyectos, #cifras, #equipo, #testimonios, #faq) .ad-dot { color: var(--mz-profunda); }
 /* «Qué hacemos», opiniones y preguntas vienen de la base: se alinean al mismo borde y a la misma cabecera */
 html.ad :is(#hacemos .statement__head, #testimonios .tsm__head) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 40px; padding-inline: var(--edge, var(--pad-x)); }
 html.ad #hacemos .statement__head .mz-k, html.ad #testimonios .tsm__head > p.mz-k { justify-self: start; max-width: none; margin-bottom: -6px; font: 500 .76rem/1.2 var(--f-mono, "Roboto Mono", ui-monospace, monospace); letter-spacing: .06em; color: #6E6E6C; }
 html.ad :is(#hacemos .statement__head, #testimonios .tsm__head) > p:last-child { justify-self: end; max-width: 40ch; margin: 0; font-size: clamp(1rem, 1.15vw, 1.14rem); line-height: 1.6; text-wrap: pretty; }
 html.ad #testimonios .tsm__panel { padding-block: 0; }
-html.ad #testimonios.tsm { padding-block: 0 var(--mz-pad); }
-html.ad #faq.sec { padding-top: 0 !important; }
+html.ad #testimonios.tsm { padding-block: var(--mz-pad); }
+html.ad #faq.sec { padding-block: var(--mz-pad) !important; }
 /* portada, cierre y footer: el mismo borde izquierdo que el menú y el resto de secciones */
 html.ad :is(#cta .cta3__panel, .ht, .hero4__in, .foot7__in) { padding-inline: var(--edge, 55px); }
 html.ad .hcard { right: var(--edge, 55px); }
@@ -137,7 +138,8 @@ html.ad #equipo.mz-eq { position: relative; overflow: hidden; padding-block: var
 /* =========================================================
    REELS · cinta continua: avanza sola; la pieza que cruza el centro se agranda, toma color y se reproduce
    ========================================================= */
-.mz-reels { position: relative; overflow: hidden; background: var(--mz-tinta); color: var(--mz-papel); padding-block: clamp(24px, 4vw, 64px) var(--mz-pad); }
+.mz-reels { position: relative; overflow: hidden; background: var(--mz-tinta); color: var(--mz-papel); padding-block: clamp(40px, 5vw, 80px) var(--mz-pad); }
+.mz-reels > .wrap > .mz-cab { padding-top: clamp(30px, 3.4vw, 48px); border-top: 1px solid rgba(245, 245, 243, .14); }
 .mz-rl { --w: min(320px, 23vw, 38vh); --gap: clamp(14px, 1.8vw, 28px); position: relative; overflow: hidden; }
 .mz-rl__pista { display: flex; align-items: center; gap: var(--gap); width: max-content; height: calc(var(--w) * 16 / 9 + 8px); margin: 0; padding: 0; list-style: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; cursor: grab; }
 .mz-rl__pista:active { cursor: grabbing; }
@@ -150,12 +152,12 @@ html.ad #equipo.mz-eq { position: relative; overflow: hidden; padding-block: var
 .mz-rl__ir:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: -4px; }
 .mz-rl__am { display: none; }
 
-/* ---------- marca de agua · neurona a tinta en la esquina superior derecha, cortada por el borde (mezcla.js) ---------- */
+/* ---------- marca de agua · un fragmento del mapa a tinta en la esquina superior derecha, cortado por el borde (mezcla.js) ---------- */
 [data-marca] { position: relative; isolation: isolate; }
 .mz-marca { position: absolute; z-index: -1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 
 
-/* ---------- la neurona detrás de «Ideas en movimiento» ---------- */
+/* ---------- el mapa que rodea el video de «Ideas en movimiento» ---------- */
 .mz-reel__gl { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
 .mz-reel.con-gl .mz-reel__gl { opacity: 1; }
 
@@ -285,34 +287,35 @@ html.ad #cifras .tsm__stats.mz-cifras b { display: inline-flex; align-items: bas
 .js .mz-cifras.is-in li > p, .mz-cifras.quieto li > p { opacity: 1; translate: 0 0; }
 
 /* =========================================================
-   PLANES (ronda 10) · la misma gramática que servicios y proyectos, sobre papel y sin fondo animado: cada plan
-   es una fila entre líneas finas con su nombre (y el punto de la marca al elegirlo), lo que incluye con el punto
-   como viñeta y la acción a la derecha. Al pasar el mouse la línea superior se dibuja en menta profunda.
+   PLANES (rondas 10 y 11) · la misma gramática que servicios, sobre tinta (ronda 11, para alternar con las
+   secciones claras de antes y después) y sin fondo animado: cada plan es una fila entre líneas finas con su nombre
+   (y el punto de la marca al elegirlo), lo que incluye con el punto como viñeta y la acción a la derecha.
+   Al pasar el mouse la línea superior se dibuja en menta.
    ========================================================= */
-html.ad #planes.mz-pl { position: relative; isolation: isolate; overflow: hidden; margin-block: 0; padding-block: 0 var(--mz-pad); background: var(--mz-papel); color: var(--mz-tinta); }
-html.ad #planes.mz-pl .h1 { color: var(--mz-tinta); }
-html.ad #planes.mz-pl .mz-cab__p { color: #4A4A48; }
-.mz-pl__l { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(10, 10, 10, .14); }
-.mz-pl__it { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) clamp(220px, 18vw, 260px); align-items: center; gap: clamp(18px, 3vw, 48px); padding: clamp(28px, 3.2vw, 44px) 0; border-bottom: 1px solid rgba(10, 10, 10, .14); }
-.mz-pl__it::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--mz-profunda); transform-origin: left; scale: 0 1; transition: scale .8s var(--mz-sale); }
+html.ad #planes.mz-pl { position: relative; isolation: isolate; overflow: hidden; margin-block: 0; padding-block: var(--mz-pad); background: var(--mz-tinta); color: var(--mz-papel); }
+html.ad #planes.mz-pl .h1 { color: var(--mz-papel); }
+html.ad #planes.mz-pl .mz-cab__p { color: rgba(245, 245, 243, .74); }
+.mz-pl__l { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(245, 245, 243, .16); }
+.mz-pl__it { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) clamp(220px, 18vw, 260px); align-items: center; gap: clamp(18px, 3vw, 48px); padding: clamp(28px, 3.2vw, 44px) 0; border-bottom: 1px solid rgba(245, 245, 243, .16); }
+.mz-pl__it::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--mz-menta); transform-origin: left; scale: 0 1; transition: scale .8s var(--mz-sale); }
 .mz-pl__t { margin: 0 0 10px; font: 600 clamp(2rem, 3.4vw, 3.4rem)/1 var(--f-display); letter-spacing: -.045em; }
 .mz-pl__t::after { content: "."; color: transparent; transition: color .45s ease; }
-.mz-pl__tx p { max-width: 44ch; margin: 0; line-height: 1.55; color: #4A4A48; }
+.mz-pl__tx p { max-width: 44ch; margin: 0; line-height: 1.55; color: rgba(245, 245, 243, .7); }
 .mz-pl__f { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.mz-pl__f li { display: flex; align-items: baseline; gap: 12px; color: #2E2E2C; }
-.mz-pl__f li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--mz-profunda); translate: 0 -.18em; }
+.mz-pl__f li { display: flex; align-items: baseline; gap: 12px; color: rgba(245, 245, 243, .86); }
+.mz-pl__f li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--mz-menta); translate: 0 -.18em; }
 .mz-pl__act { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.mz-pl__i { font: 500 .72rem/1.2 var(--f-mono, "Roboto Mono", monospace); letter-spacing: .06em; text-transform: uppercase; color: #6E6E6C; }
+.mz-pl__i { font: 500 .72rem/1.2 var(--f-mono, "Roboto Mono", monospace); letter-spacing: .06em; text-transform: uppercase; color: rgba(245, 245, 243, .5); }
 @media (hover: hover) and (pointer: fine) {
   .mz-pl__it:hover::before { scale: 1 1; }
-  .mz-pl__it:hover .mz-pl__t::after { color: var(--mz-profunda); }
+  .mz-pl__it:hover .mz-pl__t::after { color: var(--mz-menta); }
 }
-html.ad #planes .btn--dark { background: #0A0A0A; color: #F5F5F3; }
-html.ad #planes .btn--dark .dot { background: #74EDC0; }
-html.ad #planes .btn--dark:hover { background: #1A1A1A; }
-.mz-pl__meet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: clamp(26px, 3vw, 40px); --mz-l: var(--mz-profunda); }
-.mz-pl__meet p { max-width: 62ch; margin: 0; line-height: 1.55; color: #4A4A48; }
-.mz-pl__meet b { font-weight: 600; color: var(--mz-tinta); }
+html.ad :is(#planes, #cta) .btn--light { border-color: var(--mz-papel); background: var(--mz-papel); color: var(--mz-tinta); }
+html.ad :is(#planes, #cta) .btn--light .dot { background: var(--mz-profunda); opacity: 1; }
+html.ad :is(#planes, #cta) .btn--light:hover { background: #FFFFFF; }
+.mz-pl__meet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: clamp(26px, 3vw, 40px); --mz-l: var(--mz-menta); }
+.mz-pl__meet p { max-width: 62ch; margin: 0; line-height: 1.55; color: rgba(245, 245, 243, .7); }
+.mz-pl__meet b { font-weight: 600; color: var(--mz-papel); }
 .mz-pl__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 @media (max-width: 1000px) {
   .mz-pl__it { grid-template-columns: minmax(0, 1fr) 220px; }
@@ -338,15 +341,21 @@ html.ad #faq .faq3__card p span { color: #4A4A48; }
 html.ad #foot .foot7__fld { border-radius: 8px; }
 html.ad #foot .foot7__fld .btn { border-radius: 5px; }
 
-/* ---------- cierre: la lista lleva el punto de la marca en lugar de íconos ---------- */
-html.ad #cta .cta3__list i { width: 6px; height: 6px; border-radius: 50%; background: #0A0A0A; }
+/* ---------- cierre (ronda 11): sobre tinta, que sigue sin corte en el footer; la lista lleva el punto de la marca ---------- */
+html.ad #cta { background: var(--mz-papel); color: var(--mz-papel); }
+html.ad #cta .cta3__panel { background: var(--mz-tinta); }
+html.ad #cta .cta3__in .h1 { color: var(--mz-papel); }
+html.ad #cta .cta3__in > p { color: rgba(245, 245, 243, .74); }
+html.ad #cta .ad-cta-dot { color: var(--mz-menta); }
+html.ad #cta .cta3__list li { color: rgba(245, 245, 243, .86); }
+html.ad #cta .cta3__list i { width: 6px; height: 6px; border-radius: 50%; background: var(--mz-menta); }
 
-/* ---------- cierre · «la chispa vuelve»: el arco menta baja al footer y suelta anillos finísimos (fondos.js, WebGL) ---------- */
+/* ---------- cierre · las curvas del mapa se juntan en la chispa y bajan al footer (fondos.js, WebGL) ---------- */
 html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(transparent 62%, #0A0A0A); }
+@media (max-width: 700px) { html.ad #cta .cta3__panel { padding-bottom: 220px; } }
 
 /* =========================================================
-   ENTRADA INMERSIVA · un recorrido de cinco pasos con la neurona; la última pantalla invita a entrar
+   ENTRADA INMERSIVA · un recorrido de cinco pasos con el mapa de actividad; la última pantalla invita a entrar
    ========================================================= */
 .mz-in { position: fixed; inset: 0; z-index: 999; overflow: hidden; background: var(--mz-tinta); color: var(--mz-papel); user-select: none; -webkit-user-select: none; }
 .mz-in[hidden] { display: none; }
@@ -371,11 +380,6 @@ html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(transparent 62%, 
 .mz-in__guia.is-ve { opacity: 1; }
 .mz-in__guia.is-fuera { opacity: 0; }
 .mz-in__guia.is-final { color: var(--mz-menta); }
-.mz-in__luz { position: absolute; z-index: 3; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
-  background: radial-gradient(closest-side, #FFFFFF 0%, #F8FFFC 26%, #F5F5F3 60%, rgba(205, 247, 231, .92) 67%, rgba(116, 237, 192, .38) 75%, rgba(116, 237, 192, 0) 84%); }
-.mz-in.is-luz { background: transparent; }
-.mz-in.is-luz :is(.mz-in__gl, .mz-in__st, .mz-in__guia) { display: none; }
-.mz-in.is-luz::after { display: none; }
 .mz-in__guia i { position: relative; width: 18px; height: 28px; border: 1.5px solid rgba(245, 245, 243, .45); border-radius: 10px; }
 .mz-in__guia i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--mz-menta); animation: mzRueda 1.8s ease-in-out infinite; }
 @keyframes mzRueda { 0% { translate: 0 0; opacity: 1; } 70% { translate: 0 8px; opacity: 0; } 100% { translate: 0 0; opacity: 0; } }

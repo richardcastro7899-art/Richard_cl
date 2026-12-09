@@ -1,8 +1,9 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 9)
-   El concepto: la idea como una chispa/neurona que se enciende. Cada sección lo cuenta de otra manera, sin repetir:
-   - marca de agua: una neurona a tinta reducida a líneas finas y el punto de la marca, en la esquina; se dibuja una vez
-   - showreel «Ideas en movimiento»: la neurona (neurona.js, WebGL) se enciende detrás del video
+   AMUREK · mezcla · línea «Neurona» (ronda 11)
+   El concepto: la idea como una chispa que enciende la actividad del cerebro. Desde la ronda 11 un solo fondo animado,
+   el «mapa de actividad» (fondos.js, WebGL), cuenta esa chispa en las secciones oscuras; las claras quedan limpias:
+   - marca de agua: un fragmento del mismo mapa a tinta (unas pocas curvas y el punto), en la esquina; se dibuja una vez
+   - showreel «Ideas en movimiento»: las curvas rodean el video como el agua a una piedra; al llegar, una onda
    - reels: cinta continua; solo se reproduce la pieza del centro
    - proyectos: índice con visor (visor.js, WebGL): «cortina de luz», la imagen nueva entra con un borde orgánico
      suave y un zoom muy leve, en el sentido del scroll
@@ -10,60 +11,39 @@
      está la atención
    - cifras: contador mecánico, línea fina que se dibuja y la chispa al terminar
    - proceso: 2D, 64 puntos: idea (neurona) → red → el isotipo exacto en construcción → crecimiento (gráfica limpia)
-   - planes: editorial, sin fondo animado (es donde se decide: lectura primero)
-   - cierre: «la chispa vuelve» (fondos.js, WebGL): el arco menta baja al footer y suelta anillos finísimos
+   - planes: filas sobre tinta, sin fondo animado (es donde se decide: lectura primero)
+   - cierre: todas las curvas se juntan en la chispa; al bajar, desciende hacia el footer y se apaga
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { neurona } from './neurona.js?v=4';
 import { visor } from './visor.js?v=3';
-import { actividad, chispa } from './fondos.js?v=3';
+import { actividad, chispa, video } from './fondos.js?v=6';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
-const conNeurona = (cv, ini) => { try { return neurona(cv, ini); } catch (e) { console.error(e); return null; } };
 
 /* ---------------------------------------------------------
-   MARCA DE AGUA · una neurona a tinta reducida a lo esencial (ronda 9): solo líneas de un mismo grosor fino,
-   pocas ramas largas, y donde las ramas se juntan, el punto de la marca (sin cuerpo relleno). Sale de la
-   esquina superior derecha, cortada por el borde. Se dibuja una sola vez al entrar en la sección y queda quieta.
+   MARCA DE AGUA · un fragmento del mapa de actividad a tinta (ronda 11; antes, una neurona de Cajal): unas pocas
+   curvas de nivel de un mismo grosor fino, cada vez más separadas, alrededor del punto de la marca, que queda en la
+   esquina superior derecha, cortado por el borde. Las curvas nunca se cruzan (todas tienen la misma ondulación).
+   Se dibujan una sola vez al entrar en la sección, de adentro hacia afuera, y quedan quietas.
    --------------------------------------------------------- */
-function trazosCajal(w, R) {
+function trazosMapa(w, R) {
   const r = azar(23), trazos = [];
-  const sx = w - R * .2, sy = R * .1;
-  const curva = (x, y, x2, y2, mx, my, d0) => {
-    const pts = [];
-    let d = d0, px = x, py = y;
-    for (let i = 0; i <= 14; i++) {
-      const u = i / 14, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
-      const qx = a * x + b * mx + c * x2, qy = a * y + b * my + c * y2;
-      d += Math.hypot(qx - px, qy - py); pts.push([qx, qy, d]); px = qx; py = qy;
+  const cx = w - R * .16, cy = R * .1;
+  const f = [r() * 6.2832, r() * 6.2832, r() * 6.2832];
+  const ondula = (a, k) => .075 * Math.sin(a * 2 + f[0] + k * .05) + .045 * Math.sin(a * 3 + f[1] - k * .04) + .025 * Math.sin(a * 5 + f[2]);
+  for (let k = 0; k < 7; k++) {
+    const rk = R * (.07 + .13 * k + .012 * k * k), s = Math.min(1, .35 + k * .2), pts = [];
+    let d = k * R * .09, px = 0, py = 0;
+    for (let i = 0; i <= 140; i++) {
+      const a = i / 140 * 6.2832, rr = rk * (1 + ondula(a, k) * s);
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * .84;
+      if (i) d += Math.hypot(x - px, y - py);
+      pts.push([x, y, d]); px = x; py = y;
     }
-    trazos.push(pts); return d;
-  };
-  const rama = (x, y, ang, len, nivel, d0) => {
-    const dobla = (r() - .5) * .45, ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
-    const d = curva(x, y, ex, ey, x + Math.cos(ang + dobla) * len * .55, y + Math.sin(ang + dobla) * len * .55, d0);
-    if (nivel <= 0) return;
-    const abre = .34 + r() * .2;
-    rama(ex, ey, ang - abre, len * (.62 + r() * .14), nivel - 1, d);
-    rama(ex, ey, ang + abre, len * (.62 + r() * .14), nivel - 1, d);
-  };
-  /* dendrita apical: una línea larga que entra en diagonal, con dos ramas laterales y un penacho al final */
-  let x = sx, y = sy, ang = Math.PI * .7, d = 0;
-  for (let i = 0; i < 5; i++) {
-    ang += (r() - .5) * .12;
-    const l = R * .14, nx = x + Math.cos(ang) * l, ny = y + Math.sin(ang) * l;
-    d = curva(x, y, nx, ny, (x + nx) / 2 + (r() - .5) * 4, (y + ny) / 2, d);
-    if (i === 1) rama(nx, ny, ang + .9, R * .16, 1, d);
-    if (i === 3) rama(nx, ny, ang - .85, R * .13, 0, d);
-    x = nx; y = ny;
+    trazos.push(pts);
   }
-  rama(x, y, ang - .3, R * .14, 1, d);
-  rama(x, y, ang + .35, R * .11, 0, d);
-  /* basales y axón: pocas, casi todas salen del cuadro */
-  for (const a of [-2.2, -.2, 1.25]) rama(sx, sy, a, R * .13, 1, 0);
-  curva(sx, sy, sx - R * .05, sy + R * .5, sx + R * .03, sy + R * .26, 0);
-  return { trazos, punto: [sx, sy], largo: Math.max(...trazos.map((t) => t[t.length - 1][2])) };
+  return { trazos, punto: [cx, cy], largo: Math.max(...trazos.map((t) => t[t.length - 1][2])) };
 }
 function marcas() {
   $$('[data-marca]').forEach((host) => {
@@ -105,7 +85,7 @@ function marcas() {
       w = cv.clientWidth; h = cv.clientHeight; const clave = `${w}x${h}`;
       if (!w || !h || clave === antes) return; antes = clave;
       dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      dib = trazosCajal(w, w < 700 ? Math.min(240, w * .46) : Math.min(440, Math.max(300, w * .27)));
+      dib = trazosMapa(w, w < 700 ? Math.min(240, w * .46) : Math.min(440, Math.max(300, w * .27)));
       pintar();
     };
     new ResizeObserver(medir).observe(cv); medir();
@@ -120,16 +100,16 @@ function marcas() {
 }
 
 /* ---------------------------------------------------------
-   SHOWREEL · el video baja hasta su lugar en la frase; la neurona crece detrás de él, con el núcleo
-   siempre a sus espaldas. Cuando el video llega, la neurona late (sinapsis encendidas).
+   SHOWREEL · el video baja hasta su lugar en la frase. Detrás, el mapa de actividad lo rodea como el agua a una
+   piedra (las curvas corren paralelas a su borde); cuando el video llega, una sola onda recorre el mapa.
    --------------------------------------------------------- */
 function showreel() {
   const sec = $('#showreel'); if (!sec) return;
   const fija = $('.mz-reel__fija', sec), caja = $('.mz-reel__v', sec), hueco = $('.mz-reel__hueco', sec);
   const palabras = $$('.mz-reel__w', sec), extras = $$('.mz-reel__dato, .mz-reel__play', sec);
-  const n = conNeurona($('.mz-reel__gl', sec), { luz: 0, esc: 1.45, crece: .2 });
-  if (n) sec.classList.add('con-gl');
-  if (quieto) { sec.classList.add('quieto'); if (n) { n.u.luz = .8; n.u.crece = 1; } return; }
+  let n = null;
+  try { n = video($('.mz-reel__gl', sec), { quieto }); sec.classList.add('con-gl'); } catch (e) { console.error(e); }
+  if (quieto) { sec.classList.add('quieto'); if (n) { const r = caja.getBoundingClientRect(), f = fija.getBoundingClientRect(); n.caja(r.left - f.left, r.top - f.top, r.width, r.height, 22); n.luz(.8); } return; }
   let p = -1, llego = false;
   animar(sec, (t, dt) => {
     const meta = avance(sec); p = p < 0 ? meta : p + (meta - p) * Math.min(1, dt * 8);
@@ -142,10 +122,9 @@ function showreel() {
     palabras.forEach((w, i) => { const v = entre(p, .46 + i * .09, .74 + i * .07); w.style.opacity = v; w.style.translate = `0 ${((1 - v) * .42).toFixed(3)}em`; });
     const a = 1 - entre(p, .14, .34); extras.forEach((e) => { e.style.opacity = a; });
     if (n) {
-      n.u.luz = entre(p, .3, .62) * (1 - entre(p, .94, 1) * .6);
-      n.u.crece = .2 + .9 * entre(p, .32, .8);
-      n.mover(0, (L + A / 2 - W / 2) / (H / 2), -(T + B / 2 - H / 2) / (H / 2));
-      if (!llego && k > .97) { llego = true; n.pulsar(1); }
+      n.caja(L, T, A, B, mezcla(W < 700 ? 22 : 28, alto * .2, k));
+      n.luz(.35 + .65 * entre(p, .12, .5) * (1 - entre(p, .94, 1) * .5));
+      if (!llego && k > .97) { llego = true; n.onda(); }
       if (k < .6) llego = false;
     }
   });
@@ -566,9 +545,9 @@ function proceso() {
 }
 
 /* ---------------------------------------------------------
-   CIERRE · «la chispa vuelve» (fondos.js, WebGL, ronda 9): el menta del cierre es el punto de la marca visto muy
-   de cerca; su borde baja al footer como un arco y desde él salen anillos finísimos, una señal que se propaga
-   y se apaga en la tinta. La página empieza con una chispa (la entrada) y termina con ella.
+   CIERRE · sobre tinta, todas las curvas del mapa de actividad se juntan en la chispa (fondos.js, WebGL, ronda 11).
+   Al bajar, la chispa desciende hacia el footer y el mapa se apaga en la tinta, que sigue sin corte en el footer.
+   La página empieza con una chispa (la entrada) y termina con ella.
    --------------------------------------------------------- */
 function cierre() {
   const sec = $('#cta'), cv = sec && $('.mz-cta__gl', sec); if (!cv) return;
