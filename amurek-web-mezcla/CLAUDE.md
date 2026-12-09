@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 9 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 10 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -32,6 +32,15 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - No repetir la neurona ni las «esporas» (puntos sueltos con conexiones) de sección en sección.
   - En la ronda 8 el usuario se molestó justamente por eso.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
+- **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
+  - etiqueta de sección = punto de 6 px y una palabra en monoespaciada;
+  - títulos del mismo tamaño que terminan en el punto de la marca;
+  - párrafo del encabezado a la derecha, en la misma línea en todas las secciones;
+  - filas con línea fina en vez de tarjetas;
+  - botón lleno solo para la acción principal y texto subrayado con flecha para lo secundario;
+  - un borde izquierdo común y un solo espacio entre secciones del mismo color.
+  - Antes de diseñar algo nuevo, usa estas piezas. En la ronda 9 los planes tenían un diseño distinto y al usuario no le gustó.
+- **No numerar nada:** ni secciones («01, 02…»), ni proyectos, ni cifras. Al usuario no le gusta.
 - **Animaciones** sobrias, nunca exageradas.
 - Nada de fondos difuminados ni manchas borrosas, teléfonos como forma, mosaicos con jerarquía desigual, ni la «canica negra».
 - **No fijar secciones con el scroll** salvo donde de verdad aporte.
@@ -72,8 +81,17 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Proceso:** la última etapa no se veía bien → gráfica limpia y alineada, sin temblor, y se queda más tiempo en pantalla.
   - **Planes:** feos y con líneas de medicina → editorial en papel, sin fondo animado, número grande (04 / 12).
   - **Cierre:** las fibras no iban con el concepto → «la chispa vuelve» (WebGL): arco menta y anillos finísimos hacia el footer.
-  - Encabezados de sección en monoespaciada: «(01) Proyectos» … «(07) Preguntas».
+  - Encabezados de sección en monoespaciada con número (se quitó el número en la ronda 10).
   - Con el visto bueno del usuario: las cifras pasan a una sección propia tras Proyectos, las opiniones se mueven antes de Planes y se quitan los «Cotiza tu proyecto» repetidos de Servicios y Proceso. Orden: Proyectos → Cifras → Servicios → Proceso → Equipo → Clientes → Planes → Preguntas → Cierre.
+
+- **Ronda 10** (pedido: analizar todo, investigar diseño de agencias premium como nk.studio y que todo luzca como una misma línea):
+  - Un solo sistema editorial para todo el home (ver «Reglas de diseño»). Sin numeración.
+  - **Planes** pasan a filas con la misma gramática que Servicios; se quitó el «04 / 12».
+  - **Opiniones** y **Preguntas** sin tarjetas: filas y citas con línea fina.
+  - **Servicios:** encabezado común; enlaces «Cotizar … →» y «Qué incluye» en vez de dos botones.
+  - Portada, cierre y footer alineados al borde común; el punto del título ya no cae solo en otra línea.
+  - La marca de agua deja un claro alrededor del texto. La entrada perdió los rectángulos oscuros de la frase.
+  - Investigación y diagnóstico completos en `INVESTIGACION-ronda10.md`.
 
 ## Archivos clave
 

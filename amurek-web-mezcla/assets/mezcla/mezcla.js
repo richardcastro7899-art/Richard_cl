@@ -91,6 +91,15 @@ function marcas() {
       ctx.stroke();
       ctx.fillStyle = `rgba(11,92,69,${(.6 * lim(u * 3)).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(dib.punto[0], dib.punto[1], 3, 0, 6.2832); ctx.fill();
+      /* un claro para leer (ronda 10): las líneas se desvanecen alrededor de cada texto de la sección */
+      const caja = cv.getBoundingClientRect();
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.filter = 'blur(12px)'; ctx.fillStyle = '#000';
+      for (const el of $$('h2, p, .mz-k', host)) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.top - caja.top > h || r.left - caja.left > w) continue;
+        ctx.fillRect(r.left - caja.left - 22, r.top - caja.top - 16, r.width + 44, r.height + 32);
+      }
+      ctx.restore();
     };
     const medir = () => {
       w = cv.clientWidth; h = cv.clientHeight; const clave = `${w}x${h}`;
@@ -100,6 +109,7 @@ function marcas() {
       pintar();
     };
     new ResizeObserver(medir).observe(cv); medir();
+    addEventListener('load', pintar, { once: true });
     if (quieto) return;
     alVer(host, () => {
       const t0 = performance.now();
@@ -321,8 +331,6 @@ function cifras() {
   L.classList.add('mz-cifras');
   lis.forEach((li, i) => {
     li.style.setProperty('--k', i);
-    const p = $('p', li);
-    if (p) { const n = document.createElement('span'); n.className = 'mz-cifras__n'; n.textContent = `${String(i + 1).padStart(2, '0')} —`; p.prepend(n, ' '); }
     const num = $('.ad-num', li); if (!num) return;
     const valor = num.textContent.trim();
     num.textContent = '';
@@ -535,7 +543,8 @@ function proceso() {
       ctx.stroke();
       const ex = pos[(CUR - 1) * 2], ey = pos[(CUR - 1) * 2 + 1];
       ctx.strokeStyle = `rgba(${M},${(.5 * w3).toFixed(3)})`; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, 6.2832); ctx.stroke();
-      ctx.font = `500 ${S < 400 ? 10 : 11}px "Roboto Mono", ui-monospace, monospace`; ctx.fillStyle = `rgba(245,245,243,${(.5 * w3).toFixed(3)})`;
+      const wl = Math.max(0, (w3 - .6) / .4); /* los rótulos solo cuando la gráfica ya está armada */
+      ctx.font = `500 ${S < 400 ? 10 : 11}px "Roboto Mono", ui-monospace, monospace`; ctx.fillStyle = `rgba(245,245,243,${(.5 * wl).toFixed(3)})`;
       ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText('LANZAMIENTO', xa, yb + 12);
       ctx.textAlign = 'right'; ctx.fillText('CRECIMIENTO', xz, yb + 12);
       ctx.globalCompositeOperation = 'lighter';
@@ -577,4 +586,19 @@ function entradas() {
   addEventListener('load', () => els.forEach((e) => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) e.classList.add('is-in'); }));
 }
 
-[marcas, showreel, reels, proyectos, servicios, cifras, proceso, cierre, entradas].forEach(seguro);
+/* ---------------------------------------------------------
+   EL PUNTO DE LA MARCA (ronda 10): cada título de sección termina en él. Al revelar el título palabra por
+   palabra (main.js), el punto quedaba como una pieza suelta y podía caer solo en la línea siguiente; aquí se
+   pega a la última palabra para que viajen juntos.
+   --------------------------------------------------------- */
+function puntos() {
+  const pegar = () => $$('.gen .ad-dot').forEach((d) => {
+    const w = d.previousElementSibling;
+    if (!w || !w.classList.contains('w') || w.contains(d)) return;
+    const suelto = $('.w', d); if (suelto) suelto.replaceWith(suelto.textContent);
+    w.append(d);
+  });
+  pegar(); addEventListener('load', pegar, { once: true });
+}
+
+[puntos, marcas, showreel, reels, proyectos, servicios, cifras, proceso, cierre, entradas].forEach(seguro);
