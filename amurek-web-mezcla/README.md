@@ -22,7 +22,8 @@ Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad
 | **Reels** | Cinta continua; solo se reproduce el del centro. |
 | **Proyectos** «índice y visor» | A la izquierda, los cuatro nombres en grande con su número (01)–(04); a la derecha, el visor (`visor.js`, WebGL). Al bajar (o con el mouse) cambia el proyecto con una **«cortina de luz»**: la imagen nueva entra de abajo hacia arriba al bajar (de arriba hacia abajo al subir) con un borde orgánico muy suave y un filo menta casi invisible; a la vez se asienta de 106 % a 100 % y la anterior se oscurece. 1,3 s. Sin WebGL, una cortina recta con CSS. En el teléfono: una columna con la imagen arriba de cada nombre. |
 | **Servicios** «filas y mapa de actividad» | Cinco filas iguales con separadores finos. Detrás, un **mapa de actividad** (`fondos.js`, WebGL): curvas de nivel finísimas que se mueven muy despacio; donde está la atención (el mouse o el servicio al centro) se juntan y se encienden en menta. |
-| **Cifras** (testimonios) | Editorial: una línea fina se dibuja sobre cada cifra, los dígitos **giran como un contador mecánico** (números de ancho fijo) y al terminar se enciende **la chispa** (el punto de la marca). Etiquetas «01 —». |
+| **Cifras** (sección propia, justo después de Proyectos) | Editorial: una línea fina se dibuja sobre cada cifra, los dígitos **giran como un contador mecánico** (números de ancho fijo) y al terminar se enciende **la chispa** (el punto de la marca). Etiquetas «01 —». Desde el cierre de la ronda 9 van solas, como prueba de los proyectos que se acaban de ver. |
+| **Opiniones** (testimonios) | Movidas antes de Planes: la prueba social justo antes de decidir. Encabezado alineado al borde común. |
 | **Cómo trabajamos** | 64 puntos en 2D: **Pensamos tu idea** (neurona) → **La conectamos con tu público** (red) → **Le damos forma**: ahora es **el isotipo exacto** (mismo trazado que `AMUREK_isotipo_negro.svg`), recto, con sus anclas en los extremos y cuadrantes reales, manejadores, guías finas y rectas (círculos, ejes, corte) y las esquinas de un visor; en esta etapa los puntos no tiemblan → **Y la lanzamos**: una gráfica limpia (base recta, barras que llegan justo a la curva, guías finas, la chispa al final y los rótulos LANZAMIENTO / CRECIMIENTO); sin temblor, y la etapa se queda en pantalla más tiempo. |
 | **Planes** | Editorial y **sin fondo animado** (es donde se decide). Papel, dos columnas separadas por una línea fina, **número grande** (04 etapas · 12 meses), lista con separadores y el botón al pie. Al pasar el mouse se dibuja una línea menta profunda bajo el número. |
 | **Cierre** | **«La chispa vuelve»** (`fondos.js`, WebGL): el menta del cierre es el punto de la marca visto de cerca; su borde baja al footer como un arco amplio y suelta **anillos finísimos** que se alejan y se apagan en la tinta. Con el scroll el arco se asienta; el cursor lo atrae apenas. |
@@ -42,8 +43,8 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 `assets/mezcla/`: `neurona.js?v=4` (WebGL: hilos, puntas, sinapsis), `gl.js?v=1` (capa WebGL común y ruido),
 `visor.js?v=3` (WebGL: visor de proyectos, cortina de luz), `fondos.js?v=3` (WebGL: mapa de actividad de servicios y chispa del cierre),
-`inmersion.js?v=9` (recorrido y luz de entrada), `mezcla.js?v=26` (marca de agua, showreel, reels, proyectos, servicios, cifras, proceso,
-cierre, entradas), `mezcla.css?v=24`, `base.js`. `haz.js` y `hebras.js` quedaron sin uso desde la ronda 8.
+`inmersion.js?v=9` (recorrido y luz de entrada), `mezcla.js?v=27` (marca de agua, showreel, reels, proyectos, servicios, cifras, proceso,
+cierre, entradas), `mezcla.css?v=26`, `base.js`. `haz.js` y `hebras.js` quedaron sin uso desde la ronda 8.
 En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`.
 
 ## Verificado (9 dic 2026, ronda 9)
@@ -51,4 +52,8 @@ En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la li
 En escritorio (1440×900): marca de agua dibujándose, cortina de luz del visor (cuadro a cuadro), mapa de actividad de servicios,
 cifras girando hasta su valor con la chispa, la gráfica final del proceso entera y quieta, planes editoriales, la chispa del cierre
 y `?still`. En móvil (390×844): marca de agua, servicios, cifras, proceso, planes y cierre. Sin errores en consola.
+Orden del home desde el cierre de la ronda 9: Portada → Le damos forma → Ideas en movimiento → Reels → (01) Proyectos → Cifras → (02) Servicios →
+(03) Proceso → (04) Equipo → (05) Clientes → (06) Planes → (07) Preguntas → Cierre. Se quitaron los botones «Cotiza tu proyecto»
+repetidos de Servicios y de Proceso (cada servicio ya tiene su «Cotizar…» y el menú lo tiene siempre a la vista).
+
 No se probó en Safari ni en un móvil real.

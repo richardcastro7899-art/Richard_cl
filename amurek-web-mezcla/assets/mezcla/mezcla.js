@@ -316,7 +316,7 @@ function servicios() {
    la chispa: el punto de la marca junto al número. Sin líneas de registro médico.
    --------------------------------------------------------- */
 function cifras() {
-  const L = $('#testimonios .tsm__stats'); if (!L) return;
+  const L = $('#cifras .tsm__stats'); if (!L) return;
   const lis = $$('li', L); if (!lis.length) return;
   L.classList.add('mz-cifras');
   lis.forEach((li, i) => {

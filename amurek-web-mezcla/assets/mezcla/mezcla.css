@@ -26,7 +26,11 @@
 .mz-k { margin: 0; font: 500 .78rem/1.2 var(--f-mono, "Roboto Mono", ui-monospace, monospace); letter-spacing: .04em; text-transform: uppercase; color: #6E6E6C; }
 .mz-cab__k { grid-column: 1 / -1; margin-bottom: -6px; }
 :is(.mz-proc, .mz-svc) .mz-k { color: rgba(245, 245, 243, .5); }
-html.ad #testimonios .tsm__head .mz-cab__k, html.ad #faq .mz-cab__k { display: block; margin-bottom: 18px; }
+html.ad #faq .mz-cab__k { display: block; margin-bottom: 18px; }
+/* Opiniones: la sección no tiene margen lateral (.pad a 0), así que el encabezado se alinea al borde común */
+html.ad #testimonios .tsm__head { padding-inline: var(--edge, var(--pad-x)); }
+html.ad #testimonios .tsm__panel { padding-top: 0; }
+html.ad #testimonios .tsm__head > p.mz-k { justify-self: start; max-width: none; margin-bottom: -6px; font: 500 .78rem/1.2 var(--f-mono, "Roboto Mono", ui-monospace, monospace); letter-spacing: .04em; color: #6E6E6C; }
 .mz-cab__p { justify-self: end; max-width: 40ch; margin: 0; font-size: clamp(1rem, 1.15vw, 1.14rem); line-height: 1.6; color: var(--ink-2, #BDBDBA); text-wrap: pretty; }
 @media (max-width: 880px) { .mz-cab { grid-template-columns: minmax(0, 1fr); } .mz-cab__p { justify-self: start; } }
 
@@ -239,15 +243,19 @@ html.ad #testimonios .tsm__c blockquote::before { content: "\201C"; margin-botto
 html.ad #testimonios .tsm__by { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; margin: 0; }
 html.ad #testimonios .tsm__by > :not(.tsm__av) { grid-column: 2; }
 .tsm__av { grid-row: 1 / span 2; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--mz-menta); color: var(--mz-tinta); font: 600 .82rem/1 var(--f-display); font-style: normal; letter-spacing: -.01em; }
-html.ad #testimonios .tsm__stats li { position: relative; padding-top: 24px; border-top: 1px solid rgba(10, 10, 10, .14); }
-html.ad #testimonios .tsm__stats b { color: var(--mz-tinta); }
+/* cifras: sección propia justo después de proyectos (el trabajo y sus resultados juntos) */
+html.ad #cifras.mz-cif { margin: 0; padding: 0 0 var(--mz-pad); background: var(--mz-papel); color: var(--mz-tinta); }
+html.ad #cifras .tsm__stats { margin: 0; border-top: 0; }
+html.ad #cifras .tsm__stats li { position: relative; padding-top: 24px; border-top: 1px solid rgba(10, 10, 10, .14); }
+html.ad #cifras .tsm__stats b { color: var(--mz-tinta); font-size: clamp(2.6rem, 4.6vw, 4.6rem); }
+html.ad #cifras .tsm__stats p { color: #4A4A48; }
 /* cifras (ronda 9): editorial. Una línea fina se dibuja sobre cada cifra; los dígitos giran como un contador
    mecánico en una ventana con números de ancho fijo; al terminar se enciende la chispa junto al número. */
-html.ad #testimonios .tsm__stats.mz-cifras li { border-top: 0; }
+html.ad #cifras .tsm__stats.mz-cifras li { border-top: 0; }
 .mz-cifras li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(10, 10, 10, .22); transform-origin: left; }
 .js .mz-cifras li::before { scale: 0 1; transition: scale 1.4s var(--mz-sale) calc(var(--k, 0) * .15s); }
 .js .mz-cifras.is-in li::before { scale: 1 1; }
-html.ad #testimonios .tsm__stats.mz-cifras b { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+html.ad #cifras .tsm__stats.mz-cifras b { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
 .mz-od { display: inline-flex; height: 1em; overflow: hidden; line-height: 1; vertical-align: -.08em; }
 .mz-od__c { display: block; height: 1em; overflow: hidden; }
 .mz-od__t { display: flex; flex-direction: column; }

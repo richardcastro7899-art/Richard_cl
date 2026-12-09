@@ -73,6 +73,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Planes:** feos y con líneas de medicina → editorial en papel, sin fondo animado, número grande (04 / 12).
   - **Cierre:** las fibras no iban con el concepto → «la chispa vuelve» (WebGL): arco menta y anillos finísimos hacia el footer.
   - Encabezados de sección en monoespaciada: «(01) Proyectos» … «(07) Preguntas».
+  - Con el visto bueno del usuario: las cifras pasan a una sección propia tras Proyectos, las opiniones se mueven antes de Planes y se quitan los «Cotiza tu proyecto» repetidos de Servicios y Proceso. Orden: Proyectos → Cifras → Servicios → Proceso → Equipo → Clientes → Planes → Preguntas → Cierre.
 
 ## Archivos clave
 
