@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 13 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 14 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -28,14 +28,19 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiarla.
-- **Un solo fondo animado: el «mapa de actividad»** (ronda 11, a pedido del usuario: le gusta el de Servicios y siente que hace juego con el humo de la portada).
-  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada y forma el isotipo, rodea el video de «Ideas en movimiento» y sigue la atención en Servicios.
-  - **No repetir la entrada en otras secciones** (ronda 13: al usuario no le gustó que el Proceso repitiera el mismo mapa). Cada sección debe sentirse parte de la web sin ser igual: el Proceso tiene su propio dibujo, «el trazo» (una sola línea que cambia de forma, `trazo.js`); el cierre, sus bandas de menta; Planes, sin fondo.
+- **Punto y línea** (ronda 14): la marca es un punto (la chispa) y una línea (la conexión). Todo lo vivo sale de esas dos piezas y cada sección las usa a su manera:
+  - **Entrada:** «la constelación» (`constelacion.js`): miles de puntos de luz que cambian de forma paso a paso y forman el isotipo exacto.
+  - **Video y Servicios:** «el mapa de actividad» (`fondos.js`): curvas de nivel finísimas vistas desde arriba (ronda 11, al usuario le gusta el de Servicios).
+  - **Proceso:** «el relieve» (`relieve.js`): líneas finas vistas de lado que se levantan en cada etapa.
+  - **Cierre:** «la trama» (`fondos.js`): trama de puntos de imprenta sobre menta que baja a la tinta del footer. Es la de amurek.com adaptada: el usuario la pidió en la ronda 14 (en la ronda 8 había pedido quitar la ola de halftone; ahora la quiere de vuelta, en menta).
+  - **Marca de agua:** tres arcos finos en la esquina (ronda 12, aprobada).
+  - La portada conserva su humo gris. Planes queda sin fondo. Las secciones claras quedan sin fondo animado.
+  - **No repetir la entrada ni un mismo dibujo en otras secciones** (ronda 13): cada sección debe sentirse parte de la web sin ser igual.
   - Cuando algo cambie de forma, que sea **un movimiento continuo de una forma a otra** (cada punto viaja a su lugar), nunca un fundido entre dos dibujos.
-  - La marca de agua son tres arcos finos en la esquina (ronda 12, aprobada por el usuario): son tres curvas del mismo mapa vistas de cerca, no otro estilo.
-  - Cada sección le da un comportamiento distinto. Las secciones claras quedan sin fondo animado.
-  - Ya no se dibuja la neurona literal (`neurona.js` quedó sin uso). No volver a mezclar otros estilos de fondo: neuronas, «esporas», arcos o anillos.
+  - No mezclar otros estilos de fondo: neuronas dibujadas, «esporas», anillos sueltos. `neurona.js` y `trazo.js` quedaron sin uso.
   - En la ronda 8 el usuario se molestó por repetir la neurona y las esporas de sección en sección.
+  - El usuario quiere que se sienta **muy premium y moderno**; lo moderno viene del WebGL y la animación 2D.
+  - Una entrada inmersiva siempre con **«Saltar intro»** visible.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
 - **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
   - etiqueta de sección = punto de 6 px y una palabra en monoespaciada;
@@ -60,6 +65,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - home «Forma» (cristal 3D)
   - «Cristal tallado» (un cristal encima de lo que había)
   - «El hilo» (sobrecargado, cliché de red neuronal)
+  - Entrada con las curvas del mapa (ronda 13, «poco atractiva») y «el trazo» de una sola línea en el Proceso (ronda 13).
+  - Cierre con bandas o escalones lisos de menta («muy simple») y con líneas finas de grabado («parece interferencia»).
 
 ## Historia de rondas (resumen)
 
@@ -121,17 +128,26 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Filtro:** un poco menos brillante, misma saturación baja. Además, en el teléfono el servicio al centro y la pieza central de los reels ya no se encienden a todo color: el color real, solo al elegir con el mouse.
   - Investigación y fuentes en `INVESTIGACION-ronda13.md`.
 
+- **Ronda 14** (pedido: entrada más atractiva, el cierre como el de amurek.com adaptado, otra animación WebGL en el Proceso; todo más premium y moderno, con referencias e investigación 2026):
+  - **Entrada:** «la constelación» (`constelacion.js`, WebGL): miles de puntos de luz con profundidad; chispa → dos ideas y un río con un pulso → seis grupos de personas → el isotipo exacto de puntos → un anillo alrededor de la chispa. Al entrar, los puntos vuelan hacia la cámara. Botón «Saltar intro» (y Esc).
+  - **Proceso:** «el relieve» (`relieve.js`, WebGL): paisaje de líneas en perspectiva que se levanta en la idea → ondas hacia seis personas → el isotipo en relieve con cúpula menta → una cresta de crecimiento. El cambio barre de izquierda a derecha.
+  - **Cierre:** «la trama» (`fondos.js`): la trama de puntos de amurek.com, en menta y tinta, con ola lenta, un pulso cada ~19 s y una lupa bajo el cursor.
+  - Sistema «punto y línea» para que todo sea de la misma familia sin repetirse.
+  - Investigación y fuentes en `INVESTIGACION-ronda14.md`. Copia de la ronda 13: commit `371cc31`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
 - `assets/mezcla/` (el código de la línea):
   - `base.js`: utilidades.
-  - `gl.js`: capa WebGL común y ruido.
+  - `gl.js`: capa WebGL común, ruido y `ISO_SDF` (distancia exacta al isotipo, la usa el relieve).
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
-  - `inmersion.js`: la entrada.
+  - `inmersion.js`: la entrada (pasos, textos, «Saltar intro»).
+  - `constelacion.js`: «la constelación» de la entrada (ronda 14, WebGL).
   - `visor.js`: el visor de proyectos.
-  - `trazo.js`: «el trazo» del Proceso (ronda 13, Canvas 2D).
-  - `fondos.js`: el mapa de actividad (entrada con el isotipo, video y servicios) y las bandas menta del cierre. Trae la distancia exacta al isotipo (`iso()`) para dibujarlo con curvas.
+  - `relieve.js`: «el relieve» del Proceso (ronda 14, WebGL).
+  - `trazo.js`: «el trazo» de la ronda 13 (sin uso desde la ronda 14).
+  - `fondos.js`: el mapa de actividad (video y servicios) y «la trama» del cierre (`cierreTrama`).
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.

@@ -1,11 +1,12 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 12)
+   AMUREK · mezcla · línea «Neurona» (ronda 14)
    1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta profunda #0B5C45.
    2. El concepto: la idea como una chispa que enciende la actividad del cerebro. Un solo fondo animado, el «mapa de
-      actividad» (fondos.js, WebGL: curvas de nivel finísimas), cuenta la chispa: nace en la entrada y forma el
-      isotipo, rodea el video de «Ideas en movimiento», sigue la atención en servicios, cuenta el proceso (chispa →
-      ideas que se unen → isotipo → crecimiento), sigue el plan elegido y, en el cierre, la menta se deshace en
-      líneas de grabado hacia el footer. La marca de agua son tres arcos finos en la esquina. Las secciones alternan tinta y papel:
+      actividad» (fondos.js, WebGL: curvas de nivel finísimas), rodea el video de «Ideas en movimiento» y sigue la
+      atención en servicios. Desde la ronda 14 la entrada es «la constelación» (miles de puntos de luz que forman el
+      isotipo), el proceso es «el relieve» (líneas en perspectiva que se levantan en cada forma) y el cierre es «la
+      trama» (puntos de tinta sobre menta que bajan al footer). La marca de agua son tres arcos finos en la esquina.
+      Las secciones alternan tinta y papel:
       portada · qué hacemos · video y reels · proyectos y cifras · servicios · equipo · proceso · clientes ·
       planes · preguntas · cierre y footer.
    3. Un solo sistema editorial (ronda 10), el mismo en cada sección:
@@ -362,13 +363,15 @@ html.ad #faq .faq3__card p span { color: #4A4A48; }
 html.ad #foot .foot7__fld { border-radius: 8px; }
 html.ad #foot .foot7__fld .btn { border-radius: 5px; }
 
-/* ---------- cierre (ronda 13): «escalones de menta». La menta de la marca, lisa detrás del texto, baja al footer en
-   pocas bandas anchas que ondulan muy despacio (fondos.js, WebGL). Texto en tinta sobre menta; el botón principal,
-   lleno en tinta. Sin WebGL, las mismas bandas quietas con un degradado por escalones. ---------- */
+/* ---------- cierre (ronda 14): «la trama». El fondo del cierre original de amurek.com adaptado a la marca: sobre la
+   menta, puntos de tinta que crecen hacia abajo hasta juntarse en la tinta del footer (fondos.js, WebGL). Texto en
+   tinta sobre menta; el botón principal, lleno en tinta. Sin WebGL, una trama quieta en CSS. ---------- */
 html.ad #cta { background: var(--mz-tinta); color: var(--mz-tinta); }
 html.ad #cta .cta3__panel { background: var(--mz-menta); }
 html.ad #cta.con-gl .cta3__panel { background: var(--mz-tinta); }
-html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(var(--mz-menta) 0 62%, var(--mz-tinta) 62% 63.5%, var(--mz-menta) 63.5% 69%, var(--mz-tinta) 69% 72%, var(--mz-menta) 72% 76.5%, var(--mz-tinta) 76.5% 81%, var(--mz-menta) 81% 84%, var(--mz-tinta) 84% 90%, var(--mz-menta) 90% 91.5%, var(--mz-tinta) 91.5%); }
+html.ad #cta.sin-gl .cta3__panel { position: relative; background: var(--mz-menta); }
+html.ad #cta.sin-gl .cta3__panel::after { content: ""; position: absolute; z-index: 0; inset: auto 0 0; height: 34%; pointer-events: none; background: radial-gradient(circle, var(--mz-tinta) 0 45%, transparent 48%) 0 0 / 14px 14px; -webkit-mask: linear-gradient(transparent, #000 85%); mask: linear-gradient(transparent, #000 85%); }
+html.ad #cta .cta3__in { position: relative; z-index: 1; }
 html.ad #cta .cta3__in .h1 { color: var(--mz-tinta); }
 html.ad #cta .cta3__in > p { color: rgba(10, 10, 10, .78); }
 html.ad #cta .ad-cta-dot { color: var(--mz-profunda); }
@@ -379,7 +382,7 @@ html.ad #cta .cta3__btn .dot { background: var(--mz-menta); opacity: 1; }
 html.ad #cta .cta3__btn:hover { background: #1F1F1F; }
 html.ad #cta .cta3__btn:focus-visible { outline: 2px solid var(--mz-tinta); outline-offset: 4px; }
 html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-@media (max-width: 700px) { html.ad #cta .cta3__panel { padding-bottom: 240px; } }
+@media (max-width: 700px) { html.ad #cta .cta3__panel { padding-bottom: 290px; } }
 
 /* =========================================================
    ENTRADA INMERSIVA · un recorrido de cinco pasos con el mapa de actividad; la última pantalla invita a entrar
@@ -405,6 +408,10 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
 .mz-in__otro { font-size: .95rem; color: rgba(245, 245, 243, .72); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(116, 237, 192, .5); }
 .mz-in__guia { position: absolute; z-index: 1; left: 50%; bottom: clamp(20px, 4vh, 38px); translate: -50% 0; display: flex; align-items: center; gap: 10px; margin: 0; font-size: .85rem; color: rgba(245, 245, 243, .6); opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 .mz-in__guia.is-ve { opacity: 1; }
+.mz-in__saltar { position: absolute; z-index: 2; top: clamp(16px, 3vh, 30px); right: var(--gut, 24px); padding: 10px 2px; border: 0; background: none; color: rgba(245, 245, 243, .62); font: 500 .74rem/1 var(--f-mono, "Roboto Mono", monospace); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .45em; text-decoration-color: rgba(116, 237, 192, .55); cursor: pointer; transition: color .25s ease, opacity .5s ease; }
+.mz-in__saltar:hover { color: var(--mz-papel); }
+.mz-in__saltar:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: 4px; }
+.mz-in__saltar.is-fuera { opacity: 0; }
 .mz-in__guia.is-fuera { opacity: 0; }
 .mz-in__guia.is-final { color: var(--mz-menta); }
 .mz-in__guia i { position: relative; width: 18px; height: 28px; border: 1.5px solid rgba(245, 245, 243, .45); border-radius: 10px; }

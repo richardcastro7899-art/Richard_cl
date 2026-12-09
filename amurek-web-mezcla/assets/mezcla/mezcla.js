@@ -1,5 +1,5 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 13)
+   AMUREK · mezcla · línea «Neurona» (ronda 14)
    El concepto: la idea como una chispa que enciende la actividad del cerebro. Desde la ronda 11 un solo fondo animado,
    el «mapa de actividad» (fondos.js, WebGL), cuenta esa chispa en las secciones oscuras; las claras quedan limpias:
    - marca de agua: tres arcos finos del mismo mapa a tinta, pequeños y cortados por la esquina; se dibuja una vez
@@ -10,15 +10,17 @@
    - servicios: filas iguales sobre un «mapa de actividad» (fondos.js, WebGL): curvas de nivel que se juntan donde
      está la atención
    - cifras: contador mecánico, línea fina que se dibuja y la chispa al terminar
-   - proceso: «el trazo» (trazo.js, ronda 13): una sola línea que cambia de forma, punto por punto: rodea la idea →
-     la conecta con cada persona → el isotipo exacto con sus anclas → una curva que despega
+   - proceso: «el relieve» (relieve.js, ronda 14): líneas en perspectiva que se levantan en cada forma: la idea →
+     ondas que llegan a las personas → el isotipo exacto en relieve → una cresta que sube
    - planes: filas sobre tinta, sin fondo animado: es donde se decide (ronda 13)
-   - cierre: la menta de la marca baja al footer en pocas bandas anchas que ondulan muy despacio (ronda 13)
+   - cierre: «la trama» (ronda 14): puntos de tinta sobre la menta que crecen hasta la tinta del footer, como en el
+     cierre original de amurek.com
+   La entrada inmersiva está en inmersion.js y constelacion.js (ronda 14: miles de puntos de luz que forman la marca).
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { visor } from './visor.js?v=5';
-import { actividad, video, cierreMenta } from './fondos.js?v=13';
-import { trazo } from './trazo.js?v=1';
+import { visor } from './visor.js?v=6';
+import { actividad, video, cierreTrama } from './fondos.js?v=14';
+import { relieve } from './relieve.js?v=1';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
@@ -333,13 +335,14 @@ function cifras() {
 }
 
 /* ---------------------------------------------------------
-   PROCESO · ronda 13: «el trazo» (trazo.js, Canvas 2D). Una sola línea en papel cambia de forma con cada etapa,
-   punto por punto, para que se sienta parte de la web sin repetir la entrada (allí el mapa de curvas es un fondo):
-     Pensamos tu idea: el trazo rodea la idea, como quien la encierra en un círculo
-     La conectamos con tu público: va de la idea a cada persona, una tras otra
-     Le damos forma: se cierra en el contorno exacto del isotipo, con sus anclas; la idea es su punto
-     Y la lanzamos: se abre en una curva que despega de una base fina; dos rótulos pequeños
-   Cada etapa se queda quieta la mayor parte de su tramo de scroll y cambia en el medio, sin saltos.
+   PROCESO · ronda 14: «el relieve» (relieve.js, WebGL). Un paisaje de líneas finas en perspectiva que se levanta
+   en una forma distinta en cada etapa; distinto de la entrada (puntos de luz) y del mapa (curvas vistas desde arriba):
+     Pensamos tu idea: la idea se levanta en el centro, con su cima en menta
+     La conectamos con tu público: ondas que salen de la idea y llegan a seis personas
+     Le damos forma: el isotipo exacto en relieve; su punto, una cúpula menta
+     Y la lanzamos: una cresta que sube de izquierda a derecha, recorrida por un brillo menta
+   Cada etapa se queda quieta la mayor parte de su tramo de scroll y cambia en el medio: el cambio barre el paisaje
+   de izquierda a derecha, cada punto hacia su nueva altura, sin fundidos.
    La etapa activa es la que está más cerca del centro de lo que se ve; en el teléfono, donde el dibujo ocupa la
    parte de arriba, la referencia está más arriba, justo bajo el dibujo, para que el texto y el dibujo coincidan.
    --------------------------------------------------------- */
@@ -348,10 +351,7 @@ function proceso() {
   const cv = $('.mz-proc__cv', sec);
   const pasos = $$('.mz-proc__pasos > li', sec), marcasLi = $$('.mz-proc__marcas li', sec), escena = $('.mz-proc__escena', sec);
   let mapa = null;
-  if (cv) { try { mapa = trazo(cv, { quieto }); } catch (e) { console.error(e); } }
-  const rot = ['Lanzamiento', 'Crecimiento'].map((t, i) => {
-    const e = document.createElement('span'); e.className = 'mz-proc__rot' + (i ? ' is-der' : ''); e.textContent = t; escena.append(e); return e;
-  });
+  if (cv) { try { mapa = relieve(cv, { quieto }); } catch (e) { console.error(e); } }
   const medir = () => {
     const er = escena.getBoundingClientRect(), movil = er.width > innerWidth * .8, arriba = movil ? Math.max(0, er.bottom) : 0;
     const ref = arriba + (innerHeight - arriba) * (movil ? .4 : .5), cs = pasos.map((li) => { const r = li.getBoundingClientRect(); return r.top + r.height / 2; });
@@ -365,18 +365,11 @@ function proceso() {
     pasos.forEach((li, i) => li.classList.toggle('is-on', i === k));
     marcasLi.forEach((li, i) => li.classList.toggle('is-on', i === k));
   };
-  const rotular = () => {
-    if (!mapa) return;
-    const g = mapa.geo(), w3 = Math.max(0, 1 - Math.abs(P - 3)), y = cv.offsetTop + g.cy + .27 * g.S + 12;
-    rot[0].style.left = (cv.offsetLeft + g.cx - .43 * g.S) + 'px'; rot[1].style.left = (cv.offsetLeft + g.cx + .43 * g.S) + 'px';
-    rot.forEach((e) => { e.style.top = y + 'px'; e.style.opacity = Math.max(0, (w3 - .6) / .4).toFixed(3); });
-  };
   animar(escena, (t, dt) => {
     const o = medir(); marcar(Math.round(o));
     const k = Math.min(2, Math.floor(o)), meta = k + eio(lim((o - k - .3) / .4));
     if (P < 0 || quieto) P = Math.round(o); else P += (meta - P) * Math.min(1, dt * 3);
-    if (mapa) mapa.etapa(P, t);
-    rotular();
+    if (mapa) mapa.etapa(P, t, dt);
   });
 }
 
@@ -398,13 +391,13 @@ function planes() {
 }
 
 /* ---------------------------------------------------------
-   CIERRE · ronda 13: «escalones de menta». La menta de la marca, lisa detrás del texto, baja hacia el footer en
-   pocas bandas anchas, cada una con un poco más de tinta, hasta quedar en la tinta del footer (fondos.js, WebGL).
-   Sus bordes ondulan apenas y muy despacio. En la ronda 12 eran líneas finas de grabado y parecían interferencia.
+   CIERRE · ronda 14: «la trama». El fondo del cierre de la web original de amurek.com, adaptado a la marca: sobre
+   la menta, puntos de tinta que crecen hacia abajo hasta juntarse en la tinta del footer (fondos.js, WebGL). El borde
+   ondula muy despacio, cada tanto lo cruza un pulso y bajo el cursor los puntos crecen como bajo una lupa.
    --------------------------------------------------------- */
 function cierre() {
   const sec = $('#cta'), cv = sec && $('.mz-cta__gl', sec); if (!cv) return;
-  try { cierreMenta(cv, sec, { quieto }); sec.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); sec.classList.add('sin-gl'); }
+  try { cierreTrama(cv, sec, { quieto }); sec.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); sec.classList.add('sin-gl'); }
 }
 
 /* ---------------------------------------------------------

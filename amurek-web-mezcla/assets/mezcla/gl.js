@@ -1,5 +1,5 @@
 /* =========================================================
-   AMUREK · mezcla · capa WebGL de pantalla completa (ronda 8)
+   AMUREK · mezcla · capa WebGL de pantalla completa (ronda 8) y piezas comunes de los shaders
    Un triángulo que cubre el lienzo y un fragment shader. Mide con ResizeObserver, dibuja solo mientras se ve
    y con la pestaña visible; con movimiento reducido pinta un solo cuadro.
    En el shader: uRes (px CSS), uDpr, uT (segundos). La coordenada en px CSS con y hacia abajo es
@@ -75,4 +75,25 @@ float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
 float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
   return mix(mix(hs(i), hs(i + vec2(1., 0.)), u.x), mix(hs(i + vec2(0., 1.)), hs(i + vec2(1., 1.)), u.x), u.y); }
 float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++) { v += a * ruido(p); p *= 2.03; a *= .5; } return v; }
+`;
+
+/* el isotipo de AMUREK exacto, como distancia con signo (en unidades del SVG original; negativa dentro).
+   Trazo: M147.24,198.53 A56.085 56.085 0 1 1 186.66,144.97 V201.06 H160.54 V144.97 A29.965 29.965 0 1 0 147.24,169.88 Z
+   Su caja tiene el centro en el del círculo, (130.575, 144.97), y mide 112.17 de alto; el punto es un círculo de
+   radio 13.06 en ese mismo centro. */
+export const ISO_SDF = `
+const vec2 IC = vec2(130.575, 144.97);
+float dSeg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)); }
+float dArco(vec2 p, float R, float a0, vec2 e0){
+  vec2 d = p - IC; float a = atan(d.y, d.x); if (a < 0.) a += 6.2831853;
+  return a >= a0 ? abs(length(d) - R) : min(length(p - e0), length(p - IC - vec2(R, 0.)));
+}
+float iso(vec2 p){
+  float r = length(p - IC);
+  bool dentro = (r >= 29.965 && r <= 56.085 && !(p.y > 144.97 && p.x > 147.24)) || (p.x >= 160.54 && p.x <= 186.66 && p.y >= 144.97 && p.y <= 201.06);
+  float d = min(dArco(p, 56.085, 1.26915, vec2(147.24, 198.53)), dArco(p, 29.965, .98117, vec2(147.24, 169.88)));
+  d = min(d, min(dSeg(p, vec2(186.66, 144.97), vec2(186.66, 201.06)), dSeg(p, vec2(186.66, 201.06), vec2(160.54, 201.06))));
+  d = min(d, min(dSeg(p, vec2(160.54, 201.06), vec2(160.54, 144.97)), dSeg(p, vec2(147.24, 169.88), vec2(147.24, 198.53))));
+  return dentro ? -d : d;
+}
 `;

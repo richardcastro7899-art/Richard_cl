@@ -1,19 +1,19 @@
 /* =========================================================
-   AMUREK · entrada inmersiva · «el mapa de actividad» (ronda 11; más viva en la ronda 12)
+   AMUREK · entrada inmersiva · «la constelación» (ronda 14)
    No es una carga: es un recorrido corto que invita a entrar. Cada gesto (rueda, deslizar, flechas o un toque)
-   avanza un paso y el mapa (fondos.js, el mismo de Servicios) cambia con él:
-     0 «Todo empieza con una chispa.»            negro y un solo punto menta, con sus primeras curvas
-     1 «Una idea se conecta con otra…»            las curvas se abren como ondas; aparece otra idea, se unen y un
-                                                  pulso menta recorre la unión
-     2 «…y encuentra a las personas correctas.»   aparecen más ideas y un pulso va de la chispa a cada una
-     3 «Así nace una marca que se recuerda.»      las curvas toman la forma exacta del isotipo de AMUREK y la chispa
-                                                  crece hasta ser su punto
-     4 «Tu idea puede ser la siguiente.»          el isotipo se suelta en ondas; un gesto más (o el botón) y se entra
-   Al entrar, las curvas pasan por delante con un destello menta y se abre la portada. Se puede volver atrás.
-   En escritorio el cursor atrae apenas las curvas. Una vez por sesión (?intro la fuerza).
+   avanza un paso y miles de puntos de luz (constelacion.js, WebGL) cambian de forma con él:
+     0 «Todo empieza con una chispa.»            los puntos llegan desde lejos y se juntan en un núcleo menta
+     1 «Una idea se conecta con otra…»            dos núcleos y un río de puntos entre ellos; un pulso lo recorre
+     2 «…y encuentra a las personas correctas.»   seis grupos alrededor de la idea, cada uno con su río
+     3 «Así nace una marca que se recuerda.»      los puntos forman el isotipo exacto; la chispa es su punto
+     4 «Tu idea puede ser la siguiente.»          la marca se suelta en un anillo que gira alrededor de la chispa
+   Al entrar, los puntos vuelan hacia la cámara y se abre la portada. Se puede volver atrás. Detrás del texto los
+   puntos casi desaparecen (un claro para leer). «Saltar intro», arriba a la derecha, entra de una vez (también Esc).
+   Una vez por sesión (?intro la fuerza).
+   Hasta la ronda 13 la entrada eran las curvas del mapa de actividad; al usuario le pareció poco atractiva.
    ========================================================= */
 import { $, quieto } from './base.js';
-import { entrada } from './fondos.js?v=13';
+import { constelacion } from './constelacion.js?v=1';
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 
@@ -40,31 +40,22 @@ function montar() {
   P.insertAdjacentHTML('beforeend',
     PASOS.map((p, k) => `<div class="mz-in__st" data-st="${k}"><p class="mz-in__h">${p.map(linea).join('<br>')}</p>${k === ultimo
       ? '<div class="mz-in__act"><button type="button" class="mz-in__entrar"><span>Entrar a AMUREK</span><i></i></button><a class="mz-in__otro" href="contacto.html">o cuéntanos tu idea</a></div>' : ''}</div>`).join('') +
-    '<p class="mz-in__guia" aria-hidden="true"><i></i><span>Desliza para continuar</span></p>');
-  const sts = [...P.querySelectorAll('.mz-in__st')], guia = $('.mz-in__guia', P), boton = $('.mz-in__entrar', P), guiaTx = $('span', guia);
+    '<p class="mz-in__guia" aria-hidden="true"><i></i><span>Desliza para continuar</span></p>' +
+    '<button type="button" class="mz-in__saltar">Saltar intro</button>');
+  const sts = [...P.querySelectorAll('.mz-in__st')], guia = $('.mz-in__guia', P), boton = $('.mz-in__entrar', P), guiaTx = $('span', guia), saltar = $('.mz-in__saltar', P);
 
-  /* el mapa: la chispa al centro y hasta cinco ideas más */
+  /* la constelación */
   let n = null;
-  try { n = entrada($('.mz-in__gl', P)); } catch (e) { console.error(e); }
+  try { n = constelacion($('.mz-in__gl', P)); } catch (e) { console.error(e); }
   if (n) P.classList.add('con-gl');
-  const SX = .5, SY = innerWidth < 700 ? .34 : .4;
-  const c = (x, y, peso, r) => ({ x, y, peso, r }), cero = c(SX, SY, 0, .1);
-  const OTRAS = [c(.25, .63, .8, .12), c(.8, .2, .7, .1), c(.85, .66, .6, .1), c(.13, .19, .55, .09), c(.6, .09, .5, .08)];
-  const ESTADOS = [
-    { rev: .07, ruido: .2, centros: [c(SX, SY, .9, .16), cero, cero, cero, cero, cero] },
-    { rev: .55, ruido: .28, onda: 1, puentes: [1], centros: [c(SX, SY, 1, .16), OTRAS[0], cero, cero, cero, cero] },
-    { rev: 1.6, ruido: .34, onda: 1, puentes: [2, 3, 4, 5, 1], centros: [c(SX, SY, 1, .16), ...OTRAS] },
-    { rev: 1.6, ruido: .26, onda: 1, iso: 1, centros: [c(SX, SY, 1.5, .2), cero, cero, cero, cero, cero] },
-    { rev: 1.6, ruido: .24, late: 1, centros: [c(SX, SY, 1.25, .19), cero, cero, cero, cero, cero] },
-  ];
-  if (n) { n.u.chispa.y = SY; n.u.centros.forEach((cc) => { cc.y = SY; }); n.u.rev = 0; }
-  const aplicar = (e, dur) => {
-    G.to(n.u, { rev: e.rev, ruido: e.ruido, iso: e.iso || 0, duration: e.iso ? dur * 1.25 : dur, ease: 'power2.inOut', overwrite: 'auto' });
-    (e.puentes || []).forEach((j, q) => G.fromTo(n.u.puentes[j], { k: 0 }, { k: 1.4, duration: 1.5, delay: .55 + q * .16, ease: 'power1.inOut', overwrite: 'auto' }));
-    e.centros.forEach((cc, i) => G.to(n.u.centros[i], { ...cc, duration: dur, delay: i ? .12 + i * .08 : 0, ease: 'power2.inOut', overwrite: 'auto' }));
-    G.to(n.u.chispa, { a: 1, late: e.late || 0, duration: 1.2, ease: 'power2.out', overwrite: 'auto' });
-    if (e.onda) G.fromTo(n.u.onda, { r: 0, f: .9 }, { r: 1.1, f: 0, duration: 2.6, ease: 'power1.out', overwrite: 'auto' });
+  /* el claro detrás del texto del paso visible */
+  const claro = (k) => {
+    if (!n) return;
+    const st = sts[k], h = $('.mz-in__h', st), act = $('.mz-in__act', st);
+    const r = h.getBoundingClientRect(), b = act ? act.getBoundingClientRect() : r;
+    n.texto({ left: Math.min(r.left, b.left), top: r.top, right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom) });
   };
+  addEventListener('resize', () => paso >= 0 && claro(paso));
   let paso = -1, hecho = false, libre = 0;
   const ir = (k) => {
     k = Math.max(0, Math.min(ultimo, k)); if (k === paso) return;
@@ -73,14 +64,14 @@ function montar() {
     guia.classList.toggle('is-final', k === ultimo);
     guiaTx.textContent = k === ultimo ? 'Desliza para entrar' : 'Desliza para continuar';
     P.dataset.paso = k;
-    if (n) aplicar(ESTADOS[k], k === 0 ? 2.4 : 1.6);
+    if (n) { G.to(n.u, { P: k, duration: Math.abs(k - antes) > 1 ? 2.2 : (k === 3 ? 2 : 1.7), ease: 'power2.inOut', overwrite: 'auto' }); claro(k); }
     if (k === ultimo) setTimeout(() => boton.focus({ preventScroll: true }), 700);
     libre = performance.now() + (k === ultimo ? 1400 : 1050);
   };
   const sig = () => { if (performance.now() < libre) return; if (paso === ultimo) { entrar(); return; } ir(paso + 1); };
   const ant = () => { if (performance.now() < libre) return; ir(paso - 1); };
 
-  /* entrar: el mapa se abre hacia la chispa y se desvanece; debajo ya está la portada */
+  /* entrar: los puntos vuelan hacia la cámara y se desvanecen; debajo ya está la portada */
   const llegada = (d) => G.fromTo([...document.querySelectorAll('.hero4__top > *, .hero4__bot > *')], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1.1, stagger: .09, delay: d, ease: 'power3.out', clearProps: 'opacity,transform' });
   function entrar() {
     if (hecho) return; hecho = true;
@@ -88,14 +79,11 @@ function montar() {
     quitar();
     P.classList.add('is-sale');
     sts.forEach((st) => { if (st.classList.contains('is-on')) st.classList.add('is-fue'); st.classList.remove('is-on'); });
-    guia.classList.add('is-fuera');
+    guia.classList.add('is-fuera'); saltar.classList.add('is-fuera');
     const tl = G.timeline();
     if (n) {
-      G.fromTo(n.u.onda, { r: 0, f: 1 }, { r: 1.2, f: 0, duration: 1.6, ease: 'power1.out', overwrite: 'auto' });
-      tl.to(n.u, { zoom: 7, iso: 0, duration: 1.7, ease: 'power2.in' }, 0)
-        .to(n.u, { destello: 1, duration: .7, ease: 'power2.out' }, .1)
-        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .8)
-        .to(n.u.chispa, { a: 0, duration: .5, ease: 'power1.in' }, 1.05);
+      tl.to(n.u, { warp: 1, duration: 1.7, ease: 'power2.in' }, 0)
+        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .9);
     }
     tl.add(() => {
       scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
@@ -117,10 +105,10 @@ function montar() {
   const toca = (e) => { y0 = e.touches[0].clientY; };
   const suelta = (e) => {
     if (y0 === null) return; const dy = y0 - e.changedTouches[0].clientY; y0 = null;
-    if (e.target.closest('.mz-in__act')) return;
+    if (e.target.closest('.mz-in__act, .mz-in__saltar')) return;
     if (Math.abs(dy) > 40) dy > 0 ? sig() : ant(); else if (Math.abs(dy) < 10) sig();
   };
-  const clic = (e) => { if (e.pointerType === 'touch' || e.target.closest('.mz-in__act')) return; sig(); };
+  const clic = (e) => { if (e.pointerType === 'touch' || e.target.closest('.mz-in__act, .mz-in__saltar')) return; sig(); };
   const quitar = () => {
     removeEventListener('wheel', rueda); removeEventListener('keydown', tecla);
     P.removeEventListener('touchstart', toca); P.removeEventListener('touchend', suelta); P.removeEventListener('pointerup', clic);
@@ -130,8 +118,10 @@ function montar() {
   P.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   P.addEventListener('pointerup', clic);
   boton.addEventListener('click', entrar);
+  saltar.addEventListener('click', entrar);
 
-  /* arranca: la chispa */
+  /* arranca: los puntos llegan desde lejos y se juntan en la chispa */
+  if (n) G.to(n.u, { nace: 1, duration: 3.2, ease: 'power2.out', delay: .1 });
   setTimeout(() => ir(0), 120);
   setTimeout(() => guia.classList.add('is-ve'), 1800);
 }
