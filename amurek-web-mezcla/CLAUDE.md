@@ -1,0 +1,87 @@
+# Instrucciones para seguir este trabajo (Amurek · web «Mezcla»)
+
+Léelo completo antes de tocar nada. El detalle de cada sección está en `README.md`.
+
+## Qué es
+
+- La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
+- La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
+- Estado: **ronda 8 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada.**
+
+## Cómo verla
+
+- `node serve.mjs 5320` y abrir **http://localhost:5320/**. Usar **siempre el puerto 5320**; al usuario le molesta que cambie de puerto en cada ronda.
+- En la app de escritorio existe `.claude/launch.json` en esta carpeta, con la configuración `amurek-mezcla`.
+- La entrada sale una vez por sesión. Para volver a verla: borrar `sessionStorage` o abrir con `?intro`. Para saltarla al probar: `sessionStorage.setItem('amurek-portal','1')`.
+- Para moverte por la página en pruebas: `window.__ad.lenis.scrollTo(y, {immediate:true, force:true})`.
+
+## Cómo trabaja el usuario (Richard)
+
+- Escribe en español, a veces dictado por voz. Responde en español sencillo, sin jerga técnica.
+- Prefiere **entregas rápidas y luego correcciones**, no repasos largos antes de mostrar.
+- Siempre verificar en el navegador (escritorio 1440×900 y teléfono) antes de entregar, y explicar qué cambió en cada sección.
+- Cuando pide un concepto nuevo, quiere que se **investigue con referencias visuales** y se implemente con **WebGL y animación 2D**. Citar las fuentes.
+- **No publicar** (ni Cloudflare ni nada) sin que lo pida explícitamente.
+- Antes de cada ronda, guardar una copia de `index.html`, `assets/mezcla/` y `assets/ad/ad.js` (aquí basta con un commit).
+
+## Reglas de diseño
+
+- **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
+- **Tipografía:** no cambiarla.
+- **Un concepto distinto por sección.** La neurona completa vive solo en la entrada y en «Ideas en movimiento». Las demás secciones cuentan otra parte de ella.
+  - No repetir la neurona ni las «esporas» (puntos sueltos con conexiones) de sección en sección.
+  - En la ronda 8 el usuario se molestó justamente por eso.
+- **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
+- **Animaciones** sobrias, nunca exageradas.
+- Nada de fondos difuminados ni manchas borrosas, teléfonos como forma, mosaicos con jerarquía desigual, ni la «canica negra».
+- **No fijar secciones con el scroll** salvo donde de verdad aporte.
+- Si aparece el **isotipo** de AMUREK, debe ser el trazado exacto, recto y limpio.
+  - Fuente: `assets/brand/AMUREK_isotipo_negro.svg`.
+  - Trazado: `M147.24,198.53A56.085 56.085 0 1 1 186.66,144.97V201.06H160.54V144.97A29.965 29.965 0 1 0 147.24,169.88Z`
+  - Punto: círculo en (130.57,144.97) con radio 13.06.
+- **Iconos:** que se sientan parte de la línea; sin degradados, cortes torcidos ni choques.
+- Nada vivo detrás de texto sin un claro para leer. Respetar `prefers-reduced-motion` y `?still`.
+- **Conceptos ya rechazados, no reutilizar:**
+  - home «Forma» (cristal 3D)
+  - «Cristal tallado» (un cristal encima de lo que había)
+  - «El hilo» (sobrecargado, cliché de red neuronal)
+
+## Historia de rondas (resumen)
+
+- **Ronda 6:** se aprueba «Neurona», basada en un video del usuario: núcleo de luz, cientos de hilos ondulados, puntas y sinapsis, en menta.
+- **Ronda 7:**
+  - Entrada: entra sola con un scroll más y sale con una luz blanca.
+  - Proyectos pasan a índice con visor.
+  - Servicios en filas iguales.
+  - El isotipo aparece en «Le damos forma».
+- **Ronda 8** (correcciones del usuario → solución):
+  - **Marca de agua** muy invasiva → neurona a tinta estilo Ramón y Cajal, en la esquina, cortada por el borde y quieta.
+  - **Filtro** de imágenes → más suave (38 %).
+  - **Proyectos:** le gusta que cambie al bajar, pero no la línea al visor → la imagen crece como neurona desde una marca menta en el borde del visor.
+  - **Servicios:** que resalten → fondo liso y separadores como axones con impulso (WebGL).
+  - **Cifras:** la red era exagerada → conteo y una espiga (potencial de acción).
+  - **Isotipo:** se veía chueco → trazado exacto.
+  - **Planes:** quería otro fondo, no la espora → electroencefalograma tenue (WebGL).
+  - **Cierre:** cambiar la ola de halftone que conecta con el footer → fibras en grabado (WebGL).
+
+## Archivos clave
+
+- `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
+- `assets/mezcla/` (el código de la línea):
+  - `base.js`: utilidades.
+  - `gl.js`: capa WebGL común y ruido.
+  - `neurona.js`: la neurona WebGL.
+  - `inmersion.js`: la entrada.
+  - `visor.js`: el visor de proyectos.
+  - `fondos.js`: los axones, el electroencefalograma y las fibras.
+  - `mezcla.js`: la lógica de cada sección.
+  - `mezcla.css`: los estilos.
+  - `haz.js` y `hebras.js` quedaron sin uso.
+- `assets/ad/ad.js` y `ad.css`: la base original. `ad.css` usa selectores `html.ad #id`, así que para sobrescribir hay que igualar esa especificidad.
+- `assets/ref/`: imágenes y videos de referencia de terceros. **No usarlos en la web publicada sin licencia.**
+
+## Publicación (solo si el usuario lo pide)
+
+- amurek.com es un Cloudflare Worker llamado «amurek», con assets.
+- Se publica desde la carpeta `amurek-v3-publicar` de la máquina del usuario, con `npx wrangler@4 deploy` (en PowerShell: `npx.cmd`).
+- Esta carpeta todavía no es la publicada.

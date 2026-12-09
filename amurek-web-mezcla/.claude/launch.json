@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "amurek-mezcla", "runtimeExecutable": "node", "runtimeArgs": ["serve.mjs", "5320"], "port": 5320 }
+  ]
+}
