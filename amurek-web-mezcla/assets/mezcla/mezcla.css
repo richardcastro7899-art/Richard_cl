@@ -13,8 +13,8 @@
       · título grande que termina en el punto de la marca (menta sobre tinta, menta profunda sobre papel);
       · el párrafo a la derecha, en la misma columna; listas con líneas finas, sin tarjetas;
       · un botón (rectángulo y punto) para la acción principal; lo secundario es un enlace subrayado con flecha.
-   4. Las imágenes llevan el filtro de la marca (ronda 12, tipo nk): duotono tinta → menta al 62 % sobre la foto casi
-      sin color (saturación al 15 %); el color se enciende al elegir.
+   4. Las imágenes llevan el filtro de la marca (tipo nk): duotono tinta → menta al 62 % sobre la foto casi sin color
+      (saturación al 15 %), un poco menos brillante desde la ronda 13; el color se enciende al elegir.
    5. Un solo radio (--mz-r) para imágenes y 6 px para botones. Nada vivo detrás de texto sin un claro para leer.
    ========================================================= */
 
@@ -153,10 +153,13 @@ html.ad #equipo.mz-eq { position: relative; overflow: hidden; padding-block: var
 .mz-rl { --w: min(320px, 23vw, 38vh); --gap: clamp(14px, 1.8vw, 28px); position: relative; overflow: hidden; }
 .mz-rl__pista { display: flex; align-items: center; gap: var(--gap); width: max-content; height: calc(var(--w) * 16 / 9 + 8px); margin: 0; padding: 0; list-style: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; cursor: grab; }
 .mz-rl__pista:active { cursor: grabbing; }
-.mz-rl__it { --k: 0; position: relative; flex: none; width: var(--w); aspect-ratio: 9 / 16; border-radius: var(--mz-r); overflow: hidden; background: #151515; scale: calc(.84 + .16 * var(--k)); filter: grayscale(calc(1 - var(--k))) brightness(calc(.5 + .5 * var(--k))); }
+.mz-rl__it { --k: 0; position: relative; flex: none; width: var(--w); aspect-ratio: 9 / 16; border-radius: var(--mz-r); overflow: hidden; background: #151515; scale: calc(.84 + .16 * var(--k)); filter: brightness(calc(.55 + .45 * var(--k))); }
 .mz-rl__m { position: absolute; inset: 0; }
-.mz-rl__m::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--mz-profunda); mix-blend-mode: color; opacity: calc((1 - var(--k)) * .6); }
 .mz-rl__m :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* ronda 13: todas las piezas con el filtro de la marca, también la del centro (antes iba a todo color y rompía la
+   saturación baja); el color real aparece al pasar el mouse, como en el resto de la web */
+.mz-rl__m :is(img, video) { filter: url(#ad-duo); transition: filter .6s ease; }
+@media (hover: hover) and (pointer: fine) { .mz-rl__it:hover .mz-rl__m :is(img, video) { filter: none; } }
 .mz-rl__it::after { content: ""; position: absolute; z-index: 1; inset: 62% 0 0; pointer-events: none; background: linear-gradient(transparent, rgba(8, 12, 10, .6)); }
 .mz-rl__ir { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .mz-rl__ir:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: -4px; }
@@ -243,7 +246,8 @@ html.ad #servicios .mz-cab .h1 { color: var(--mz-papel); }
 .mz-svc__it.is-on::before { scale: 1 1; }
 .mz-svc__m { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--mz-r) * .7); }
 .mz-svc__m > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mz-svc__it.is-on .mz-svc__m :is(img, video) { filter: none; }
+/* ronda 13: el color real solo al elegir con el mouse; en el teléfono, el servicio al centro sigue con el filtro */
+@media (hover: hover) and (pointer: fine) { .mz-svc__it.is-on .mz-svc__m :is(img, video) { filter: none; } }
 .mz-svc__t { margin: 0 0 8px; font: 600 clamp(1.5rem, 2.2vw, 2.2rem)/1.05 var(--f-display); letter-spacing: -.035em; }
 .mz-svc__t::after { content: "."; color: transparent; transition: color .45s ease; }
 .mz-svc__it.is-on .mz-svc__t::after { color: var(--mz-menta); }
@@ -300,7 +304,7 @@ html.ad #cifras .tsm__stats.mz-cifras b { display: inline-flex; align-items: bas
    PLANES (rondas 10 y 11) · la misma gramática que servicios, sobre tinta (ronda 11, para alternar con las
    secciones claras de antes y después) y sin fondo animado: cada plan es una fila entre líneas finas con su nombre
    (y el punto de la marca al elegirlo), lo que incluye con el punto como viñeta y la acción a la derecha.
-   Al pasar el mouse la línea superior se dibuja en menta.
+   Al pasar el mouse la línea superior se dibuja en menta. Ronda 13: se quitó el fondo de la ronda 12.
    ========================================================= */
 html.ad #planes.mz-pl { position: relative; isolation: isolate; overflow: hidden; margin-block: 0; padding-block: var(--mz-pad); background: var(--mz-tinta); color: var(--mz-papel); }
 html.ad #planes.mz-pl .h1 { color: var(--mz-papel); }
@@ -323,8 +327,13 @@ html.ad #planes.mz-pl .mz-cab__p { color: rgba(245, 245, 243, .74); }
 html.ad #planes .btn--light { border-color: var(--mz-papel); background: var(--mz-papel); color: var(--mz-tinta); }
 html.ad #planes .btn--light .dot { background: var(--mz-profunda); opacity: 1; }
 html.ad #planes .btn--light:hover { background: #FFFFFF; }
-/* ronda 12: el fondo de Planes, el mapa más quieto con un foco por plan (fondos.js, WebGL) */
-.mz-pl__gl { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
+/* ronda 13: mientras Planes está en pantalla, el botón flotante «Cotiza tu proyecto» se esconde: cada plan ya tiene
+   su botón y el flotante tapaba el texto en el teléfono */
+html.ad.mz-en-planes .stickycta { opacity: 0 !important; pointer-events: none !important; }
+/* ronda 13: sin fondo animado (es donde se decide). El foco del plan es el mismo gesto que al pasar el mouse:
+   con el teclado, el plan que tiene el foco; en el teléfono, el plan que llega al centro de la pantalla */
+.mz-pl__it:focus-within::before, .mz-pl__it.is-foco::before { scale: 1 1; }
+.mz-pl__it:focus-within .mz-pl__t::after, .mz-pl__it.is-foco .mz-pl__t::after { color: var(--mz-menta); }
 .mz-pl__meet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: clamp(26px, 3vw, 40px); --mz-l: var(--mz-menta); }
 .mz-pl__meet p { max-width: 62ch; margin: 0; line-height: 1.55; color: rgba(245, 245, 243, .7); }
 .mz-pl__meet b { font-weight: 600; color: var(--mz-papel); }
@@ -353,13 +362,13 @@ html.ad #faq .faq3__card p span { color: #4A4A48; }
 html.ad #foot .foot7__fld { border-radius: 8px; }
 html.ad #foot .foot7__fld .btn { border-radius: 5px; }
 
-/* ---------- cierre (ronda 12): la menta de la marca detrás del texto, que se deshace en líneas de grabado hasta la
-   tinta del footer (fondos.js, WebGL). Texto en tinta sobre menta; el botón principal, lleno en tinta.
-   Sin WebGL (o antes de que se pinte) el panel es menta lisa, para que el texto siempre se lea. ---------- */
+/* ---------- cierre (ronda 13): «escalones de menta». La menta de la marca, lisa detrás del texto, baja al footer en
+   pocas bandas anchas que ondulan muy despacio (fondos.js, WebGL). Texto en tinta sobre menta; el botón principal,
+   lleno en tinta. Sin WebGL, las mismas bandas quietas con un degradado por escalones. ---------- */
 html.ad #cta { background: var(--mz-tinta); color: var(--mz-tinta); }
 html.ad #cta .cta3__panel { background: var(--mz-menta); }
 html.ad #cta.con-gl .cta3__panel { background: var(--mz-tinta); }
-html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(var(--mz-menta) 0 68%, var(--mz-tinta) 68%); }
+html.ad #cta.sin-gl .cta3__panel { background: linear-gradient(var(--mz-menta) 0 62%, var(--mz-tinta) 62% 63.5%, var(--mz-menta) 63.5% 69%, var(--mz-tinta) 69% 72%, var(--mz-menta) 72% 76.5%, var(--mz-tinta) 76.5% 81%, var(--mz-menta) 81% 84%, var(--mz-tinta) 84% 90%, var(--mz-menta) 90% 91.5%, var(--mz-tinta) 91.5%); }
 html.ad #cta .cta3__in .h1 { color: var(--mz-tinta); }
 html.ad #cta .cta3__in > p { color: rgba(10, 10, 10, .78); }
 html.ad #cta .ad-cta-dot { color: var(--mz-profunda); }

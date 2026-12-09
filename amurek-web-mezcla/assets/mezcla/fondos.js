@@ -8,10 +8,9 @@
    - video («Ideas en movimiento»): las curvas rodean el video como el agua a una piedra; cuando llega a su
      lugar, una sola onda recorre el mapa.
    - servicios: donde está la atención las curvas se juntan y se encienden en menta.
-   - proceso (ronda 12): las mismas curvas cambian de forma con cada etapa: la chispa, ideas que se unen, el isotipo
-     exacto y una cresta que sube.
-   - planes (ronda 12): el mapa más quieto, con un foco por plan que se enciende al elegirlo.
-   - cierre (ronda 12): la menta de la marca se deshace en líneas de grabado hasta la tinta del footer.
+   - cierre (ronda 13): la menta de la marca baja al footer en pocas bandas anchas que ondulan muy despacio.
+   El proceso tiene su propio lenguaje desde la ronda 13 (trazo.js: un solo trazo que cambia de forma) y Planes
+   quedó sin fondo animado.
    ========================================================= */
 import { capa, RUIDO } from './gl.js?v=1';
 
@@ -196,119 +195,6 @@ export function entrada(cv, { quieto = false } = {}) {
   return { u, pintar: api.pintar, parar: api.parar };
 }
 
-/* ---------- proceso (ronda 12) ----------
-   Las mismas curvas cambian de forma con cada etapa; uW lleva el peso de cada una (dos a la vez en el cambio):
-     Pensamos: la chispa y sus primeras ondas.
-     Conectamos: aparecen cuatro ideas más (tu público) y sus curvas se unen a la tuya.
-     Damos forma: las curvas toman el isotipo exacto; su contorno nítido en papel y la chispa como su punto.
-     Lanzamos: las curvas se estiran en una cresta que sube; la curva nítida sobre una base y la chispa al final.
-   uG = centro (x, y), S = lado de la escena, K = escala del isotipo. Sin puntos brillantes ni halos. */
-const FS_PROCESO = RUIDO + CURVAS + M + ISO + `
-uniform vec4 uW, uS, uG;
-float S, K; vec2 C;
-float base(vec2 q){ return fbm(q / 430. + vec2(uT * .012, -uT * .008)) * .3; }
-float emb(vec2 q, vec2 c, float r){ return 1. / (1. + length(q - c) / r); }
-float f1(vec2 q){
-  return 1.15 * emb(q, C, S * .1) + .7 * emb(q, C + S * vec2(-.3, -.21), S * .07) + .7 * emb(q, C + S * vec2(.31, -.15), S * .07)
-       + .6 * emb(q, C + S * vec2(-.21, .25), S * .06) + .65 * emb(q, C + S * vec2(.26, .24), S * .06);
-}
-float sdfI(vec2 q){ return iso(IC + (q - C) / K) * K; }
-vec2 pc(float t){ return C + S * vec2(-.4 + .8 * t, .27 - .56 * pow(t, 2.2)); }
-/* distancia a la curva de crecimiento (20 tramos) y cuánto se ha avanzado en x (0 al inicio, 1 en la chispa);
-   el avance se mide en x y no en el punto más cercano, para que el campo no tenga saltos */
-vec2 dCurva(vec2 q){
-  float md = 1e5; vec2 a = pc(0.);
-  for (int i = 1; i <= 20; i++) {
-    vec2 b = pc(float(i) / 20.), ba = b - a, qa = q - a;
-    md = min(md, length(qa - ba * clamp(dot(qa, ba) / dot(ba, ba), 0., 1.)));
-    a = b;
-  }
-  return vec2(md, clamp((q.x - C.x) / (.8 * S) + .5, 0., 1.));
-}
-float campo(vec2 q){
-  float f = base(q);
-  if (uW.x > .001) f += uW.x * 1.5 * emb(q, C, S * .1);
-  if (uW.y > .001) f += uW.y * f1(q);
-  if (uW.z > .001) f += uW.z * 1.3 / (1. + max(sdfI(q), 0.) / (K * 42.));
-  if (uW.w > .001) { vec2 c = dCurva(q); f += uW.w * (.5 + c.y) / (1. + c.x / (S * .11)); }
-  return f;
-}
-void main(){
-  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
-  C = uG.xy; S = uG.z; K = uG.w;
-  float f = campo(p), fx = campo(p + vec2(1.5, 0.)), fy = campo(p + vec2(0., 1.5));
-  float gr = length(vec2(fx - f, fy - f)) / 1.5;
-  float l = curvas(f, gr, 9.);
-  float cerca = uW.x * exp(-length(p - C) / (S * .16));
-  if (uW.y > .001) {
-    float cc = exp(-length(p - C) / (S * .16));
-    cc = max(cc, .8 * exp(-length(p - C - S * vec2(-.3, -.21)) / (S * .09)));
-    cc = max(cc, .8 * exp(-length(p - C - S * vec2(.31, -.15)) / (S * .09)));
-    cc = max(cc, .8 * exp(-length(p - C - S * vec2(-.21, .25)) / (S * .08)));
-    cc = max(cc, .8 * exp(-length(p - C - S * vec2(.26, .24)) / (S * .08)));
-    cerca += uW.y * cc;
-  }
-  float nitido = 0.;
-  if (uW.z > .001) {
-    float di = sdfI(p);
-    cerca += uW.z * exp(-max(di, 0.) / (K * 70.));
-    l *= 1. - uW.z * max(huecoIso(IC + (p - C) / K), 1. - smoothstep(5., 14., di));
-    nitido = max(nitido, (1. - smoothstep(.45, 1.25, abs(di))) * uW.z * uW.z);
-  }
-  if (uW.w > .001) {
-    vec2 c = dCurva(p);
-    cerca += uW.w * exp(-c.x / (S * .12)) * (.35 + .65 * c.y);
-    l *= 1. - uW.w * (1. - smoothstep(4., 12., c.x));
-    nitido = max(nitido, (1. - smoothstep(.45, 1.25, c.x)) * uW.w * uW.w);
-    /* la base, recta y tenue */
-    float yb = C.y + .27 * S, x0 = C.x - .43 * S, x1 = C.x + .43 * S;
-    float bs = (1. - smoothstep(.45, 1.2, abs(p.y - yb))) * step(x0, p.x) * step(p.x, x1);
-    nitido = max(nitido, bs * .28 * uW.w * uW.w);
-  }
-  cerca = clamp(cerca, 0., 1.);
-  float borde = smoothstep(0., 60., p.x) * smoothstep(0., 60., uRes.x - p.x) * smoothstep(0., 50., p.y) * smoothstep(0., 50., uRes.y - p.y);
-  float a = l * borde * (.12 + .32 * cerca);
-  vec3 c = mix(G, M, clamp(cerca * .85, 0., 1.));
-  vec3 col = c * a * (1. - nitido) + G * .92 * nitido;
-  float al = a * (1. - nitido) + .92 * nitido;
-  /* la chispa y, al conectar, las otras ideas */
-  float pt = (1. - smoothstep(uS.z - .9, uS.z + .9, length(p - uS.xy))) * uS.w;
-  if (uW.y > .001) {
-    float o = 0.;
-    o = max(o, 1. - smoothstep(1.7, 3.1, length(p - C - S * vec2(-.3, -.21))));
-    o = max(o, 1. - smoothstep(1.7, 3.1, length(p - C - S * vec2(.31, -.15))));
-    o = max(o, 1. - smoothstep(1.7, 3.1, length(p - C - S * vec2(-.21, .25))));
-    o = max(o, 1. - smoothstep(1.7, 3.1, length(p - C - S * vec2(.26, .24))));
-    pt = max(pt, o * .8 * uW.y);
-  }
-  gl_FragColor = vec4(col * (1. - pt) + M * pt, al * (1. - pt) + pt);
-}`;
-
-export function proceso(cv, { quieto = false } = {}) {
-  const st = { P: 0 };
-  let geo = { cx: 0, cy: 0, S: 0, K: 1 };
-  const api = capa(cv, FS_PROCESO, {
-    quieto, dprMax: 1.25,
-    alPintar: (g) => {
-      const W = g.W, H = g.H, S = Math.min(W, H) * .94, K = S * .6 / 112.17, cx = W / 2, cy = H / 2;
-      geo = { cx, cy, S, K };
-      const w = [0, 1, 2, 3].map((k) => Math.max(0, 1 - Math.abs(st.P - k)));
-      g.gl.uniform4f(g.U('uW'), w[0], w[1], w[2], w[3]);
-      g.gl.uniform4f(g.U('uG'), cx, cy, S, K);
-      /* la chispa viaja: al centro, crece hasta ser el punto del isotipo y termina en la punta de la curva */
-      const ex = cx + .4 * S, ey = cy - .29 * S;
-      const x = cx * (w[0] + w[1] + w[2]) + ex * w[3], y = cy * (w[0] + w[1] + w[2]) + ey * w[3];
-      const r = 5 * (w[0] + w[1] + w[3]) + 13.06 * K * w[2];
-      g.gl.uniform4f(g.U('uS'), x, y, r, 1);
-    },
-  });
-  return {
-    etapa(P) { if (Math.abs(P - st.P) < 1e-4) return; st.P = P; if (quieto) api.pintar(); },
-    geo: () => geo,
-    parar: api.parar,
-  };
-}
-
 /* ---------- video («Ideas en movimiento») ----------
    El video es una piedra en el agua: el mapa se levanta a su alrededor y las curvas corren paralelas a su borde. */
 const FS_VIDEO = RUIDO + CURVAS + M + `
@@ -355,96 +241,46 @@ export function video(cv, { quieto = false } = {}) {
   };
 }
 
-/* ---------- planes (ronda 12) ----------
-   El mapa en su versión más quieta, con un foco por plan, en su botón: al elegir un plan (el mouse encima, o en el
-   teléfono el plan que llega al centro) sus curvas se juntan y se tiñen de menta; el otro descansa. Las curvas se
-   apagan detrás de cada texto (uQ: hasta doce cajas de texto, en px de la sección), así nada vivo queda bajo lo que se lee. */
-const FS_PLANES = RUIDO + CURVAS + M + `
-uniform vec4 uF0, uF1;
-uniform vec4 uQ[12];
-float campo(vec2 q){
-  float f = fbm(q / vec2(640., 520.) + vec2(uT * .008, -uT * .006)) * 1.1;
-  vec2 a = (q - uF0.xy) / vec2(300., 190.), b = (q - uF1.xy) / vec2(300., 190.);
-  return f + uF0.z * .45 * exp(-dot(a, a)) + uF1.z * .45 * exp(-dot(b, b));
-}
-float caja(vec2 p, vec4 r){ vec2 q = abs(p - r.xy - r.zw * .5) - r.zw * .5; return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
-void main(){
-  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
-  float f = campo(p), fx = campo(p + vec2(1.5, 0.)), fy = campo(p + vec2(0., 1.5));
-  float gr = max(length(vec2(fx - f, fy - f)) / 1.5, 1e-5);
-  float l = curvas(f, gr, 13.);
-  vec2 a = (p - uF0.xy) / vec2(340., 220.), b = (p - uF1.xy) / vec2(340., 220.);
-  float cerca = clamp(uF0.z * exp(-dot(a, a)) + uF1.z * exp(-dot(b, b)), 0., 1.);
-  float claro = 1.;
-  for (int i = 0; i < 12; i++) if (uQ[i].z > 0.) claro = min(claro, smoothstep(0., 26., caja(p, uQ[i] + vec4(-14., -10., 28., 20.))));
-  float bordes = smoothstep(0., 120., p.y) * smoothstep(0., 120., uRes.y - p.y);
-  float al = l * (.06 + .24 * cerca * cerca) * bordes * claro;
-  vec3 c = mix(G, M, smoothstep(.15, .75, cerca));
-  gl_FragColor = vec4(c * al, al);
-}`;
-
-export function planes(cv, { quieto = false } = {}) {
-  const st = { f: [{ x: 0, y: 0, z: 0, ox: 0, oy: 0, oz: 0 }, { x: 0, y: 0, z: 0, ox: 0, oy: 0, oz: 0 }], q: new Float32Array(48), listo: false };
-  const api = capa(cv, FS_PLANES, {
-    quieto, dprMax: 1,
-    alPintar: (g, t, dt) => {
-      const k = quieto || !st.listo ? 1 : Math.min(1, dt * 2.4); st.listo = true;
-      st.f.forEach((f) => { f.x += (f.ox - f.x) * k; f.y += (f.oy - f.y) * k; f.z += (f.oz - f.z) * k; });
-      g.gl.uniform4f(g.U('uF0'), st.f[0].x, st.f[0].y, st.f[0].z, 0);
-      g.gl.uniform4f(g.U('uF1'), st.f[1].x, st.f[1].y, st.f[1].z, 0);
-      g.gl.uniform4fv(g.U('uQ'), st.q);
-    },
-  });
-  return {
-    focos(lista) { lista.forEach((o, i) => { if (st.f[i]) Object.assign(st.f[i], { ox: o.x, oy: o.y, oz: o.z }); }); if (quieto) api.pintar(); },
-    claros(rects) { st.q.fill(0); rects.slice(0, 12).forEach((r, i) => st.q.set([r.x, r.y, r.w, r.h], i * 4)); },
-    parar: api.parar,
-  };
-}
-
-/* ---------- cierre (ronda 12) ----------
-   La menta de la marca, lisa detrás del texto, se deshace hacia abajo en líneas finas que siguen el mapa: cada línea
-   adelgaza hasta desaparecer y queda la tinta del footer, sin corte. Es la técnica del grabado de los billetes:
-   el tono sale del grosor de la línea, no de un difuminado. Las líneas se mueven muy despacio y el cursor las
-   curva apenas. uY = dónde empieza a deshacerse y dónde termina (px del panel). */
+/* ---------- cierre (ronda 13): «escalones de menta» ----------
+   La menta de la marca, lisa detrás del texto, baja hacia el footer en pocas bandas anchas: cada banda deja ver un
+   poco más de tinta que la anterior, hasta que queda solo la tinta del footer. Es un degradado por escalones, como
+   en los carteles: el tono sale del ancho de cada banda, no de un difuminado, y son tan pocas y tan anchas que no
+   vibran. Sus bordes ondulan apenas y muy despacio. uY = dónde empiezan y dónde terminan (px del panel);
+   uN = cuántas bandas. */
 const FS_CIERRE = RUIDO + M + `
 uniform vec2 uY;
-uniform vec4 uM;
-float ondas(vec2 q){ return fbm(q / 700. + vec2(uT * .006, uT * .004)); }
+uniform float uN;
 float campo(vec2 q){
-  vec2 d = (q - uM.xy) / 150.;
-  return q.y / 11. + ondas(q) * 4.5 + uM.z * 1.4 * exp(-dot(d, d));
+  float b = (q.y - uY.x) / max(uY.y - uY.x, 1.) * uN;
+  /* una sola ondulación suave y muy lenta (±4 px): los bordes casi rectos, sin cortes en las bandas finas */
+  return b + (ruido(vec2(q.x / 1300. + uT * .004, q.y / 1800. - uT * .0025)) - .5) * .18;
 }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
-  float n = ondas(p);
-  float tono = pow(clamp(1. - (p.y - uY.x) / max(uY.y - uY.x, 1.) + (n - .5) * .18, 0., 1.), 1.35);
   float f = campo(p), fx = campo(p + vec2(1., 0.)), fy = campo(p + vec2(0., 1.));
-  float esp = 1. / max(length(vec2(fx - f, fy - f)), 1e-4);
-  float q = abs(f - floor(f + .5));
-  float a = clamp((tono * .56 - q) * esp + .5, 0., 1.) * smoothstep(0., .1, tono);
+  float esp = 1. / max(length(vec2(fx - f, fy - f)), 1e-5);
+  float a = 1.;
+  if (f >= uN) a = 0.;
+  else if (f > 0.) {
+    float j = floor(f), v = f - j;
+    float m = j < uN ? mix(.86, .2, j / max(uN - 1., 1.)) : 0.;
+    float baja = clamp((m - v) * esp + .5, 0., 1.);
+    float sube = j > 0. ? clamp(v * esp + .5, 0., 1.) : 1.;
+    a = max(baja * sube, (j + 1. < uN ? 1. : 0.) * clamp(.5 - (1. - v) * esp, 0., 1.));
+  }
   gl_FragColor = vec4(M * a, a);
 }`;
 
 export function cierreMenta(cv, host, { quieto = false } = {}) {
   const texto = host.querySelector('.cta3__in');
-  const mouse = { x: 0, y: 0, z: 0, oz: 0 };
   const api = capa(cv, FS_CIERRE, {
     quieto, dprMax: 1.5,
-    alPintar: (g, t, dt) => {
+    alPintar: (g) => {
       const H = g.H, movil = g.W < 700;
-      const fin = texto ? texto.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + (movil ? 30 : 16) : H * .5;
-      g.f2('uY', Math.min(fin, H * .7), H - 8);
-      mouse.z += (mouse.oz - mouse.z) * Math.min(1, (dt || 1) * 2);
-      g.gl.uniform4f(g.U('uM'), mouse.x, mouse.y, mouse.z, 0);
+      const fin = texto ? texto.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + (movil ? 34 : 28) : H * .5;
+      const y0 = Math.min(fin, H * .72), y1 = H - 4, n = Math.max(4, Math.min(7, Math.round((y1 - y0) / (movil ? 40 : 46))));
+      g.f2('uY', y0, y1); g.f1('uN', n);
     },
   });
-  if (!quieto) {
-    host.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.oz = 1;
-    }, { passive: true });
-    host.addEventListener('pointerleave', () => { mouse.oz = 0; });
-  }
   return { parar: api.parar };
 }

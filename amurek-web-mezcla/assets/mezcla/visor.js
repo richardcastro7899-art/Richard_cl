@@ -18,13 +18,14 @@ vec2 cubrir(vec2 uv, vec2 s, vec2 pos){
   vec2 k = rc > rt ? vec2(1., rt / rc) : vec2(rc / rt, 1.);
   return (uv - .5) * k + .5 + (pos - .5) * (1. - k);
 }
-/* el mismo filtro que #ad-duo (ronda 12): la foto casi sin color y un duotono de tinta a menta al 62 % */
+/* el mismo filtro que #ad-duo (ronda 13): la foto casi sin color (15 %) y un duotono de tinta a menta al 62 %,
+   un poco menos brillante que en la ronda 12 (luces y medios tonos más bajos, la foto aporta el 32 %) */
 vec3 duo(vec3 c){
   float l = dot(c, vec3(.3333));
-  vec3 t0 = vec3(.035, .04, .04), t1 = vec3(.045, .30, .23), t2 = vec3(.30, .74, .60), t3 = vec3(.86, .98, .93);
+  vec3 t0 = vec3(.03, .035, .035), t1 = vec3(.035, .24, .18), t2 = vec3(.22, .60, .48), t3 = vec3(.70, .84, .79);
   vec3 t = l < .3333 ? mix(t0, t1, l * 3.) : l < .6667 ? mix(t1, t2, l * 3. - 1.) : mix(t2, t3, l * 3. - 2.);
   vec3 des = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, .15);
-  return mix(c, mix(des, t, .62), uDuo);
+  return mix(c, des * .32 + t * .62, uDuo);
 }
 void main(){
   vec2 uv = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / (uRes * uDpr);

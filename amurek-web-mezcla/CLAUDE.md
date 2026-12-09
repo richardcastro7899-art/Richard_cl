@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 12 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 13 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -29,7 +29,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiarla.
 - **Un solo fondo animado: el «mapa de actividad»** (ronda 11, a pedido del usuario: le gusta el de Servicios y siente que hace juego con el humo de la portada).
-  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada y forma el isotipo, rodea el video de «Ideas en movimiento», sigue la atención en Servicios, cuenta las cuatro etapas del Proceso y sigue el plan elegido en Planes. En el cierre, la misma idea en líneas de grabado: la menta se deshace hacia el footer (ronda 12).
+  - Curvas de nivel finísimas (`fondos.js`) en las secciones oscuras: nace en la entrada y forma el isotipo, rodea el video de «Ideas en movimiento» y sigue la atención en Servicios.
+  - **No repetir la entrada en otras secciones** (ronda 13: al usuario no le gustó que el Proceso repitiera el mismo mapa). Cada sección debe sentirse parte de la web sin ser igual: el Proceso tiene su propio dibujo, «el trazo» (una sola línea que cambia de forma, `trazo.js`); el cierre, sus bandas de menta; Planes, sin fondo.
+  - Cuando algo cambie de forma, que sea **un movimiento continuo de una forma a otra** (cada punto viaja a su lugar), nunca un fundido entre dos dibujos.
   - La marca de agua son tres arcos finos en la esquina (ronda 12, aprobada por el usuario): son tres curvas del mismo mapa vistas de cerca, no otro estilo.
   - Cada sección le da un comportamiento distinto. Las secciones claras quedan sin fondo animado.
   - Ya no se dibuja la neurona literal (`neurona.js` quedó sin uso). No volver a mezclar otros estilos de fondo: neuronas, «esporas», arcos o anillos.
@@ -69,7 +71,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - El isotipo aparece en «Le damos forma».
 - **Ronda 8** (correcciones del usuario → solución):
   - **Marca de agua** muy invasiva → neurona a tinta estilo Ramón y Cajal, en la esquina, cortada por el borde y quieta.
-  - **Filtro** de imágenes → más suave (38 %). (En la ronda 12 el usuario pidió lo contrario, tipo nk.studio: ver abajo.)
+  - **Filtro** de imágenes → más suave (38 %). (En la ronda 12 el usuario pidió lo contrario, tipo nk.studio, y en la 13 un poco menos brillante: ver abajo.)
   - **Proyectos:** le gusta que cambie al bajar, pero no la línea al visor → la imagen crece como neurona desde una marca menta en el borde del visor.
   - **Servicios:** que resalten → fondo liso y separadores como axones con impulso (WebGL).
   - **Cifras:** la red era exagerada → conteo y una espiga (potencial de acción).
@@ -112,6 +114,13 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Filtro de imágenes** (pedido expreso, con una captura de nk.studio): más intenso y casi sin color: duotono tinta → menta al 62 % sobre la foto con saturación al 15 %. El visor usa la misma fórmula.
   - Investigación y fuentes en `INVESTIGACION-ronda12.md`.
 
+- **Ronda 13** (correcciones del usuario → solución):
+  - **Proceso** repetía la entrada y sus cambios de forma no eran coherentes (se fundían dos dibujos) → «el trazo» (`trazo.js`, Canvas 2D): una sola línea en papel que rodea la idea → va a cada persona → se cierra en el isotipo exacto con anclas → se abre en una curva que despega. Cada punto viaja a su lugar en la forma siguiente, uno tras otro, con un pequeño giro.
+  - **Cierre:** las líneas finas parecían interferencia; pidió otra propuesta, con movimiento muy lento y leve → «escalones de menta»: pocas bandas anchas que bajan a la tinta del footer y ondulan ±4 px muy despacio.
+  - **Planes:** se pidió analizar el fondo → se quitó (es donde se decide); el plan al centro se marca en el teléfono y el botón flotante se esconde ahí.
+  - **Filtro:** un poco menos brillante, misma saturación baja. Además, en el teléfono el servicio al centro y la pieza central de los reels ya no se encienden a todo color: el color real, solo al elegir con el mouse.
+  - Investigación y fuentes en `INVESTIGACION-ronda13.md`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -121,7 +130,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
   - `inmersion.js`: la entrada.
   - `visor.js`: el visor de proyectos.
-  - `fondos.js`: el mapa de actividad en sus usos (entrada con el isotipo, video, servicios, proceso, planes y el grabado menta del cierre). Trae la distancia exacta al isotipo (`iso()`) para dibujarlo con curvas.
+  - `trazo.js`: «el trazo» del Proceso (ronda 13, Canvas 2D).
+  - `fondos.js`: el mapa de actividad (entrada con el isotipo, video y servicios) y las bandas menta del cierre. Trae la distancia exacta al isotipo (`iso()`) para dibujarlo con curvas.
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.

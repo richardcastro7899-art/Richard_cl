@@ -13,7 +13,7 @@
    En escritorio el cursor atrae apenas las curvas. Una vez por sesión (?intro la fuerza).
    ========================================================= */
 import { $, quieto } from './base.js';
-import { entrada } from './fondos.js?v=12';
+import { entrada } from './fondos.js?v=13';
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 

@@ -1,5 +1,5 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 12)
+   AMUREK · mezcla · línea «Neurona» (ronda 13)
    El concepto: la idea como una chispa que enciende la actividad del cerebro. Desde la ronda 11 un solo fondo animado,
    el «mapa de actividad» (fondos.js, WebGL), cuenta esa chispa en las secciones oscuras; las claras quedan limpias:
    - marca de agua: tres arcos finos del mismo mapa a tinta, pequeños y cortados por la esquina; se dibuja una vez
@@ -10,13 +10,15 @@
    - servicios: filas iguales sobre un «mapa de actividad» (fondos.js, WebGL): curvas de nivel que se juntan donde
      está la atención
    - cifras: contador mecánico, línea fina que se dibuja y la chispa al terminar
-   - proceso: el mismo mapa cambia de forma: la chispa → ideas que se unen → el isotipo exacto → una cresta que sube
-   - planes: filas sobre tinta y el mapa más quieto, con un foco por plan que se enciende al elegirlo (ronda 12)
-   - cierre: la menta de la marca se deshace en líneas de grabado hasta la tinta del footer (ronda 12)
+   - proceso: «el trazo» (trazo.js, ronda 13): una sola línea que cambia de forma, punto por punto: rodea la idea →
+     la conecta con cada persona → el isotipo exacto con sus anclas → una curva que despega
+   - planes: filas sobre tinta, sin fondo animado: es donde se decide (ronda 13)
+   - cierre: la menta de la marca baja al footer en pocas bandas anchas que ondulan muy despacio (ronda 13)
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { visor } from './visor.js?v=4';
-import { actividad, video, proceso as procesoGL, planes as planesGL, cierreMenta } from './fondos.js?v=12';
+import { visor } from './visor.js?v=5';
+import { actividad, video, cierreMenta } from './fondos.js?v=13';
+import { trazo } from './trazo.js?v=1';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
@@ -331,12 +333,12 @@ function cifras() {
 }
 
 /* ---------------------------------------------------------
-   PROCESO · ronda 12: el mismo mapa de actividad (fondos.js, WebGL) cuenta las cuatro etapas, y de una a otra
-   las mismas curvas cambian de forma (antes eran 64 puntos de luz en 2D, otro lenguaje):
-     Pensamos tu idea: la chispa y sus primeras ondas
-     La conectamos con tu público: cuatro ideas más y sus curvas se unen a la tuya
-     Le damos forma: las curvas toman el isotipo exacto y la chispa pasa a ser su punto
-     Y la lanzamos: las curvas se estiran en una cresta que sube; base recta y dos rótulos pequeños
+   PROCESO · ronda 13: «el trazo» (trazo.js, Canvas 2D). Una sola línea en papel cambia de forma con cada etapa,
+   punto por punto, para que se sienta parte de la web sin repetir la entrada (allí el mapa de curvas es un fondo):
+     Pensamos tu idea: el trazo rodea la idea, como quien la encierra en un círculo
+     La conectamos con tu público: va de la idea a cada persona, una tras otra
+     Le damos forma: se cierra en el contorno exacto del isotipo, con sus anclas; la idea es su punto
+     Y la lanzamos: se abre en una curva que despega de una base fina; dos rótulos pequeños
    Cada etapa se queda quieta la mayor parte de su tramo de scroll y cambia en el medio, sin saltos.
    La etapa activa es la que está más cerca del centro de lo que se ve; en el teléfono, donde el dibujo ocupa la
    parte de arriba, la referencia está más arriba, justo bajo el dibujo, para que el texto y el dibujo coincidan.
@@ -346,7 +348,7 @@ function proceso() {
   const cv = $('.mz-proc__cv', sec);
   const pasos = $$('.mz-proc__pasos > li', sec), marcasLi = $$('.mz-proc__marcas li', sec), escena = $('.mz-proc__escena', sec);
   let mapa = null;
-  if (cv) { try { mapa = procesoGL(cv, { quieto }); sec.classList.add('con-gl'); } catch (e) { console.error(e); } }
+  if (cv) { try { mapa = trazo(cv, { quieto }); } catch (e) { console.error(e); } }
   const rot = ['Lanzamiento', 'Crecimiento'].map((t, i) => {
     const e = document.createElement('span'); e.className = 'mz-proc__rot' + (i ? ' is-der' : ''); e.textContent = t; escena.append(e); return e;
   });
@@ -373,48 +375,32 @@ function proceso() {
     const o = medir(); marcar(Math.round(o));
     const k = Math.min(2, Math.floor(o)), meta = k + eio(lim((o - k - .3) / .4));
     if (P < 0 || quieto) P = Math.round(o); else P += (meta - P) * Math.min(1, dt * 3);
-    if (mapa) mapa.etapa(P);
+    if (mapa) mapa.etapa(P, t);
     rotular();
   });
 }
 
 /* ---------------------------------------------------------
-   PLANES · ronda 12: el mapa de actividad en su versión más quieta (fondos.js, WebGL), con un foco por plan en su
-   botón. Al elegir un plan (el mouse encima o el foco del teclado; en el teléfono, el plan que llega al centro) sus
-   curvas se juntan y se tiñen de menta y el otro descansa. Detrás de cada texto las curvas se apagan.
+   PLANES · ronda 13: sin fondo animado. En el teléfono (sin mouse), el plan que llega al centro de la pantalla
+   recibe el mismo gesto que al pasar el mouse: su línea superior en menta y el punto tras el nombre. Mientras la
+   sección se ve, el botón flotante «Cotiza tu proyecto» se esconde (cada plan ya tiene el suyo).
    --------------------------------------------------------- */
 function planes() {
   const S = $('#planes.mz-pl'); if (!S) return;
-  const its = $$('.mz-pl__it', S); if (!its.length) return;
-  const cv = document.createElement('canvas'); cv.className = 'mz-pl__gl'; cv.setAttribute('aria-hidden', 'true'); S.prepend(cv);
-  let mapa = null;
-  try { mapa = planesGL(cv, { quieto }); S.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); return; }
-  let encima = -1;
-  its.forEach((it, i) => {
-    it.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encima = i; });
-    it.addEventListener('pointerleave', () => { if (encima === i) encima = -1; });
-    it.addEventListener('focusin', () => { encima = i; });
-    it.addEventListener('focusout', () => { if (encima === i) encima = -1; });
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('mz-en-planes', e.isIntersecting)).observe(S);
+  if (!tacto) return;
+  const its = $$('.mz-pl__it', S); let k = -1;
+  animar(S, () => {
+    let md = innerHeight * .3, c = -1;
+    its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; c = i; } });
+    if (c !== k) { k = c; its.forEach((it, i) => it.classList.toggle('is-foco', i === k)); }
   });
-  const textos = $$('.mz-cab .mz-k, .mz-cab .h1, .mz-cab__p, .mz-pl__tx, .mz-pl__f, .mz-pl__i, .mz-pl__meet p', S);
-  const pintar = () => {
-    const sr = cv.getBoundingClientRect();
-    let k = encima;
-    if (k < 0 && tacto) { let md = 1e9; its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; k = i; } }); }
-    mapa.focos(its.slice(0, 2).map((it, i) => {
-      const b = $('.mz-pl__act .btn', it) || it, r = b.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - sr.left, y: r.top + r.height / 2 - sr.top, z: k < 0 ? .45 : (i === k ? 1 : .28) };
-    }));
-    mapa.claros(textos.map((e) => { const r = e.getBoundingClientRect(); return { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height }; }));
-  };
-  if (quieto) { pintar(); addEventListener('load', pintar, { once: true }); return; }
-  animar(S, pintar);
 }
 
 /* ---------------------------------------------------------
-   CIERRE · ronda 12: la menta de la marca, lisa detrás del texto, se deshace hacia abajo en líneas de grabado que
-   siguen el mapa y adelgazan hasta quedar en la tinta del footer, sin corte (fondos.js, WebGL). La página empieza con
-   una chispa menta (la entrada) y termina con la marca entera en menta, que se funde en el footer.
+   CIERRE · ronda 13: «escalones de menta». La menta de la marca, lisa detrás del texto, baja hacia el footer en
+   pocas bandas anchas, cada una con un poco más de tinta, hasta quedar en la tinta del footer (fondos.js, WebGL).
+   Sus bordes ondulan apenas y muy despacio. En la ronda 12 eran líneas finas de grabado y parecían interferencia.
    --------------------------------------------------------- */
 function cierre() {
   const sec = $('#cta'), cv = sec && $('.mz-cta__gl', sec); if (!cv) return;
