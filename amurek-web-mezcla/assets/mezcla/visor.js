@@ -6,7 +6,7 @@
    1,3 s con una curva que arranca y frena suave. Nada de picos, cortes ni separación de colores.
    El filtro de la marca se aplica aquí mismo (el mismo duotono que #ad-duo) y se quita al pasar el mouse.
    ========================================================= */
-import { capa, RUIDO } from './gl.js?v=2';
+import { capa, RUIDO } from './gl.js?v=3';
 
 const FS = RUIDO + `
 uniform sampler2D uA, uB;

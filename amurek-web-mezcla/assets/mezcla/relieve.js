@@ -10,16 +10,21 @@
    El cambio entre etapas barre el paisaje de izquierda a derecha: cada punto de cada línea sube o baja hacia su
    nueva altura, sin fundidos. Las formas se miden en el plano de la pantalla, así el isotipo queda exacto y recto.
    Bajo el cursor el paisaje se levanta apenas.
+   Ronda 15, «una sola textura»: cada línea es una fila de puntos de la trama común (los puntos quedan en las columnas
+   de la rejilla y suben o bajan con el paisaje; filas alternas corridas medio paso, como la rejilla hexagonal). Los
+   puntos crecen donde la línea es más clara. Las colinas de fondo salen del mismo terreno que el mapa de servicios.
+   El paisaje nace desde la idea con el pulso común y, cada tanto, el pulso vuelve a recorrerlo.
    ========================================================= */
-import { ISO_SDF } from './gl.js?v=2';
+import { ISO_SDF, RUIDO, TERRENO, PULSO, firma, paso } from './gl.js?v=3';
 
-const VS = ISO_SDF + `
+const VS = ISO_SDF + RUIDO + `
 attribute vec3 aV;
 uniform vec2 uRes;
 uniform vec4 uGeo;
 uniform vec3 uMouse;
-uniform float uP, uT, uDpr;
-varying float vV, vS, vA, vM;
+uniform float uP, uT, uDpr, uFilas;
+varying float vV, vS, vA, vM, vO, vN, vPu;
+` + TERRENO + PULSO + `
 const float HI = .62;
 float eio(float k){ return k < .5 ? 4. * k * k * k : 1. - pow(-2. * k + 2., 3.) / 2.; }
 float en(float k, float i){ return 1. - step(.5, abs(k - i)); }
@@ -56,7 +61,7 @@ vec3 etapa(float k, vec2 q){
   }
   return vec3(h, m, b);
 }
-float base(vec2 q){ return .005 * sin(q.x * 9. + uT * .5 + q.y * 5.) + .003 * sin(q.x * 19. - uT * .37 + q.y * 3.); }
+float base(vec2 q){ return .003 * sin(q.x * 9. + uT * .5 + q.y * 5.) + .002 * sin(q.x * 19. - uT * .37 + q.y * 3.) + (terreno(q * uGeo.z) - .5) * .045; }
 vec3 altura(vec2 q, float xf){
   float k = clamp(floor(uP), 0., 2.), e = clamp(uP - k, 0., 1.);
   float D = .4, l = eio(clamp((e - D * xf) / (1. - D), 0., 1.));
@@ -79,7 +84,7 @@ void main(){
   float hl = altura(q - vec2(dx, 0.), xf).x, hr = altura(q + vec2(dx, 0.), xf).x;
   float y = yb - hm.x * S * per;
   float pend = (hl - hr) * S * per / 5.;
-  float fr = min(12., 2.2 * sqrt(1. + pend * pend));
+  float fr = min(16., 3.6 * (1. + abs(pend)));
   vec2 sc = vec2(xb, abajo > .5 ? uRes.y + 2. : y - fr);
   vV = abajo > .5 ? uRes.y + 2. - y : -fr;
   vS = pend;
@@ -87,21 +92,29 @@ void main(){
   float lado = smoothstep(0., .16, xf) * smoothstep(1., .84, xf);
   vA = min(1., .2 + .62 * v + hm.z) * lado * smoothstep(0., .08, v);
   vM = hm.y * lado;
+  /* la fila: las impares, corridas medio paso; el nacimiento y el pulso, medidos en la pantalla */
+  vO = mod(floor(v * (uFilas - 1.) + .5), 2.);
+  vec2 sp = vec2(xb, y);
+  vN = nacido(sp); vPu = pulso(sp);
   gl_Position = vec4(sc.x / uRes.x * 2. - 1., 1. - sc.y / uRes.y * 2., 0., 1.);
 }`;
 
 const FS = `
-precision mediump float;
-uniform float uDpr;
-varying float vV, vS, vA, vM;
+precision highp float;
+uniform float uDpr, uG;
+varying float vV, vS, vA, vM, vO, vN, vPu;
 const vec3 M = vec3(.455, .929, .753);
 const vec3 G = vec3(.96, .96, .95);
 const vec3 T = vec3(.039);
 void main(){
-  float d = abs(vV) / sqrt(1. + vS * vS);
-  float cov = clamp((.62 - d) * uDpr + .5, 0., 1.);
-  vec3 c = mix(G, M, clamp(vM, 0., 1.));
-  float a = clamp(vA + vM * .5, 0., 1.) * cov;
+  /* el punto de la rejilla más cercano sobre esta línea: su columna y la altura de la línea en esa columna */
+  float x = gl_FragCoord.x / uDpr, o = vO * uG * .5;
+  float xc = (floor((x - o) / uG) + .5) * uG + o, dx = x - xc, dy = vV + vS * dx;
+  float b = clamp(vA + vM * .5, 0., 1.);
+  float r = uG * (.08 + .3 * b + .12 * vPu) * vN;
+  float cov = clamp((r - length(vec2(dx, dy))) * uDpr + .5, 0., 1.);
+  vec3 c = mix(G, M, clamp(vM + vPu * 1.2, 0., 1.));
+  float a = cov * (.55 + .45 * b);
   if (vV < 0.) gl_FragColor = vec4(c * a, a);
   else gl_FragColor = vec4(mix(T, c, a), 1.);
 }`;
@@ -116,6 +129,7 @@ export function relieve(cv, { quieto = false } = {}) {
   const cache = {}, U = (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(pr, n)));
   const vb = gl.createBuffer(), ib = gl.createBuffer(), loc = gl.getAttribLocation(pr, 'aV');
   const st = { W: 0, H: 0, dpr: 1, filas: 0, n: 0, P: -1, t: 0, mx: 0, my: 0, mz: 0, omz: 0, ox: 0, oy: 0 };
+  const pu = firma({ quieto });
 
   /* la malla: cada fila es una tira de la línea hacia abajo (la línea arriba, tinta debajo), de atrás hacia adelante */
   const malla = (R, Sg) => {
@@ -156,12 +170,18 @@ export function relieve(cv, { quieto = false } = {}) {
     gl.uniform2f(U('uRes'), st.W, st.H); gl.uniform4f(U('uGeo'), g.cx, g.cy, g.S, 0);
     gl.uniform3f(U('uMouse'), (st.mx - g.cx) / g.S, (st.my - g.cy) / g.S, st.mz);
     gl.uniform1f(U('uP'), st.P); gl.uniform1f(U('uT'), st.t); gl.uniform1f(U('uDpr'), st.dpr);
+    gl.uniform1f(U('uFilas'), st.filas); gl.uniform1f(U('uG'), paso(st.W)); pu.unif(gl, U);
     gl.drawElements(gl.TRIANGLES, st.n, gl.UNSIGNED_SHORT, 0);
   }
   return {
     /* P: la etapa (0 a 3, con decimales mientras cambia); t: el reloj */
     etapa(P, t, dt = 0) {
       if (quieto && P === st.P) return;
+      /* nace desde la idea cuando el paisaje entra en la pantalla; los pulsos que vuelven salen del mismo lugar */
+      const g = geo(), ix = g.cx, iy = g.cy - g.S * .12;
+      pu.origen(ix, iy);
+      if (!pu.nacio()) { const r = cv.getBoundingClientRect(); if (r.top + iy < innerHeight * .8) pu.nacer(ix, iy); }
+      pu.paso(dt);
       st.P = P; st.t = t;
       const k = Math.min(1, dt * 4); st.mx += (st.ox - st.mx) * k; st.my += (st.oy - st.my) * k; st.mz += (st.omz - st.mz) * Math.min(1, dt * 2);
       pintar();

@@ -1,11 +1,15 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 14)
+   AMUREK · mezcla · línea «Neurona» (ronda 15)
    1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta profunda #0B5C45.
    2. El concepto: la idea como una chispa que enciende la actividad del cerebro. Un solo fondo animado, el «mapa de
       actividad» (fondos.js, WebGL: curvas de nivel finísimas), rodea el video de «Ideas en movimiento» y sigue la
       atención en servicios. Desde la ronda 14 la entrada es «la constelación» (miles de puntos de luz que forman el
       isotipo), el proceso es «el relieve» (líneas en perspectiva que se levantan en cada forma) y el cierre es «la
       trama» (puntos de tinta sobre menta que bajan al footer). La marca de agua son tres arcos finos en la esquina.
+      Ronda 15, «una sola textura»: todos los fondos se dibujan con la misma trama de puntos (rejilla de 6 px, 5 px en
+      el teléfono; gl.js). La portada es un humo de puntos (humo.js, .mz-humo reemplaza al .hero4__cv original), el mapa
+      y el relieve son filas de puntos, los arcos son punteados y el cierre usa el doble del paso. Cada fondo nace de la
+      chispa con el mismo pulso menta.
       Las secciones alternan tinta y papel:
       portada · qué hacemos · video y reels · proyectos y cifras · servicios · equipo · proceso · clientes ·
       planes · preguntas · cierre y footer.
@@ -429,3 +433,8 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
 }
 .mz-sinmov [data-mz-rv] { opacity: 1; translate: none; transition: none; }
 
+
+/* ---------- portada (ronda 15): «humo de puntos» (humo.js). El humo de la portada original dibujado con la trama
+   común. Con WebGL se quitan los resplandores difuminados de fondo: todo es de la misma textura. ---------- */
+html.ad #heroPanel .mz-humo { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; }
+html.ad #heroPanel.con-humo .hs__bg { display: none; }

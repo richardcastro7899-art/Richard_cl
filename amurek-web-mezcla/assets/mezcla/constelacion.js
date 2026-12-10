@@ -11,8 +11,15 @@
      4 la siguiente idea: la marca se suelta en un anillo que gira despacio alrededor de la chispa
    Al nacer, los puntos llegan desde lejos y se juntan; al entrar, vuelan hacia la cámara y dejan ver la portada.
    El cursor aparta los puntos con suavidad y mueve apenas la cámara (salvo en la marca, que queda recta y quieta).
+   Ronda 15, «una sola textura»: quietos, los puntos se ordenan en la trama común de la web (la misma rejilla de la
+   portada y de todos los fondos): su luz se junta en los puntos de la rejilla, que crecen donde hay más. Cuando pasa
+   algo (nacen, cambian de forma, el cursor, la salida) se sueltan y vuelan como polvo de luz; al llegar, vuelven a
+   la rejilla. Es la idea de AMUREK: la chispa suelta y luego la forma.
+   Tres pasadas: la luz de los puntos quietos en una textura pequeña (un texel por punto de la rejilla), la trama que
+   la lee, y encima los puntos sueltos.
    ========================================================= */
 import { ISO, PUNTO } from './base.js';
+import { programa, textura, VS_PLANO, TRAMA, paso } from './gl.js?v=3';
 
 const VS = `
 attribute vec3 a0, a1, a2, a3, a4;
@@ -20,7 +27,7 @@ attribute vec4 aR, aM;
 uniform vec2 uRes, uC, uRot;
 uniform vec3 uMouse;
 uniform vec4 uTxt;
-uniform float uP, uT, uEsc, uDpr, uWarp, uA, uNace;
+uniform float uP, uT, uEsc, uDpr, uWarp, uA, uNace, uFbo;
 varying vec4 vC;
 const vec3 M = vec3(.455, .929, .753);
 const vec3 G = vec3(.96, .96, .95);
@@ -54,11 +61,14 @@ void main(){
   p.z += uWarp * (1.6 + s * 3.4);
   float F = 3.2, q = F - p.z, per = F / max(q, .05);
   vec2 sc = uC + p.xy * uEsc * per;
-  /* el cursor aparta los puntos */
+  /* el cursor aparta los puntos (y los suelta de la trama) */
   vec2 dm = sc - uMouse.xy; float dd = length(dm);
+  float suelto = uMouse.z * exp(-dd * dd / 7000.);
   sc += dm / max(dd, 1.) * uMouse.z * 34. * exp(-dd * dd / 9800.);
   gl_Position = vec4(sc.x / uRes.x * 2. - 1., 1. - sc.y / uRes.y * 2., 0., 1.);
   gl_PointSize = (1. + aR.y * 1.5) * clamp(per, .25, 6.) * uDpr;
+  /* suelto o en la trama: suelto mientras viaja, al nacer, al salir y bajo el cursor */
+  float lib = max(max(smoothstep(.02, .3, sin(3.14159 * l)), 1. - smoothstep(.7, 1., n)), max(smoothstep(0., .2, uWarp), suelto));
   /* color y brillo */
   float m0 = aM.x, m1 = aM.y, m2 = aM.z, m3 = aM.w, m4 = aR.z;
   float mA = m1 * en(k, 1.) + m2 * en(k, 2.) + m3 * en(k, 3.) + m0 * en(k, 0.);
@@ -75,16 +85,40 @@ void main(){
   /* un claro para leer: los puntos casi desaparecen detrás del texto */
   vec2 bx = max(max(uTxt.xy - sc, sc - uTxt.zw), 0.);
   a *= mix(.07, 1., smoothstep(0., 46., length(bx)));
-  vC = vec4(mix(G, M, clamp(m + pul, 0., 1.)), a);
+  float mm = clamp(m + pul, 0., 1.);
+  if (uFbo > .5) { gl_PointSize = 2.; float w = a * (1. - lib) * .2; vC = vec4(w, w * mm, 0., 1.); }
+  else vC = vec4(mix(G, M * .9, mm), a * lib);
 }`;
 
 const FS = `
 precision mediump float;
+uniform highp float uFbo;
 varying vec4 vC;
 void main(){
+  /* en la textura: la luz del punto se reparte entre los cuatro texels más cercanos */
+  if (uFbo > .5) { vec2 o = abs(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(vC.rg * (1. - o.x) * (1. - o.y), 0., 0.); return; }
   float r = length(gl_PointCoord - .5);
   float a = (1. - smoothstep(.28, .5, r)) * vC.a;
   gl_FragColor = vec4(vC.rgb * a, a);
+}`;
+
+/* la trama: lee la luz juntada en cada punto de la rejilla; el punto crece donde hay más */
+const FS_T = `
+precision highp float;
+uniform vec2 uRes, uO; uniform float uDpr, uG, uA;
+uniform sampler2D uTex;
+const vec3 M = vec3(.455, .929, .753);
+const vec3 G = vec3(.96, .96, .95);
+` + TRAMA + `
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+  vec2 c = centro(p - uO, uG) + uO;
+  vec4 v = texture2D(uTex, vec2(c.x / uRes.x, 1. - c.y / uRes.y));
+  float lum = v.r, men = v.g / max(v.r, 1e-4);
+  float r = uG * .46 * pow(clamp(lum * 1.15, 0., 1.), .45);
+  float a = punto(p, c, r) * smoothstep(.004, .025, lum) * uA;
+  vec3 col = mix(G * .92, M * .88, clamp(men, 0., 1.));
+  gl_FragColor = vec4(col * a, a);
 }`;
 
 /* azar con semilla, para que la constelación sea siempre la misma */
@@ -156,17 +190,22 @@ function construir(N, ancho) {
   return { P, AR, AM };
 }
 
-export function constelacion(cv) {
+export function constelacion(cv, { rejilla = null } = {}) {
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) throw new Error('sin WebGL');
   const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  ['a0', 'a1', 'a2', 'a3', 'a4', 'aR', 'aM'].forEach((n, i) => gl.bindAttribLocation(pr, i + 1, n));
+  gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
   gl.useProgram(pr);
   const cache = {}, U = (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(pr, n)));
+  /* la trama: un triángulo que cubre el lienzo (atributo 0) y la textura pequeña donde se junta la luz */
+  const T = programa(gl, VS_PLANO, FS_T), tx = textura(gl), quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
   const u = { P: 0, warp: 0, a: 1, nace: 0 };
-  const st = { W: 0, H: 0, dpr: 1, N: 0, ancho: 0, txt: [0, 0, 0, 0], rx: 0, ry: 0, mx: -9999, my: -9999, mz: 0, omz: 0, t: 0 };
+  const st = { W: 0, H: 0, dpr: 1, N: 0, ancho: 0, txt: [0, 0, 0, 0], rx: 0, ry: 0, mx: -9999, my: -9999, mz: 0, omz: 0, t: 0, g: 6, ox: 0, oy: 0 };
   const bufs = {};
   const atributo = (nombre, datos, n) => {
     const loc = gl.getAttribLocation(pr, nombre); if (loc < 0) return;
@@ -179,6 +218,8 @@ export function constelacion(cv) {
     st.dpr = Math.min(devicePixelRatio || 1, 2); st.W = cv.clientWidth; st.H = cv.clientHeight;
     cv.width = Math.max(1, Math.round(st.W * st.dpr)); cv.height = Math.max(1, Math.round(st.H * st.dpr));
     gl.viewport(0, 0, cv.width, cv.height);
+    st.g = paso(st.W); tx.medir(st.W / st.g, st.H / st.g);
+    const o = rejilla ? rejilla() : null; st.ox = o ? o.x : 0; st.oy = o ? o.y : 0;
     const movil = st.W < 700, ancho = Math.max(.75, Math.min(1.6, st.W * .44 / escala()));
     const N = movil ? 12000 : 26000;
     if (N !== st.N || Math.abs(ancho - st.ancho) > .08) {
@@ -191,7 +232,7 @@ export function constelacion(cv) {
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); st.mx = e.clientX - r.left; st.my = e.clientY - r.top; st.omz = 1; }, { passive: true });
   document.addEventListener('pointerleave', () => { st.omz = 0; });
 
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.enable(gl.BLEND);
   let vivo = true, antes = performance.now();
   const cuadro = (ahora) => {
     if (!vivo) return; requestAnimationFrame(cuadro);
@@ -202,11 +243,26 @@ export function constelacion(cv) {
     const ox = st.mz > .01 ? (st.mx / st.W - .5) : 0, oy = st.mz > .01 ? (st.my / st.H - .5) : 0;
     const rx = (Math.sin(st.t * .11) * .16 + ox * .38 * st.mz) * libre, ry = (Math.sin(st.t * .083) * .06 + oy * .22 * st.mz) * libre;
     const k = Math.min(1, dt * 2.4); st.rx += (rx - st.rx) * k; st.ry += (ry - st.ry) * k; st.mz += (st.omz - st.mz) * Math.min(1, dt * 2);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(pr); gl.disableVertexAttribArray(0);
     gl.uniform2f(U('uRes'), st.W, st.H); gl.uniform2f(U('uC'), st.W * .5, cy); gl.uniform2f(U('uRot'), st.rx, st.ry);
     gl.uniform3f(U('uMouse'), st.mx, st.my, st.mz * libre); gl.uniform4f(U('uTxt'), ...st.txt);
     gl.uniform1f(U('uP'), u.P); gl.uniform1f(U('uT'), st.t); gl.uniform1f(U('uEsc'), escala()); gl.uniform1f(U('uDpr'), st.dpr);
     gl.uniform1f(U('uWarp'), u.warp); gl.uniform1f(U('uA'), u.a); gl.uniform1f(U('uNace'), u.nace);
+    /* 1 · la luz de los puntos quietos, en la textura pequeña */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, tx.fb); gl.viewport(0, 0, tx.w, tx.h);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(U('uFbo'), 1);
+    gl.drawArrays(gl.POINTS, 0, st.N);
+    /* 2 · la trama */
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(T.pr); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx.tex); gl.uniform1i(T.U('uTex'), 0);
+    gl.uniform2f(T.U('uRes'), st.W, st.H); gl.uniform2f(T.U('uO'), st.ox, st.oy); gl.uniform1f(T.U('uDpr'), st.dpr);
+    gl.uniform1f(T.U('uG'), st.g); gl.uniform1f(T.U('uA'), u.a);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    /* 3 · los puntos sueltos, encima */
+    gl.useProgram(pr); gl.disableVertexAttribArray(0); gl.uniform1f(U('uFbo'), 0);
     gl.drawArrays(gl.POINTS, 0, st.N);
   };
   requestAnimationFrame(cuadro);

@@ -7,13 +7,15 @@
      2 «…y encuentra a las personas correctas.»   seis grupos alrededor de la idea, cada uno con su río
      3 «Así nace una marca que se recuerda.»      los puntos forman el isotipo exacto; la chispa es su punto
      4 «Tu idea puede ser la siguiente.»          la marca se suelta en un anillo que gira alrededor de la chispa
-   Al entrar, los puntos vuelan hacia la cámara y se abre la portada. Se puede volver atrás. Detrás del texto los
+   Al entrar, los puntos vuelan hacia la cámara y se abre la portada. Se puede volver atrás.
+   Ronda 15: quietos, los puntos se ordenan en la trama común de la web; al entrar se sueltan y el humo de puntos de
+   la portada nace desde la chispa (evento «amurek:entra»), en la misma rejilla. Detrás del texto los
    puntos casi desaparecen (un claro para leer). «Saltar intro», arriba a la derecha, entra de una vez (también Esc).
    Una vez por sesión (?intro la fuerza).
    Hasta la ronda 13 la entrada eran las curvas del mapa de actividad; al usuario le pareció poco atractiva.
    ========================================================= */
 import { $, quieto } from './base.js';
-import { constelacion } from './constelacion.js?v=1';
+import { constelacion } from './constelacion.js?v=2';
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 
@@ -46,7 +48,9 @@ function montar() {
 
   /* la constelación */
   let n = null;
-  try { n = constelacion($('.mz-in__gl', P)); } catch (e) { console.error(e); }
+  /* la rejilla de la trama empieza donde empieza la de la portada, así los puntos caen en el mismo lugar */
+  const rejilla = () => { const h = document.querySelector('.mz-humo'); if (!h) return null; const r = h.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+  try { n = constelacion($('.mz-in__gl', P), { rejilla }); } catch (e) { console.error(e); }
   if (n) P.classList.add('con-gl');
   /* el claro detrás del texto del paso visible */
   const claro = (k) => {
@@ -81,6 +85,8 @@ function montar() {
     sts.forEach((st) => { if (st.classList.contains('is-on')) st.classList.add('is-fue'); st.classList.remove('is-on'); });
     guia.classList.add('is-fuera'); saltar.classList.add('is-fuera');
     const tl = G.timeline();
+    /* la portada: su humo de puntos nace desde la chispa */
+    dispatchEvent(new CustomEvent('amurek:entra', { detail: { x: innerWidth * .5, y: innerHeight * (innerWidth < 700 ? .36 : .4) } }));
     if (n) {
       tl.to(n.u, { warp: 1, duration: 1.7, ease: 'power2.in' }, 0)
         .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .9);

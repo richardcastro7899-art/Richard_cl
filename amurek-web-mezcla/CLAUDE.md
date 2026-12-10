@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 14 entregada el 9 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 15 entregada el 10 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -28,16 +28,18 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiarla.
-- **Punto y línea** (ronda 14): la marca es un punto (la chispa) y una línea (la conexión). Todo lo vivo sale de esas dos piezas y cada sección las usa a su manera:
-  - **Entrada:** «la constelación» (`constelacion.js`): miles de puntos de luz que cambian de forma paso a paso y forman el isotipo exacto.
-  - **Video y Servicios:** «el mapa de actividad» (`fondos.js`): curvas de nivel finísimas vistas desde arriba (ronda 11, al usuario le gusta el de Servicios).
-  - **Proceso:** «el relieve» (`relieve.js`): líneas finas vistas de lado que se levantan en cada etapa.
-  - **Cierre:** «la trama» (`fondos.js`): trama de puntos de imprenta sobre menta que baja a la tinta del footer. Es la de amurek.com adaptada: el usuario la pidió en la ronda 14 (en la ronda 8 había pedido quitar la ola de halftone; ahora la quiere de vuelta, en menta).
-  - **Marca de agua:** tres arcos finos en la esquina (ronda 12, aprobada).
-  - La portada conserva su humo gris. Planes queda sin fondo. Las secciones claras quedan sin fondo animado.
+- **Una sola textura: la trama de puntos** (ronda 15, el usuario lo pidió: «todo debería tener la misma textura»). La marca es un punto (la chispa) y una línea (la conexión); todo lo vivo se dibuja con **la misma trama** (`gl.js`: `TRAMA` y `paso()`, rejilla hexagonal de 6 px, 5 px en el teléfono) y una línea es una fila de puntos. En reposo los puntos se ordenan en la trama; cuando algo pasa se sueltan como polvo; luego vuelven. Todos comparten **el terreno** (`TERRENO`), **nacen desde la chispa** (el punto menta del título, del botón o la idea) y llevan **el mismo pulso menta** (`PULSO`, `firma()`). Cada sección la usa a su manera:
+  - **Entrada:** «la constelación» (`constelacion.js`): miles de puntos de luz que cambian de forma paso a paso y forman el isotipo exacto; quietos, se leen en trama.
+  - **Portada:** «humo de puntos» (`humo.js`): el humo gris original dibujado con la trama; nace donde termina la entrada.
+  - **Video y Servicios:** «el mapa de actividad» (`fondos.js`): curvas de nivel vistas desde arriba, en puntos (ronda 11, al usuario le gusta el de Servicios).
+  - **Proceso:** «el relieve» (`relieve.js`): filas de puntos vistas de lado que se levantan en cada etapa.
+  - **Cierre:** «la trama» (`fondos.js`): trama de puntos de imprenta sobre menta que baja a la tinta del footer, con el doble del paso común. Es la de amurek.com adaptada: el usuario la pidió en la ronda 14 (en la ronda 8 había pedido quitar la ola de halftone; ahora la quiere de vuelta, en menta).
+  - **Marca de agua:** tres arcos punteados en la esquina (ronda 12, aprobada).
+  - Escala de puntos: finos en el mapa y la marca de agua, medianos en el relieve y la portada, el doble del paso en el cierre. Intensidad: fuerte en entrada y portada, suave en video, servicios y marca de agua, media en el proceso, fuerte en el cierre.
+  - Planes queda sin fondo. Las secciones claras quedan sin fondo animado (solo la marca de agua). Las fotos y su filtro no llevan trama.
   - **No repetir la entrada ni un mismo dibujo en otras secciones** (ronda 13): cada sección debe sentirse parte de la web sin ser igual.
   - Cuando algo cambie de forma, que sea **un movimiento continuo de una forma a otra** (cada punto viaja a su lugar), nunca un fundido entre dos dibujos.
-  - No mezclar otros estilos de fondo: neuronas dibujadas, «esporas», anillos sueltos. `neurona.js` y `trazo.js` quedaron sin uso.
+  - No mezclar otros estilos de fondo: neuronas dibujadas, «esporas», anillos sueltos, humo liso, líneas de grabado continuas. `neurona.js` y `trazo.js` quedaron sin uso.
   - En la ronda 8 el usuario se molestó por repetir la neurona y las esporas de sección en sección.
   - El usuario quiere que se sienta **muy premium y moderno**; lo moderno viene del WebGL y la animación 2D.
   - Una entrada inmersiva siempre con **«Saltar intro»** visible.
@@ -135,15 +137,26 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - Sistema «punto y línea» para que todo sea de la misma familia sin repetirse.
   - Investigación y fuentes en `INVESTIGACION-ronda14.md`. Copia de la ronda 13: commit `371cc31`.
 
+- **Ronda 15** (pregunta del usuario: ¿los fondos se sienten de una misma línea? → no del todo: cuatro «materiales» distintos, un corte entre la entrada y la portada, puntos del cierre diez veces más grandes, un movimiento por sección. Pidió «la misma textura» e implementar todo lo recomendado):
+  - **Base común** en `gl.js`: trama de puntos, terreno, pulso y nacimiento desde la chispa.
+  - **Entrada:** la constelación se ordena en la trama al quedarse quieta y se suelta en polvo al viajar.
+  - **Portada:** humo de puntos (`humo.js`); nace desde la chispa al terminar la entrada.
+  - **Video y Servicios:** el mapa en puntos; nace desde el video o el título; pulso al cambiar de servicio.
+  - **Proceso:** el relieve en filas de puntos, desde el mismo terreno; nace desde la idea.
+  - **Marca de agua:** arcos punteados.
+  - **Cierre:** la trama con el doble del paso común, borde del terreno y el pulso desde el punto del botón.
+  - Investigación y fuentes en `INVESTIGACION-ronda15.md`. Copia de la ronda 14: commit `3d216a6`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
 - `assets/mezcla/` (el código de la línea):
   - `base.js`: utilidades.
-  - `gl.js`: capa WebGL común, ruido y `ISO_SDF` (distancia exacta al isotipo, la usa el relieve).
+  - `gl.js`: capa WebGL común, ruido y `ISO_SDF` (distancia exacta al isotipo, la usa el relieve). Desde la ronda 15, la textura común: `TRAMA` y `paso()` (la rejilla de puntos), `TERRENO`, `PULSO` y `firma()` (nacimiento y pulso), `programa()`, `textura()` y `VS_PLANO` (para las dos pasadas: campo en una textura pequeña → trama).
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
   - `inmersion.js`: la entrada (pasos, textos, «Saltar intro»).
-  - `constelacion.js`: «la constelación» de la entrada (ronda 14, WebGL).
+  - `constelacion.js`: «la constelación» de la entrada (ronda 14, WebGL; en trama desde la ronda 15).
+  - `humo.js`: «humo de puntos» de la portada (ronda 15, WebGL). Reemplaza el lienzo `.hero4__cv` de `main.js` (en el index es `.mz-humo`).
   - `visor.js`: el visor de proyectos.
   - `relieve.js`: «el relieve» del Proceso (ronda 14, WebGL).
   - `trazo.js`: «el trazo» de la ronda 13 (sin uso desde la ronda 14).

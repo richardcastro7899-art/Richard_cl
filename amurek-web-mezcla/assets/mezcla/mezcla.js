@@ -1,5 +1,5 @@
 /* =========================================================
-   AMUREK · mezcla · línea «Neurona» (ronda 14)
+   AMUREK · mezcla · línea «Neurona» (ronda 15: una sola textura, la trama de puntos)
    El concepto: la idea como una chispa que enciende la actividad del cerebro. Desde la ronda 11 un solo fondo animado,
    el «mapa de actividad» (fondos.js, WebGL), cuenta esa chispa en las secciones oscuras; las claras quedan limpias:
    - marca de agua: tres arcos finos del mismo mapa a tinta, pequeños y cortados por la esquina; se dibuja una vez
@@ -16,17 +16,23 @@
    - cierre: «la trama» (ronda 14): puntos de tinta sobre la menta que crecen hasta la tinta del footer, como en el
      cierre original de amurek.com
    La entrada inmersiva está en inmersion.js y constelacion.js (ronda 14: miles de puntos de luz que forman la marca).
+   Ronda 15, «una sola textura»: todos los fondos se dibujan con la misma trama de puntos (gl.js): la portada es un
+   humo de puntos (humo.js), el mapa y el relieve son filas de puntos, la marca de agua son arcos punteados y el cierre
+   usa la misma rejilla con el doble de paso. Cada fondo nace de la chispa (el punto menta de su título, del botón o la
+   idea) con el mismo pulso menta, que vuelve a pasar cada tanto.
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { visor } from './visor.js?v=6';
-import { actividad, video, cierreTrama } from './fondos.js?v=14';
-import { relieve } from './relieve.js?v=1';
+import { visor } from './visor.js?v=7';
+import { actividad, video, cierreTrama } from './fondos.js?v=15';
+import { relieve } from './relieve.js?v=2';
+import { humo } from './humo.js?v=1';
+import { paso } from './gl.js?v=3';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
 
 /* ---------------------------------------------------------
-   MARCA DE AGUA · ronda 12: más pequeña y editorial. Tres arcos finos del mapa de actividad a tinta, abiertos y
+   MARCA DE AGUA · ronda 12: más pequeña y editorial. Ronda 15: los arcos son filas de puntos de la trama común. Tres arcos finos del mapa de actividad a tinta, abiertos y
    cortados por la esquina superior derecha, como la marca de un mapa impreso; sin punto. Viven en el margen de
    arriba de la sección, lejos del texto (y aun así dejan un claro alrededor de cada texto). Los arcos nunca se cruzan
    (comparten la misma ondulación). Se dibujan una vez al entrar en la sección, de adentro hacia afuera, y quedan quietos.
@@ -59,20 +65,21 @@ function marcas() {
     const pintar = () => {
       if (!dib) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      const hasta = dib.largo * sale(u);
-      ctx.lineWidth = 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(11,92,69,.16)';
+      /* ronda 15: los arcos son puntos de la trama común, uno cada paso */
+      const hasta = dib.largo * sale(u), g = paso(w);
+      ctx.fillStyle = 'rgba(11,92,69,.34)';
       ctx.beginPath();
       for (const t of dib.trazos) {
-        if (t[0][2] > hasta) continue;
-        ctx.moveTo(t[0][0], t[0][1]);
+        let sig = t[0][2];
         for (let i = 1; i < t.length; i++) {
-          const [x, y, d] = t[i];
-          if (d <= hasta) { ctx.lineTo(x, y); continue; }
-          const [x0, y0, d0] = t[i - 1], k = (hasta - d0) / (d - d0);
-          ctx.lineTo(x0 + (x - x0) * k, y0 + (y - y0) * k); break;
+          const [x0, y0, d0] = t[i - 1], [x, y, d] = t[i];
+          while (sig <= d && sig <= hasta) {
+            const k = (sig - d0) / Math.max(d - d0, 1e-6), px = x0 + (x - x0) * k, py = y0 + (y - y0) * k;
+            ctx.moveTo(px + 1.15, py); ctx.arc(px, py, 1.15, 0, 6.2832); sig += g;
+          }
         }
       }
-      ctx.stroke();
+      ctx.fill();
       /* un claro para leer (ronda 10): las líneas se desvanecen alrededor de cada texto de la sección */
       const caja = cv.getBoundingClientRect();
       ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.filter = 'blur(12px)'; ctx.fillStyle = '#000';
@@ -132,6 +139,25 @@ function showreel() {
       if (k < .6) llego = false;
     }
   });
+}
+
+/* ---------------------------------------------------------
+   PORTADA · ronda 15: «humo de puntos» (humo.js). El mismo humo de la portada original, dibujado con la trama común.
+   Después de la entrada nace desde la chispa (los puntos de la constelación se sueltan y el humo aparece desde ahí);
+   sin entrada, nace desde el punto del título.
+   --------------------------------------------------------- */
+function portada() {
+  const panel = $('#heroPanel'), cv = panel && $('.mz-humo', panel); if (!cv) return;
+  const punto = () => {
+    const d = $('.hero4__t .is-on .ad-dot', panel) || $('.hero4__t .ad-dot', panel); if (!d) return null;
+    const r = cv.getBoundingClientRect(), b = d.getBoundingClientRect();
+    return { x: b.left + b.width / 2 - r.left, y: b.top + b.height * .7 - r.top };
+  };
+  let h = null;
+  try { h = humo(cv, { quieto, origen: punto }); panel.classList.add('con-humo'); } catch (e) { console.error(e); cv.remove(); return; }
+  if (document.documentElement.classList.contains('adp-on')) {
+    addEventListener('amurek:entra', (e) => { const r = cv.getBoundingClientRect(); h.nacer(e.detail.x - r.left, e.detail.y - r.top); }, { once: true });
+  } else setTimeout(() => h.nacer(), quieto ? 0 : 450);
 }
 
 /* ---------------------------------------------------------
@@ -290,11 +316,15 @@ function servicios() {
   let mapa = null;
   if (cv) { try { mapa = actividad(cv, { quieto }); S.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); } }
   if (!mapa) return;
-  let mx = -1, my = -1;
+  let mx = -1, my = -1, ultimo = -2, cuando = 0;
+  const tit = $('h2 .ad-dot', S) || $('h2', S);
   S.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
   S.addEventListener('pointerleave', () => { mx = -1; });
-  animar(S, () => {
+  animar(S, (t) => {
     const sr = cv.getBoundingClientRect();
+    /* ronda 15: el mapa nace desde el punto del título; cada vez que se elige otro servicio, sale un pulso de él */
+    if (!mapa.nacio() && tit) { const b = tit.getBoundingClientRect(); if (b.top < innerHeight * .8) mapa.nacer(b.left + b.width / 2 - sr.left, b.top + b.height * .7 - sr.top); }
+    if (activo !== ultimo) { ultimo = activo; if (activo >= 0 && t - cuando > 1.2) { cuando = t; const r = its[activo].getBoundingClientRect(); mapa.emitir(mx >= 0 ? mx : sr.width * .68, r.top + r.height / 2 - sr.top); } }
     if (mx >= 0 && encima >= 0) { mapa.foco(mx, my, 1); return; }
     let k = activo;
     if (k < 0) { let md = 1e9; its.forEach((it, i) => { const r = it.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * .5); if (d < md) { md = d; k = i; } }); }
@@ -426,4 +456,4 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-[puntos, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);
+[puntos, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);

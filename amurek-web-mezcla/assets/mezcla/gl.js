@@ -4,6 +4,9 @@
    y con la pestaña visible; con movimiento reducido pinta un solo cuadro.
    En el shader: uRes (px CSS), uDpr, uT (segundos). La coordenada en px CSS con y hacia abajo es
    vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+   Ronda 15, «una sola textura»: todos los fondos se dibujan con la misma trama de puntos (TRAMA, paso()), salen del
+   mismo terreno (TERRENO) y comparten la firma de movimiento: el pulso menta y el nacimiento desde la chispa
+   (PULSO, firma()).
    ========================================================= */
 const VS = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
 
@@ -97,3 +100,84 @@ float iso(vec2 p){
   return dentro ? -d : d;
 }
 `;
+
+/* ---------- ronda 15 · la trama: una sola rejilla de puntos para toda la web ----------
+   Rejilla hexagonal (como una trama de imprenta), con un paso común: 6 px en escritorio y 5 en el teléfono.
+   El cierre usa el doble (12 y 10), así sus puntos son el último paso de la misma escala.
+   centro(p, g): el centro del punto más cercano. punto(p, c, r): cuánto cubre un punto de radio r (borde suave). */
+export const paso = (w = innerWidth) => (w < 700 ? 5 : 6);
+export const TRAMA = `
+vec2 centro(vec2 p, float g){
+  vec2 s = vec2(g, g * 1.7320508), a = mod(p, s) - s * .5, b = mod(p - s * .5, s) - s * .5;
+  return p - (dot(a, a) < dot(b, b) ? a : b);
+}
+float punto(vec2 p, vec2 c, float r){ return clamp((r - length(p - c)) * uDpr + .5, 0., 1.); }
+`;
+
+/* ---------- ronda 15 · el terreno: el mismo paisaje invisible debajo de todos los fondos ----------
+   El mapa lo ve desde arriba (curvas de nivel), el relieve de lado y la trama del cierre lo usa para su borde. */
+export const TERRENO = `
+float terreno(vec2 q){ return fbm(q / 620. + vec2(uT * .010, -uT * .007)); }
+`;
+
+/* ---------- ronda 15 · la firma de movimiento: el pulso menta ----------
+   Igual en toda la web: la misma velocidad, el mismo ancho y el mismo color. Cada fondo nace de la chispa (el punto
+   menta más cercano: el de su título, el del botón, la idea): el dibujo aparece detrás del frente de un pulso que
+   sale de ahí. Después, cada tanto, vuelve a pasar un pulso suave desde el mismo punto.
+   uPu = (x, y, edad en s, fuerza) del pulso; uNa = (x, y, edad, -) del nacimiento. Edad negativa: todavía no. */
+export const PULSO = `
+uniform vec4 uPu, uNa;
+const float PV = 360., PA = 70.;
+float pulso(vec2 p){
+  if (uPu.z < 0.) return 0.;
+  float x = length(p - uPu.xy) - uPu.z * PV;
+  return exp(-x * x / (PA * PA)) * exp(-uPu.z * .32) * uPu.w;
+}
+float nacido(vec2 p){ return uNa.z < 0. ? 0. : smoothstep(PA * .5, -PA * .5, length(p - uNa.xy) - uNa.z * PV); }
+`;
+export function firma({ quieto = false, cada = 19 } = {}) {
+  const s = { pu: [0, 0, -1, 0], na: [0, 0, quieto ? 1e4 : -1, 0], o: null, prox: cada };
+  return {
+    nacio: () => s.na[2] >= 0,
+    /* nace desde (x, y), una sola vez */
+    nacer(x, y) { if (s.na[2] >= 0) return; s.na = [x, y, 0, 0]; s.o = [x, y]; if (!quieto) s.pu = [x, y, 0, 1]; s.prox = cada; },
+    /* un pulso ahora, desde (x, y) */
+    emitir(x, y, f = 1) { if (!quieto) { s.pu = [x, y, 0, f]; s.prox = cada; } },
+    /* de dónde salen los pulsos que vuelven cada tanto */
+    origen(x, y) { s.o = [x, y]; },
+    paso(dt) {
+      if (quieto) return;
+      if (s.na[2] >= 0 && s.na[2] < 1e3) s.na[2] += dt;
+      if (s.pu[2] >= 0) { s.pu[2] += dt; if (s.pu[2] > 9) s.pu[2] = -1; }
+      if (s.na[2] > 0 && cada && s.o) { s.prox -= dt; if (s.prox <= 0) { s.prox = cada; s.pu = [s.o[0], s.o[1], 0, .7]; } }
+    },
+    unif(gl, U) { gl.uniform4f(U('uPu'), ...s.pu); gl.uniform4f(U('uNa'), ...s.na); },
+  };
+}
+
+/* ---------- ronda 15 · dos pasadas: un campo a baja resolución y la trama encima ----------
+   Para fondos caros de calcular (el humo de la portada, la constelación): primero se pinta el campo en una textura
+   pequeña (un texel cada medio paso) y la trama lee esa textura en el centro de cada punto. */
+export function programa(gl, vs, fs) {
+  const sh = (tipo, src) => { const o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  const cache = {};
+  return { pr, U: (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(pr, n))) };
+}
+export function textura(gl) {
+  const tex = gl.createTexture(), fb = gl.createFramebuffer(), t = { tex, fb, w: 0, h: 0 };
+  t.medir = (w, h) => {
+    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h)); if (w === t.w && h === t.h) return;
+    t.w = w; t.h = h;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  return t;
+}
+export const VS_PLANO = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
