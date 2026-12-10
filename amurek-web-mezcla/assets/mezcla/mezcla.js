@@ -23,7 +23,7 @@
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
 import { visor } from './visor.js?v=7';
-import { actividad, video, cierreTrama } from './fondos.js?v=15';
+import { actividad, video, cierreTrama } from './fondos.js?v=16';
 import { relieve } from './relieve.js?v=2';
 import { humo } from './humo.js?v=1';
 import { paso } from './gl.js?v=3';
@@ -138,6 +138,37 @@ function showreel() {
       if (!llego && k > .97) { llego = true; n.onda(); }
       if (k < .6) llego = false;
     }
+  });
+}
+
+/* ---------------------------------------------------------
+   TU IDEA · ronda 16. Si en la entrada el visitante eligió qué quiere crear, la web se abre con su respuesta: la
+   portada dice «Donde tu idea encuentra movimiento.» (la palabra de su servicio, y luego siguen las demás), Servicios
+   se abre en ese servicio y los botones «Cotiza tu proyecto» llevan el servicio al formulario. Dura la sesión.
+   --------------------------------------------------------- */
+const IDEAS = [['forma', 'Branding'], ['movimiento', 'Producción audiovisual'], ['comunidad', 'Redes y contenido'], ['clientes', 'Marketing digital'], ['pantalla', 'Web y software']];
+function tuIdea() {
+  const cotiza = $$('a.btn').filter((a) => /Cotiza tu proyecto/.test(a.textContent));
+  const aplicar = (k) => {
+    if (!(k >= 0 && k < IDEAS.length)) return;
+    document.documentElement.dataset.idea = k;
+    /* la portada: la palabra que se ve es la suya; las demás siguen en su orden */
+    const sp = $$('.hs__word > span');
+    if (sp.length === IDEAS.length) {
+      const on = Math.max(0, sp.findIndex((s) => s.classList.contains('is-on')));
+      sp.forEach((s, j) => { const t = s.firstChild; if (t && t.nodeType === 3) t.textContent = IDEAS[(k + j - on + 2 * IDEAS.length) % IDEAS.length][0]; });
+      /* que se quede su tiempo completo antes de pasar a la siguiente */
+      document.dispatchEvent(new Event('motionchange'));
+    }
+    const url = 'contacto.html?servicio=' + encodeURIComponent(IDEAS[k][1]) + '#form';
+    cotiza.forEach((a) => { a.href = url; });
+  };
+  let k = -1; try { k = parseInt(sessionStorage.getItem('amurek-idea') || '-1', 10); } catch {}
+  aplicar(k);
+  addEventListener('amurek:entra', (e) => {
+    const k = e.detail ? e.detail.idea : -1; aplicar(k);
+    /* recién llegado, su palabra se queda un rato más (cada aviso reinicia la pausa entre palabras) */
+    if (k >= 0) [2400, 4800].forEach((ms) => setTimeout(() => document.dispatchEvent(new Event('motionchange')), ms));
   });
 }
 
@@ -320,8 +351,11 @@ function servicios() {
   const tit = $('h2 .ad-dot', S) || $('h2', S);
   S.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
   S.addEventListener('pointerleave', () => { mx = -1; });
+  let previa = false;
   animar(S, (t) => {
     const sr = cv.getBoundingClientRect();
+    /* ronda 16: si en la entrada eligió este servicio, la sección se abre en él */
+    if (!previa) { previa = true; const k = parseInt(document.documentElement.dataset.idea, 10); if (!tacto && k >= 0 && encima < 0) activar(k); }
     /* ronda 15: el mapa nace desde el punto del título; cada vez que se elige otro servicio, sale un pulso de él */
     if (!mapa.nacio() && tit) { const b = tit.getBoundingClientRect(); if (b.top < innerHeight * .8) mapa.nacer(b.left + b.width / 2 - sr.left, b.top + b.height * .7 - sr.top); }
     if (activo !== ultimo) { ultimo = activo; if (activo >= 0 && t - cuando > 1.2) { cuando = t; const r = its[activo].getBoundingClientRect(); mapa.emitir(mx >= 0 ? mx : sr.width * .68, r.top + r.height / 2 - sr.top); } }
@@ -456,4 +490,4 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-[puntos, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);
+[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);

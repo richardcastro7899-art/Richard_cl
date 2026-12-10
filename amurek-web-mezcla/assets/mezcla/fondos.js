@@ -135,7 +135,10 @@ uniform float uG;
 const vec3 T = vec3(.039);
 float tam(vec2 c){
   float v = (c.y - uY.x) / max(uY.y - uY.x, 1.);
-  float ola = (terreno(c * .8) - .5) * .32 + sin(c.x * .0052 + uT * .32) * .025;
+  /* ronda 16: el borde que baja al footer ondula como una ola lenta: una onda larga que avanza despacio y otra más
+     corta, a otro paso, para que no se vea mecánica (unos ±25 px; una vuelta cada ~12 s) */
+  float x = c.x / max(uRes.x, 1.) * 6.2832;
+  float ola = (terreno(c * .8) - .5) * .26 + sin(x * 1.1 - uT * .52) * .058 + sin(x * 2.6 + uT * .37 + 1.3) * .022;
   float pul = pulso(c) * .14 * smoothstep(-.6, .1, v);
   float k = smoothstep(0., 1.04, v + ola + pul);
   float d = length(c - uM.xy);

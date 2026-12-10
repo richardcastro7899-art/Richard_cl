@@ -409,7 +409,28 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
 .mz-in__entrar:hover { background: var(--mz-papel); }
 .mz-in__entrar:active { scale: .97; }
 .mz-in__entrar:focus-visible { outline: 2px solid var(--mz-papel); outline-offset: 4px; }
-.mz-in__otro { font-size: .95rem; color: rgba(245, 245, 243, .72); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(116, 237, 192, .5); }
+.mz-in__otro { padding: .55rem .2rem; border: 0; background: none; font: 400 .95rem/1.2 var(--f-body); color: rgba(245, 245, 243, .72); text-decoration: underline; text-underline-offset: .25em; text-decoration-color: rgba(116, 237, 192, .5); cursor: pointer; transition: color .25s ease; }
+.mz-in__otro:hover { color: var(--mz-papel); }
+.mz-in__otro:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: 4px; border-radius: 4px; }
+/* ronda 16: el saludo y la pregunta. Las respuestas siguen la etiqueta de sección de la web: un punto de 6 px y la
+   palabra; la que los puntos están escribiendo lleva el punto en menta. */
+.mz-in__br { display: none; }
+.mz-in__p { margin: 0; max-width: 46ch; text-wrap: balance; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.45; color: rgba(245, 245, 243, .7); opacity: 0; translate: 0 12px; transition: opacity .3s ease, translate .8s var(--mz-sale); }
+.mz-in__st.is-on .mz-in__p { opacity: 1; translate: 0 0; transition: opacity .7s ease .6s, translate .9s var(--mz-sale) .6s; }
+.mz-in__h--q { font-size: clamp(2rem, 3.4vw, 3.5rem); }
+.mz-in__ops { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px clamp(12px, 2.2vw, 34px); max-width: 980px; margin: 0; padding: 0; list-style: none; }
+.mz-in__op { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .5rem .15rem; border: 0; background: none; color: rgba(245, 245, 243, .6); font: 500 clamp(1rem, 1.25vw, 1.2rem)/1.2 var(--f-body); cursor: pointer; transition: color .3s ease; }
+.mz-in__op i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: rgba(245, 245, 243, .32); transition: background-color .3s ease, scale .3s ease; }
+.mz-in__op:hover, .mz-in__op.is-ve { color: var(--mz-papel); }
+.mz-in__op:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: rgba(116, 237, 192, .6); }
+.mz-in__op.is-ve i { background: var(--mz-menta); scale: 1.4; }
+.mz-in__op:focus-visible { outline: 2px solid var(--mz-menta); outline-offset: 4px; border-radius: 4px; }
+.mz-in__st--q .mz-in__act { gap: 10px; }
+@media (max-width: 699px) {
+  .mz-in__br { display: inline; }
+  .mz-in__ops { gap: 0 16px; }
+  .mz-in__op { font-size: 1rem; }
+}
 .mz-in__guia { position: absolute; z-index: 1; left: 50%; bottom: clamp(20px, 4vh, 38px); translate: -50% 0; display: flex; align-items: center; gap: 10px; margin: 0; font-size: .85rem; color: rgba(245, 245, 243, .6); opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 .mz-in__guia.is-ve { opacity: 1; }
 .mz-in__saltar { position: absolute; z-index: 2; top: clamp(16px, 3vh, 30px); right: var(--gut, 24px); padding: 10px 2px; border: 0; background: none; color: rgba(245, 245, 243, .62); font: 500 .74rem/1 var(--f-mono, "Roboto Mono", monospace); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .45em; text-decoration-color: rgba(116, 237, 192, .55); cursor: pointer; transition: color .25s ease, opacity .5s ease; }
