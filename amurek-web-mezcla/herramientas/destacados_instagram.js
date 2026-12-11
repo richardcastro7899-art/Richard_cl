@@ -14,7 +14,7 @@ for(const n of nombres){
   web:{b(c){c.lineWidth=.13;rr(c,-.92,-.7,1.84,1.4,.14);c.stroke();c.fillRect(-.92,-.7,1.84,.3);rr(c,-.66,-.12,.9,.13,.06);c.fill();rr(c,-.66,.16,.58,.13,.06);c.fill();},
        a(c){c.beginPath();[[.2,-.02],[.2,.56],[.34,.43],[.45,.66],[.54,.62],[.43,.39],[.62,.39]].forEach(([x,y],i)=>(i?c.lineTo(x,y):c.moveTo(x,y)));c.closePath();c.fill();}}};
  c.fillStyle='#0A0A0A';c.fillRect(0,0,1080,1920);
- const g=G[n];const d=(fn,col)=>{c.save();c.translate(540,960);c.scale(235,235);c.fillStyle=c.strokeStyle=col;fn(c);c.restore();};
+ const g=G[n];const d=(fn,col)=>{c.save();c.translate(540,960);c.scale(295,295);c.fillStyle=c.strokeStyle=col;fn(c);c.restore();};
  d(g.b,PAPEL);d(g.a,MENTA);return cv.toDataURL('image/png');},n);
  fs.writeFileSync(D+`amurek-destacado-${n}.png`,Buffer.from(data.split(',')[1],'base64'));}
 const t={branding:'Branding',redes:'Redes',audiovisual:'Audiovisual',marketing:'Marketing',web:'Web'};
