@@ -24,6 +24,7 @@
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
 import { visor } from './visor.js?v=9';
 import { revelado } from './revelado.js?v=1';
+import { luz } from './luz.js?v=1';
 import { actividad, video, cierreTrama } from './fondos.js?v=18';
 import { relieve } from './relieve.js?v=3';
 import { humo } from './humo.js?v=2';
@@ -493,17 +494,22 @@ function cierre() {
 }
 
 /* ---------------------------------------------------------
-   EL REVELADO en las fotos sueltas (ronda 19): la cinta de «Qué hacemos» y el Equipo
+   EL REVELADO en las fotos sueltas (ronda 19): la cinta de «Qué hacemos». Desde la ronda 20 el Equipo va a color, con
+   su propia luz (luz.js), sin el filtro ni el revelado
    --------------------------------------------------------- */
 function revelados() {
   if (!REV) return;
   $$('.strip .scard').forEach((c) => REV.sobre(c, medioDe($('figure', c))));
-  $$('.mz-eq__fila li').forEach((li) => REV.sobre(li, medioDe($('figure', li))));
 }
 
 /* ---------------------------------------------------------
    Entradas: [data-mz-rv] sube suave
    --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   EL EQUIPO (ronda 20): la luz menta de cada retrato (luz.js)
+   --------------------------------------------------------- */
+function equipo() { luz($$('.mz-eq__elenco .mz-pe')); }
+
 function entradas() {
   const els = $$('[data-mz-rv]');
   if (quieto) { els.forEach((e) => e.classList.add('is-in')); return; }
@@ -527,4 +533,4 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, revelados, entradas].forEach(seguro);
+[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, revelados, equipo, entradas].forEach(seguro);

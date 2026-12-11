@@ -15,40 +15,42 @@
    al formulario (mezcla.js, tuIdea()). «Prefiero ver todo», bajar o Esc entran sin elegir.
    Siempre con «Saltar intro» arriba a la derecha. Una vez por sesión (?intro la fuerza).
    Ronda 19 · la salida «la chispa se vuelve línea» (el usuario pidió otra forma de aparecer la web, que no sea un
-   círculo que sale del centro, y que se sienta cómoda): ver salir().
+   círculo que sale del centro, y que se sienta cómoda).
+   Ronda 20 · la salida «el destello»: al usuario le gusta que los puntos vengan hacia él, y pidió que la web
+   aparezca con un destello, como un flash. Ver salir().
    ========================================================= */
 import { $, quieto } from './base.js';
 import { constelacion } from './constelacion.js?v=3';
-import { capa, TRAMA, paso as pasoTrama } from './gl.js?v=3';
+import { capa, TRAMA, RUIDO, paso as pasoTrama } from './gl.js?v=3';
 
-/* el velo de la salida: la tinta de la entrada, dibujada en la trama. Primero la chispa (un punto menta) se estira en
-   una fila de puntos de lado a lado (el punto se vuelve la línea: la conexión de la marca). Luego, desde esa línea,
-   la tinta se abre hacia arriba y hacia abajo: en el borde se deshace en puntos de trama que se achican y los más
-   pequeños, los del frente, son menta (el mismo filo del revelado de las fotos). Detrás ya está la web. */
-const FS_VELO = TRAMA + `
+/* el destello de la salida (ronda 20). Dos tiempos:
+   · uF (0→1): mientras los puntos vuelan hacia la cámara, la chispa se enciende y su luz crece hasta cubrirlo todo:
+     el centro blanco (el papel de la marca) con un halo menta alrededor. En 1 toda la pantalla es luz.
+   · uD (0→1): la luz se deshace en la trama de puntos de la web: cada punto se achica y pasa del blanco a la menta
+     hasta desaparecer. Se apaga primero lejos de la chispa y al final cerca de ella, con un ruido suave para que el
+     borde no sea un círculo. Detrás ya está la web. */
+const FS_DESTELLO = RUIDO + TRAMA + `
 uniform vec2 uC;
-uniform float uG, uS, uL, uLa, uH, uB;
-const vec3 T = vec3(.039, .039, .039), M = vec3(.455, .929, .753);
+uniform float uG, uF, uD;
+const vec3 W = vec3(.961, .961, .953), M = vec3(.455, .929, .753);
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+  float diag = length(uRes);
+  if (uD <= 0.) {
+    float r = length(p - uC) / diag;
+    float R = mix(.012, 1.25, uF * uF);
+    float g = exp(-r * r / (R * R) * 2.2) * smoothstep(0., .18, uF) + uF * uF * uF * 1.6;
+    float L = uF >= 1. ? 1. : 1. - exp(-3. * g);
+    gl_FragColor = vec4(mix(M, W, smoothstep(.4, .97, L)) * L, L);
+    return;
+  }
   vec2 c = centro(p, uG);
-  float dy = abs(c.y - uC.y);
-  vec4 col = vec4(T, 1.);
-  if (uH > 0.) {
-    /* s: 0 en el frente de la abertura, 1 donde la tinta sigue llena */
-    float s = clamp((dy - uH) / uB, 0., 1.);
-    float r = uG * .64 * s;
-    float a = s >= 1. ? 1. : (r < 1.1 ? 0. : punto(p, c, r));
-    col = vec4(mix(M, T, smoothstep(0., .55, s)) * a, a);
-  }
-  /* la línea: la fila de la chispa se llena de puntos menta desde el centro hacia los lados */
-  if (dy < uG * .44 && abs(c.x - uC.x) < uL && uLa > 0.) {
-    float a2 = punto(p, c, uG * .36) * uLa;
-    col = col * (1. - a2) + vec4(M, 1.) * a2;
-  }
-  /* la chispa */
-  float ch = clamp((uS - length(p - uC)) * uDpr + .5, 0., 1.);
-  gl_FragColor = col * (1. - ch) + vec4(M, 1.) * ch;
+  float f = clamp(.7 * length(c - uC) / diag * 1.5 + .3 * fbm(c * .004), 0., 1.);
+  float s = 1. - clamp(uD * 1.6 - (1. - f) * .6, 0., 1.);
+  float rr = uG * .64 * s;
+  /* los puntos más chicos se apagan antes de irse: así no queda un borde duro donde la trama termina */
+  float a = s >= .999 ? 1. : (rr < 1.1 ? 0. : punto(p, c, rr) * smoothstep(.29, .56, s));
+  gl_FragColor = vec4(mix(M, W, smoothstep(.3, .85, s)) * a, a);
 }`;
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
@@ -135,66 +137,64 @@ function montar() {
     const espera = n && idea >= 0 && n.viajando() ? 1.3 : 0;
     G.delayedCall(espera, salir, [idea]);
   }
-  /* ronda 19 · la salida: «la chispa se vuelve línea». Pedido del usuario: otra forma de mostrar la web, que no sea un
-     círculo que sale del centro (la salida de la ronda 18), que luzca bien y se sienta cómoda.
-     La marca es un punto (la chispa) y una línea (la conexión): la chispa se enciende, se estira en una línea de
-     puntos menta que cruza la pantalla y desde esa línea la entrada se abre como un telón hacia arriba y hacia abajo,
-     despacio, con el borde deshecho en la trama. La portada nace desde la chispa (su humo sale de ese punto) y su texto
-     llega cuando la abertura pasa. Es un movimiento continuo: nada se funde. */
-  function velo(c) {
+  /* ronda 20 · la salida: «el destello». Pedido del usuario: le gusta que los puntos vengan hacia él; al entrar, un
+     destello que lo pone todo en luz, como un flash, y después aparece la web.
+     Los puntos vuelan hacia la cámara cada vez más rápido y, a la vez, la chispa (el punto menta de la palabra o del
+     isotipo) se enciende y su luz crece hasta cubrir la pantalla: blanca al centro, con un halo menta. En el blanco,
+     la entrada se va y la web queda detrás; el humo de la portada nace de la chispa. Luego la luz se deshace en la
+     trama de puntos de la web (cada punto se achica y se vuelve menta) y la portada aparece, con su texto llegando.
+     Un solo destello, de unos dos segundos y medio en total. Sin WebGL, el mismo destello con una capa lisa. */
+  function destello(c) {
     const cv = document.createElement('canvas');
-    cv.className = 'mz-in__velo'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;';
-    P.prepend(cv);
-    const v = { s: 0, l: 0, la: 1, h: 0 }, g = pasoTrama(), B = g * 13;
+    cv.className = 'mz-in__destello'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;inset:0;z-index:30;display:block;width:100%;height:100%;pointer-events:none;';
+    P.append(cv);
+    const v = { f: 0, d: 0 }, g = pasoTrama();
     let api = null;
     try {
-      api = capa(cv, FS_VELO, {
+      api = capa(cv, FS_DESTELLO, {
         dprMax: 2,
-        alPintar: (a) => { a.f2('uC', c.x, c.y); a.f1('uG', g); a.f1('uS', v.s); a.f1('uL', v.l); a.f1('uLa', v.la); a.f1('uH', v.h); a.f1('uB', B); },
+        alPintar: (a) => { a.f2('uC', c.x, c.y); a.f1('uG', g); a.f1('uF', v.f); a.f1('uD', v.d); },
       });
     } catch (e) { console.error(e); cv.remove(); }
-    return { v, B, api, cv };
+    /* sin WebGL: una capa del color del papel que se enciende y se apaga */
+    let capaLisa = null;
+    if (!api) {
+      capaLisa = document.createElement('div'); capaLisa.className = 'mz-in__destello'; capaLisa.setAttribute('aria-hidden', 'true');
+      capaLisa.style.cssText = `position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(circle at ${c.x}px ${c.y}px,#F5F5F3 0,#F5F5F3 35%,#BFF5E0 100%);`;
+      P.append(capaLisa);
+    }
+    return { v, api, capaLisa };
   }
   function salir(idea) {
     P.classList.add('is-sale');
     sts.forEach((st) => { if (st.classList.contains('is-on')) st.classList.add('is-fue'); st.classList.remove('is-on'); });
     guia.classList.add('is-fuera'); saltar.classList.add('is-fuera');
-    const tl = G.timeline();
-    /* la portada: su humo de puntos nace desde la chispa (el punto final de la palabra o el del isotipo) */
+    /* la chispa: el punto final de la palabra o el del isotipo */
     const c = n ? n.chispa() : { x: innerWidth * .5, y: innerHeight * .4 };
-    /* detrás de la entrada, la web ya queda lista arriba de todo, para que la abertura la vaya mostrando */
-    scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
-    H.classList.remove('adp-on');
-    dispatchEvent(new CustomEvent('amurek:entra', { detail: { x: c.x, y: c.y, idea } }));
-    /* el texto de la portada espera escondido y llega mientras se abre */
-    llegada(1.15);
-    const V = velo(c), v = V.v, gl = $('.mz-in__gl', P);
-    const W = innerWidth, Hh = innerHeight, abre = Math.max(c.y, Hh - c.y) + V.B + 8;
-    /* sin WebGL, la misma abertura con una máscara lisa */
-    if (V.api) P.style.background = 'transparent';
-    const dibujar = () => {
-      const a = Math.max(0, c.y - v.h), b = Math.min(Hh, c.y + v.h);
-      if (!V.api) { const m = `linear-gradient(to bottom, #000 ${a}px, transparent ${a}px, transparent ${b}px, #000 ${b}px)`; P.style.webkitMaskImage = m; P.style.maskImage = m; }
-      /* los puntos de la constelación tampoco se ven dentro de la abertura */
-      if (gl && v.h > 0) gl.style.clipPath = `polygon(0 0, 100% 0, 100% ${a}px, 0 ${a}px, 0 ${b}px, 100% ${b}px, 100% 100%, 0 100%)`;
-    };
-    if (n) {
-      tl.to(n.u, { warp: 1, duration: 1.9, ease: 'power2.in' }, 0)
-        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .9);
-    }
-    /* la chispa se enciende… */
-    tl.fromTo(v, { s: 0 }, { s: g0(), duration: .3, ease: 'power2.out' }, .05)
-      /* …se estira en una línea de puntos de lado a lado… */
-      .to(v, { l: Math.max(c.x, W - c.x) + 20, duration: .95, ease: 'power3.inOut' }, .3)
-      .to(v, { s: 0, duration: .5, ease: 'power2.in' }, .45)
-      /* …y desde la línea la entrada se abre hacia arriba y hacia abajo */
-      .to(v, { h: abre, duration: 1.5, ease: 'power3.inOut', onUpdate: dibujar }, 1.05)
-      .to(v, { la: 0, duration: .35, ease: 'power1.out' }, 1.1);
-    tl.add(() => { V.api && V.api.parar(); n && n.parar(); P.remove(); });
+    const D = destello(c), v = D.v;
+    const tl = G.timeline();
+    /* los puntos vuelan hacia la cámara, cada vez más rápido */
+    if (n) tl.to(n.u, { warp: 1, duration: 1.45, ease: 'power2.in' }, 0);
+    /* la luz de la chispa crece hasta cubrirlo todo */
+    if (D.api) tl.to(v, { f: 1, duration: 1.1, ease: 'power2.in' }, .2);
+    else tl.to(D.capaLisa, { opacity: 1, duration: 1.1, ease: 'power2.in' }, .2);
+    /* en el blanco: la entrada se va y la web queda detrás, lista arriba de todo; el humo nace de la chispa */
+    tl.add(() => {
+      scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
+      H.classList.remove('adp-on');
+      [...P.children].forEach((el) => { if (!el.classList.contains('mz-in__destello')) el.style.visibility = 'hidden'; });
+      P.style.background = 'transparent';
+      n && n.parar();
+      dispatchEvent(new CustomEvent('amurek:entra', { detail: { x: c.x, y: c.y, idea } }));
+      /* el texto de la portada llega mientras la luz se apaga */
+      llegada(.35);
+    }, 1.3);
+    /* la luz se deshace en la trama de puntos y se apaga */
+    if (D.api) tl.to(v, { d: 1, duration: 1.2, ease: 'power1.inOut' }, 1.42);
+    else tl.to(D.capaLisa, { opacity: 0, duration: 1, ease: 'power1.out' }, 1.42);
+    tl.add(() => { D.api && D.api.parar(); P.remove(); });
   }
-  /* el tamaño de la chispa al encenderse: un poco más que un punto de la trama */
-  const g0 = () => pasoTrama() * 1.5;
 
   /* las respuestas: apuntar muestra su palabra; elegir entra */
   ops.forEach((o, i) => {

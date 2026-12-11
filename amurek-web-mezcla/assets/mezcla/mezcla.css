@@ -139,14 +139,50 @@ html.ad #faq .mz-cab__k { margin-bottom: calc(18px - 1.2rem); }
    ========================================================= */
 html.ad #equipo.mz-eq { position: relative; overflow: hidden; padding-block: var(--mz-pad); }
 .mz-eq .mz-cab__p { color: var(--ink-2, #4A4A48); }
-.mz-eq__fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(10px, 1.4vw, 22px); margin: 0; padding: 0; list-style: none; }
-.mz-eq__fila figure { margin: 0; aspect-ratio: 3 / 4; border-radius: var(--mz-r); }
-.mz-eq__fila figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-.mz-eq__fila b { display: block; margin-top: 18px; font: 600 clamp(1.05rem, 1.35vw, 1.28rem)/1.2 var(--f-display); letter-spacing: -.02em; }
-.mz-eq__fila li > span { display: block; margin-top: 2px; color: var(--ink-2, #4A4A48); }
-@media (hover: hover) and (pointer: fine) { .mz-eq__fila li:hover :is(img) { scale: 1.035; } html:not(.con-rev) .mz-eq__fila li:hover :is(img) { filter: none; } }
+/* ronda 20 · el elenco: el equipo con protagonismo. Cuatro retratos altos, uno junto al otro; el que miras (mouse o
+   teclado) se abre y los demás se recogen. Cada retrato lleva su rol, su nombre con el punto de la marca y una frase. */
+.mz-eq__elenco { display: flex; gap: clamp(8px, 1vw, 14px); height: clamp(440px, 68vh, 680px); margin: 0; padding: 0; list-style: none; }
+.mz-eq__elenco > li { flex: 1 1 0; min-width: 0; }
+.js .mz-eq__elenco > li[data-mz-rv] { transition: flex-grow .9s var(--mz-sale), opacity .9s ease calc(var(--i, 0) * 90ms), translate 1.1s var(--mz-sale) calc(var(--i, 0) * 90ms); transition-delay: 0s, calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms); }
+.mz-pe { position: relative; display: block; height: 100%; overflow: hidden; border-radius: var(--mz-r); color: var(--mz-papel); text-decoration: none; isolation: isolate; }
+.mz-pe .mz-luz { position: absolute; inset: 0; }
+.mz-pe__rol { position: absolute; z-index: 4; top: 14px; left: 14px; padding: 7px 10px 6px; border-radius: 6px; background: rgba(4, 22, 16, .52); font: 500 .66rem/1 var(--f-mono, "Roboto Mono", ui-monospace, monospace); letter-spacing: .07em; text-transform: uppercase; color: rgba(245, 245, 243, .86); white-space: nowrap; }
+.mz-pe[data-luz="d"] .mz-pe__rol { left: auto; right: 14px; }
+.mz-pe__tx { position: absolute; z-index: 4; left: clamp(16px, 1.6vw, 24px); right: clamp(16px, 1.6vw, 24px); bottom: clamp(16px, 1.6vw, 24px); }
+.mz-pe__n { display: block; font: 600 clamp(1.35rem, 2vw, 2.05rem)/1.04 var(--f-display); letter-spacing: -.03em; text-wrap: balance; }
+.mz-pe__n .ad-dot { color: var(--mz-menta); }
+.mz-pe__f { display: block; max-width: 28ch; max-height: 6em; overflow: hidden; margin-top: 10px; font-size: .95rem; line-height: 1.42; color: rgba(245, 245, 243, .78); transition: opacity .5s ease, max-height .8s var(--mz-sale), margin-top .8s var(--mz-sale); }
+.mz-pe:focus-visible { outline: 2px solid var(--mz-profunda); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .mz-eq__elenco:has(> li:is(:hover, :focus-within)) > li { flex-grow: .76; }
+  .mz-eq__elenco:has(> li:is(:hover, :focus-within)) > li:is(:hover, :focus-within) { flex-grow: 1.95; }
+  .mz-eq__elenco:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) .mz-pe__f { opacity: 0; max-height: 0; margin-top: 0; }
+  .mz-pe:hover .mz-luz img { scale: 1.03; }
+}
+@media (max-width: 880px) {
+  /* en el teléfono: una cinta que se desliza con el dedo; cada retrato grande, uno tras otro */
+  .mz-eq__elenco { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--edge, 20px) * -1); padding-inline: var(--edge, 20px); scroll-padding-inline: var(--edge, 20px); }
+  .mz-eq__elenco::-webkit-scrollbar { display: none; }
+  .mz-eq__elenco > li { flex: 0 0 min(78vw, 360px); aspect-ratio: 3 / 4; scroll-snap-align: start; }
+}
+
+/* ronda 20 · la luz: los retratos del equipo a color, con un tono leve hacia el verde de la marca y una luz menta
+   (luz.js). No llevan el filtro de las demás fotos ni el revelado. */
+.mz-luz { position: relative; margin: 0; overflow: hidden; isolation: isolate; background: #05211A; border-radius: inherit; }
+.mz-luz img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.86) contrast(1.06) brightness(.94); transition: scale 1.2s var(--mz-sale); }
+/* el tono: un velo verde muy leve sobre toda la foto */
+.mz-luz::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #0C6B4B; mix-blend-mode: soft-light; opacity: .62; }
+/* la sombra: los bordes y el pie hacia el verde casi negro, donde va el texto */
+.mz-luz::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(120% 85% at 50% 40%, rgba(3, 24, 18, 0) 42%, rgba(3, 24, 18, .62) 100%), linear-gradient(to top, rgba(3, 20, 15, .86) 0%, rgba(3, 20, 15, .34) 30%, rgba(3, 20, 15, 0) 52%); }
+/* la luz menta: se centra en (--x, --y) con translate desde luz.js */
+.mz-luz__d { position: absolute; z-index: 3; left: 0; top: 0; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(116, 237, 192, .9), rgba(116, 237, 192, .42) 34%, rgba(116, 237, 192, .12) 66%, rgba(116, 237, 192, 0));
+  mix-blend-mode: screen; opacity: 0; scale: .45; transition: opacity 1.1s ease, scale 1.4s var(--mz-sale); }
+.luz-on .mz-luz__d { opacity: .78; scale: 1; animation: mz-destello 2s var(--mz-sale) backwards; animation-delay: calc(var(--i, 0) * 140ms + 250ms); }
+@keyframes mz-destello { 0% { opacity: 0; scale: .35; } 32% { opacity: 1; scale: 1.22; } 100% { opacity: .78; scale: 1; } }
+@media (hover: hover) and (pointer: fine) { .mz-pe:is(:hover, :focus-visible) .mz-luz__d, .pg-pe:is(:hover, :focus-visible) .mz-luz__d { opacity: .84; scale: 1.1; } }
 .mz-eq .center { margin-top: clamp(28px, 4vw, 56px); }
-@media (max-width: 880px) { .mz-eq__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- entrada común: una sola, suave ---------- */
 .js [data-mz-rv] { opacity: 0; translate: 0 26px; transition: opacity .9s ease, translate 1.1s var(--mz-sale); transition-delay: calc(var(--i, 0) * 90ms); }
@@ -453,6 +489,8 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
   .js [data-mz-rv] { opacity: 1; translate: none; transition: none; }
   .js .mz-cifras li::before { scale: 1 1; transition: none; }
   .js .mz-od__t, .mz-chispa, .js .mz-cifras li > p, .mz-pl__it::before, .mz-lnk, .mz-lnk i { transition: none; }
+  .mz-luz__d { animation: none !important; transition: none; }
+  .js .mz-eq__elenco > li[data-mz-rv] { transition: none; }
   .mz-duo :is(img, video), .mz-rl__it, .mz-idx__ver, .mz-idx__capa, .mz-svc__it, .mz-svc__it::before { transition: none; }
   .mz-in__guia i::after { animation: none; }
   .mz-rl__it { scale: 1; }

@@ -1,4 +1,4 @@
-# Amurek · web «Mezcla» (ronda 19, 11 dic 2026)
+# Amurek · web «Mezcla» (ronda 20, 11 dic 2026)
 
 La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`): el **home** y, desde la ronda 18, las páginas **Servicios, Proyectos, Nosotros y Contacto**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
@@ -13,6 +13,25 @@ a mano: `node serve.mjs 5320`). Sin pantalla de carga. La entrada sale una vez p
 Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad/antes-ronda7/`, ronda 7 en `scratchpad/antes-ronda8/`.
 La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`; la de la ronda 18, en el commit `f3ed038`.
 Para elegir otra respuesta en la entrada, borrar también `amurek-idea` de `sessionStorage`.
+
+## Ronda 20: el equipo con luz y protagonismo, y la entrada que sale con un destello
+
+Investigación, decisiones y fuentes en `INVESTIGACION-ronda20.md`. Copia de la ronda 19: commit `079f45e`.
+
+- **Las fotos del equipo, a color y con una luz menta** (pedido con una captura del equipo de nk.studio; `assets/mezcla/luz.js` y `.mz-luz` en `mezcla.css`):
+  - Ya no llevan el filtro verde de las demás fotos ni el revelado: se ve la persona con su color.
+  - Un tono leve las une a la web: un poco menos de saturación, un velo verde muy suave y los bordes y el pie hacia el verde casi negro, donde va el texto.
+  - Una luz menta en una esquina de cada retrato se enciende con un destello cuando el retrato llega a la pantalla, sigue al cursor por encima de la foto y vuelve a su esquina al salir. Animación 2D; quieta con movimiento reducido o `?still`.
+- **El equipo con protagonismo en el home: «el elenco»** (antes eran cuatro fotos con nombre y cargo debajo, se leía como una lista):
+  - Cuatro retratos altos, uno junto al otro, con el cargo en una etiqueta, el nombre con el punto de la marca y una frase de lo que hace cada uno.
+  - El que miras (con el mouse o el teclado) se abre y los demás se recogen. Cada retrato lleva a Nosotros.
+  - En el teléfono, una cinta que se desliza con el dedo, con un retrato grande tras otro.
+- **El equipo en Nosotros:** retratos grandes en dos columnas desfasadas (todos del mismo tamaño), con la misma luz, el cargo, el nombre, la frase y «A cargo de»: de qué se encarga cada uno en un proyecto. En el teléfono, una columna.
+- **La entrada sale con un destello** (`inmersion.js`; pedido: le gusta que los puntos vengan hacia él y quiere que la web aparezca con un flash):
+  - Los puntos vuelan hacia la cámara cada vez más rápido y, a la vez, la chispa se enciende y su luz crece hasta cubrir la pantalla: blanca al centro (el papel de la marca) con un halo menta.
+  - En el blanco, la entrada se va y el humo de la portada nace desde la chispa.
+  - La luz se deshace en la trama de puntos de la web (cada punto se achica y se vuelve menta) y aparece la portada, con su texto llegando. Unos dos segundos y medio; un solo destello.
+  - Sin WebGL, el mismo destello con una capa lisa.
 
 ## Ronda 19: filtro como nk.studio, el revelado en todas las fotos, páginas con más contenido y otra salida de la entrada
 
@@ -195,11 +214,20 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 ## Archivos
 
-`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=9` (WebGL: visor de proyectos, cortina de luz y, desde la ronda 19, el revelado en trama), `revelado.js?v=1` (ronda 19, WebGL: el revelado en todas las fotos con filtro), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=26` (la entrada: saludo, pregunta y, desde la ronda 19, la chispa que se vuelve línea y abre la web), `mezcla.js?v=46` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=49`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
+`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=9` (WebGL: visor de proyectos, cortina de luz y, desde la ronda 19, el revelado en trama), `revelado.js?v=1` (ronda 19, WebGL: el revelado en todas las fotos con filtro), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=27` (la entrada: saludo, pregunta y, desde la ronda 20, el destello que abre la web), `luz.js?v=1` (ronda 20: la luz menta de los retratos del equipo), `mezcla.js?v=47` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, equipo, entradas), `mezcla.css?v=50`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
 `haz.js` y `hebras.js` (desde la ronda 8).
 En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`. `assets/ad/ad.css?v=48` y `styles.css?v=ad48` (el aviso de cookies abajo a la izquierda).
 
-`assets/paginas/` (ronda 18): `paginas.js?v=2` (lo común, el revelado, el cierre y la lógica de cada página), `paginas.css?v=2`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Las páginas las arma `herramientas/paginas.py`.
+`assets/paginas/` (ronda 18): `paginas.js?v=3` (lo común, el revelado, la luz del equipo, el cierre y la lógica de cada página), `paginas.css?v=3`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Las páginas las arma `herramientas/paginas.py`.
+
+## Verificado (11 dic 2026, ronda 20)
+
+- Home y las cuatro páginas en escritorio 1440×900, sin errores en la consola.
+- El elenco del home: en reposo, los cuatro iguales; con el mouse, el retrato se abre, la luz sigue al cursor y las frases de los demás se recogen.
+- En el teléfono, la cinta del equipo se desliza y deja ver el retrato siguiente.
+- Nosotros: los cuatro retratos grandes, desfasados en escritorio y en una columna en el teléfono.
+- Con `?still`: la luz queda encendida y quieta en su esquina; no hay revelado en el equipo.
+- El destello, cuadro a cuadro en escritorio: puntos hacia la cámara, luz que crece desde la chispa, blanco, trama que se apaga y portada. Con «Saltar intro», a velocidad normal, en escritorio y teléfono: la entrada se quita y la página sigue viva, sin errores.
 
 ## Verificado (11 dic 2026, ronda 19)
 

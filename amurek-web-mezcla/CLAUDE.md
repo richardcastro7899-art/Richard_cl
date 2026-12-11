@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja el **home** (`index.html`) y, desde la ronda 18, **Servicios, Proyectos, Nosotros y Contacto** (`servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html`). Las páginas legales son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 19 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 20 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -40,6 +40,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - Planes queda sin fondo. Las secciones claras quedan sin fondo animado (solo la marca de agua). Las fotos y su filtro no llevan trama en reposo.
   - **Filtro de las fotos** (ronda 19, como nk.studio): la foto pasa a grises y se pinta con un mapa de cinco verdes (de `#020B08` a `#D1F2E3`, aprox.), con un 8 % del gris para el detalle. `#ad-duo` en el index y el mismo cálculo en `visor.js`.
   - **El revelado** (ronda 19, `assets/mezcla/revelado.js`): en todas las fotos y videos con filtro, y solo en ellos, el color real aparece en trama desde donde entra el cursor, con el filo menta. Un solo lienzo WebGL por página. No en el teléfono ni con movimiento reducido.
+  - **Las fotos del equipo** (ronda 20, como el equipo de nk.studio): a color, sin el filtro ni el revelado, con un tono leve hacia el verde de la marca y una luz menta en una esquina que se enciende con un destello y sigue al cursor (`luz.js`, `.mz-luz`). El usuario quiere que se vea la persona con su color.
   - **No repetir la entrada ni un mismo dibujo en otras secciones** (ronda 13): cada sección debe sentirse parte de la web sin ser igual.
   - Cuando algo cambie de forma, que sea **un movimiento continuo de una forma a otra** (cada punto viaja a su lugar), nunca un fundido entre dos dibujos.
   - No mezclar otros estilos de fondo: neuronas dibujadas, «esporas», anillos sueltos, humo liso, líneas de grabado continuas. `neurona.js` y `trazo.js` quedaron sin uso.
@@ -78,7 +79,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - Entrada con las curvas del mapa (ronda 13, «poco atractiva») y «el trazo» de una sola línea en el Proceso (ronda 13).
   - Cierre con bandas o escalones lisos de menta («muy simple») y con líneas finas de grabado («parece interferencia»).
   - Entrada con la historia «chispa → ideas → personas → marca» (ronda 16: repetía «Cómo trabajamos»).
-  - Salida de la entrada con un círculo o anillo que sale del centro (ronda 18; el usuario la rechazó en la ronda 19). Desde la ronda 19 la entrada se abre desde una línea.
+  - Salida de la entrada con un círculo o anillo que sale del centro (ronda 18; el usuario la rechazó en la ronda 19).
+  - El equipo como lista o como fotos con nombre y cargo debajo (ronda 20: «se siente como una lista»; quiere que el equipo tenga protagonismo).
 
 ## Historia de rondas (resumen)
 
@@ -192,6 +194,13 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Entrada:** «la chispa se vuelve línea»: la chispa se estira en una línea de puntos menta y la entrada se abre hacia arriba y abajo desde ella, con el borde en trama.
   - Investigación y fuentes en `INVESTIGACION-ronda19.md`. Copia de la ronda 18: commit `f3ed038`.
 
+- **Ronda 20** (le gustó la web; pidió el equipo como nk.studio, a color con un destello verde, con más protagonismo en el home y en Nosotros, y que la entrada salga con un destello, como un flash):
+  - **Fotos del equipo:** a color con un tono leve y una luz menta que se enciende con un destello y sigue al cursor (`luz.js`).
+  - **Home, «el elenco»:** cuatro retratos altos; el que miras se abre. Cargo, nombre con el punto y una frase. En el teléfono, una cinta.
+  - **Nosotros:** retratos grandes en dos columnas desfasadas, con «A cargo de».
+  - **Entrada, «el destello»:** los puntos vuelan hacia la cámara, la luz de la chispa crece hasta el blanco (halo menta) y se deshace en la trama mientras aparece la portada. Reemplaza «la chispa se vuelve línea» de la ronda 19.
+  - Investigación y fuentes en `INVESTIGACION-ronda20.md`. Copia de la ronda 19: commit `079f45e`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -199,7 +208,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `base.js`: utilidades.
   - `gl.js`: capa WebGL común, ruido y `ISO_SDF` (distancia exacta al isotipo, la usa el relieve). Desde la ronda 15, la textura común: `TRAMA` y `paso()` (la rejilla de puntos), `TERRENO`, `PULSO` y `firma()` (nacimiento y pulso), `programa()`, `textura()` y `VS_PLANO` (para las dos pasadas: campo en una textura pequeña → trama).
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
-  - `inmersion.js`: la entrada (el saludo, la pregunta y sus respuestas, «Saltar intro») y, desde la ronda 19, su salida «la chispa se vuelve línea» (`velo()` y `salir()`). Guarda la respuesta en `sessionStorage` (`amurek-idea`).
+  - `inmersion.js`: la entrada (el saludo, la pregunta y sus respuestas, «Saltar intro») y, desde la ronda 20, su salida «el destello» (`destello()` y `salir()`). Guarda la respuesta en `sessionStorage` (`amurek-idea`).
+  - `luz.js` (ronda 20): la luz menta de los retratos del equipo (home y Nosotros).
   - `constelacion.js`: «la constelación» de la entrada (ronda 14, WebGL; en trama desde la ronda 15; desde la ronda 16 forma la chispa, el isotipo y palabras).
   - `humo.js`: «humo de puntos» de la portada (ronda 15, WebGL). Reemplaza el lienzo `.hero4__cv` de `main.js` (en el index es `.mz-humo`).
   - `visor.js`: el visor de proyectos (con el filtro y el revelado dentro de su shader).

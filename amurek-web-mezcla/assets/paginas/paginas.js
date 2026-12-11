@@ -8,6 +8,7 @@
    ========================================================= */
 import { $, $$, quieto } from '../mezcla/base.js';
 import { revelado } from '../mezcla/revelado.js?v=1';
+import { luz } from '../mezcla/luz.js?v=1';
 
 if (quieto) document.documentElement.classList.add('pg-quieto');
 let REV = null;
@@ -58,13 +59,15 @@ function anclas() {
   }
 }
 
+/* ronda 20 · el equipo de Nosotros: retratos a color con la luz menta (sin el filtro ni el revelado) */
+function equipo() { const t = $$('.pg-pe'); if (t.length) luz(t); }
+
 /* el revelado (ronda 19, pedido del usuario): el color real aparece en trama desde el cursor en todas las fotos con
-   filtro: los servicios, los proyectos (también en la lista) y el equipo */
+   filtro: los servicios y los proyectos (también en la lista). Desde la ronda 20 el equipo va a color, con su luz */
 function revelados() {
   if (!REV) return;
   $$('.pg-s__m').forEach((f) => REV.sobre(f, medioDe(f)));
   $$('.pg-c__b').forEach((b) => REV.sobre(b, () => medioDe($('.pg-c__m', b))));
-  $$('.pg-eq__l li').forEach((li) => REV.sobre(li, medioDe($('figure', li))));
 }
 
 /* el cierre: el panel menta con la trama que baja a la tinta del footer (fondos.js, la misma pieza del home) */
@@ -217,4 +220,4 @@ async function contacto() {
 }
 
 const pieza = { servicios, proyectos, nosotros, contacto }[document.body.dataset.page];
-[puntos, entradas, anclas, revelados, cierre, leer, camino, pieza].filter(Boolean).forEach(seguro);
+[puntos, entradas, anclas, revelados, equipo, cierre, leer, camino, pieza].filter(Boolean).forEach(seguro);

@@ -18,7 +18,7 @@ def entre(a, b, s=idx):
 head = entre('<!doctype html>', '</head>')
 head = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', head, flags=re.S)
 head = head.replace('if("inicio"==="inicio")d.classList.add("nav-morph")', '')
-head = re.sub(r'(<link rel="stylesheet" href="assets/mezcla/mezcla.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="assets/paginas/paginas.css?v=2">', head)
+head = re.sub(r'(<link rel="stylesheet" href="assets/mezcla/mezcla.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="assets/paginas/paginas.css?v=3">', head)
 assert 'paginas.css' in head and 'ld+json' not in head and 'nav-morph' not in head
 defs = entre('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>', '</defs></svg>')
 duo = entre('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ad-duo"', '<a class="skip" href="#main">Saltar al contenido</a>')
@@ -40,7 +40,7 @@ def pagina(slug, titulo, desc, cuerpo):
     m = menu.replace(f'href="{slug}.html" data-page-link', f'href="{slug}.html" aria-current="page" data-page-link')
     out = (h + f'\n<body data-page="{slug}">\n' + defs + '\n' + duo + '\n' + n + '\n' + m + '\n' + cuerpo.strip() + '\n' + pie +
            '\n<script src="main.js" defer></script>\n<script type="module" src="assets/ad/ad.js?v=50"></script>\n'
-           '<script type="module" src="assets/paginas/paginas.js?v=2"></script>\n</body>\n</html>\n')
+           '<script type="module" src="assets/paginas/paginas.js?v=3"></script>\n</body>\n</html>\n')
     open(f'{RAIZ}/{slug}.html', 'w', encoding='utf-8').write(out)
     print(slug, len(out))
 
@@ -256,11 +256,22 @@ f'''<main id="main" class="pg">
 </main>''')
 
 # ---------------- NOSOTROS ----------------
-EQ = [('assets/team/richard.jpg', 'Retrato de Richard Castro', '50% 20%', 'Richard Castro', 'Director creativo'),
-      ('assets/ref/woman-final.webp', '', '50% 25%', 'Nombre Apellido', 'Directora de estrategia'),
-      ('assets/ref/n-elegant.webp', '', '50% 25%', 'Nombre Apellido', 'Director de arte'),
-      ('assets/ref/puffer.webp', '', '50% 25%', 'Nombre Apellido', 'Líder de web y software')]
-eq = ''.join(f'<li data-mz-rv style="--i:{i}"><figure class="mz-duo"><img src="{s}" alt="{a}" loading="lazy" decoding="async" style="object-position:{o}"></figure><b>{n}</b><span>{r}</span></li>\n    ' for i, (s, a, o, n, r) in enumerate(EQ))
+# ronda 20 · el equipo con protagonismo: retratos grandes a color con la luz menta (luz.js), en dos columnas desfasadas
+EQ = [('assets/team/richard.jpg', 'Retrato de Richard Castro', '50% 18%', 'Richard Castro', 'Director creativo', 'i',
+       'Cuida que cada idea se vea y se sienta como tu marca.', 'La idea central, la dirección creativa y que todas las piezas hablen igual.'),
+      ('assets/ref/woman-final.webp', 'Retrato de referencia', '50% 22%', 'Nombre Apellido', 'Directora de estrategia', 'd',
+       'Convierte lo que quieres lograr en un plan claro.', 'El diagnóstico, tu público, los objetivos y cómo medimos lo que funciona.'),
+      ('assets/ref/n-elegant.webp', 'Retrato de referencia', '50% 22%', 'Nombre Apellido', 'Director de arte', 'i',
+       'Decide cómo se ve cada pieza, de la primera a la última.', 'La identidad visual, la fotografía, el video y el diseño de cada pieza.'),
+      ('assets/ref/puffer.webp', 'Retrato de referencia', '50% 22%', 'Nombre Apellido', 'Líder de web y software', 'd',
+       'Hace que tu marca funcione en pantalla: rápida y fácil de usar.', 'Webs, tiendas en línea y apps: la experiencia, el desarrollo y el rendimiento.')]
+eq = ''.join(f'''<li data-mz-rv style="--i:{i}"><article class="pg-pe" data-luz="{l}">
+      <div class="pg-pe__foto"><figure class="mz-luz"><img src="{s}" alt="{a}" loading="lazy" decoding="async" style="object-position:{o}"><i class="mz-luz__d" aria-hidden="true"></i></figure>
+        <span class="mz-pe__rol">{r}</span>
+        <span class="mz-pe__tx"><b class="mz-pe__n">{n}<i class="ad-dot">.</i></b><span class="mz-pe__f">{f}</span></span></div>
+      <p class="pg-pe__a"><span class="mz-k">A cargo de</span>{c}</p>
+    </article></li>
+    ''' for i, (s, a, o, n, r, l, f, c) in enumerate(EQ))
 GU = [('La idea primero', 'Antes de diseñar, entendemos qué quiere decir tu marca. La forma viene después.'),
       ('Coherencia en todo', 'Un solo sistema: de la tarjeta al video, de las redes a la web.'),
       ('Creatividad que se mide', 'Ideas con objetivos claros, para saber qué funciona y mejorar.'),
@@ -322,7 +333,7 @@ f'''<main id="main" class="pg">
 </section>
 <section class="pg-eq pg-papel pg-in" id="equipo" aria-labelledby="pg-eq-t" data-placeholder="equipo: salvo Richard Castro, personas de referencia">
   <header class="pg-cab"><p class="mz-k">Equipo</p><h2 class="h1 rv pg-h2" id="pg-eq-t">Quién hace tu proyecto<i class="ad-dot">.</i></h2><p class="pg-lead">Cada decisión se toma entre las cuatro personas que dirigen AMUREK, con el mismo peso.</p></header>
-  <ul class="pg-eq__l">
+  <ul class="pg-eq__g">
     {eq}</ul>
 </section>
 {cierre('Trabajemos juntos', 'Conozcámonos', 'Cuéntanos de tu marca y de lo que quieres lograr. La primera conversación es para entenderte.', BOTON_COTIZA + '<a class="mz-lnk" href="contacto.html?reunion=1#form">Agendar una reunión<i></i></a>')}
