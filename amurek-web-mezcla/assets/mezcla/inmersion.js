@@ -14,9 +14,42 @@
    palabra que corresponda), Servicios se abre en ese servicio y los botones «Cotiza tu proyecto» llevan el servicio
    al formulario (mezcla.js, tuIdea()). «Prefiero ver todo», bajar o Esc entran sin elegir.
    Siempre con «Saltar intro» arriba a la derecha. Una vez por sesión (?intro la fuerza).
+   Ronda 19 · la salida «la chispa se vuelve línea» (el usuario pidió otra forma de aparecer la web, que no sea un
+   círculo que sale del centro, y que se sienta cómoda): ver salir().
    ========================================================= */
 import { $, quieto } from './base.js';
 import { constelacion } from './constelacion.js?v=3';
+import { capa, TRAMA, paso as pasoTrama } from './gl.js?v=3';
+
+/* el velo de la salida: la tinta de la entrada, dibujada en la trama. Primero la chispa (un punto menta) se estira en
+   una fila de puntos de lado a lado (el punto se vuelve la línea: la conexión de la marca). Luego, desde esa línea,
+   la tinta se abre hacia arriba y hacia abajo: en el borde se deshace en puntos de trama que se achican y los más
+   pequeños, los del frente, son menta (el mismo filo del revelado de las fotos). Detrás ya está la web. */
+const FS_VELO = TRAMA + `
+uniform vec2 uC;
+uniform float uG, uS, uL, uLa, uH, uB;
+const vec3 T = vec3(.039, .039, .039), M = vec3(.455, .929, .753);
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
+  vec2 c = centro(p, uG);
+  float dy = abs(c.y - uC.y);
+  vec4 col = vec4(T, 1.);
+  if (uH > 0.) {
+    /* s: 0 en el frente de la abertura, 1 donde la tinta sigue llena */
+    float s = clamp((dy - uH) / uB, 0., 1.);
+    float r = uG * .64 * s;
+    float a = s >= 1. ? 1. : (r < 1.1 ? 0. : punto(p, c, r));
+    col = vec4(mix(M, T, smoothstep(0., .55, s)) * a, a);
+  }
+  /* la línea: la fila de la chispa se llena de puntos menta desde el centro hacia los lados */
+  if (dy < uG * .44 && abs(c.x - uC.x) < uL && uLa > 0.) {
+    float a2 = punto(p, c, uG * .36) * uLa;
+    col = col * (1. - a2) + vec4(M, 1.) * a2;
+  }
+  /* la chispa */
+  float ch = clamp((uS - length(p - uC)) * uDpr + .5, 0., 1.);
+  gl_FragColor = col * (1. - ch) + vec4(M, 1.) * ch;
+}`;
 
 const H = document.documentElement, G = window.gsap, P = $('#mz-entrada');
 
@@ -102,19 +135,26 @@ function montar() {
     const espera = n && idea >= 0 && n.viajando() ? 1.3 : 0;
     G.delayedCall(espera, salir, [idea]);
   }
-  /* ronda 18 · la salida: «la chispa se abre». Pedido del usuario: que el paso de la entrada a la web sea fluido, no
-     que se abra de golpe. La chispa (el punto final de la palabra o el del isotipo) se enciende y se abre en un anillo
-     de puntos menta, de la misma trama (un punto cada paso); el anillo crece hasta salir de la pantalla y por dentro
-     ya está la web: la portada nace desde ese mismo punto (su humo sale de la chispa con el mismo pulso) y su texto
-     llega mientras el anillo pasa. Afuera, los puntos de la entrada siguen volando hacia la cámara. Sin fundido. */
-  function anillo(c) {
-    const ns = 'http://www.w3.org/2000/svg', g = innerWidth < 700 ? 5 : 6;
-    const s = document.createElementNS(ns, 'svg'), o = document.createElementNS(ns, 'circle');
-    s.setAttribute('class', 'mz-in__aro'); s.setAttribute('aria-hidden', 'true');
-    o.setAttribute('cx', c.x); o.setAttribute('cy', c.y); o.setAttribute('r', 0);
-    o.setAttribute('stroke-dasharray', `0 ${g}`);
-    s.append(o); document.body.append(s);
-    return { s, o };
+  /* ronda 19 · la salida: «la chispa se vuelve línea». Pedido del usuario: otra forma de mostrar la web, que no sea un
+     círculo que sale del centro (la salida de la ronda 18), que luzca bien y se sienta cómoda.
+     La marca es un punto (la chispa) y una línea (la conexión): la chispa se enciende, se estira en una línea de
+     puntos menta que cruza la pantalla y desde esa línea la entrada se abre como un telón hacia arriba y hacia abajo,
+     despacio, con el borde deshecho en la trama. La portada nace desde la chispa (su humo sale de ese punto) y su texto
+     llega cuando la abertura pasa. Es un movimiento continuo: nada se funde. */
+  function velo(c) {
+    const cv = document.createElement('canvas');
+    cv.className = 'mz-in__velo'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;';
+    P.prepend(cv);
+    const v = { s: 0, l: 0, la: 1, h: 0 }, g = pasoTrama(), B = g * 13;
+    let api = null;
+    try {
+      api = capa(cv, FS_VELO, {
+        dprMax: 2,
+        alPintar: (a) => { a.f2('uC', c.x, c.y); a.f1('uG', g); a.f1('uS', v.s); a.f1('uL', v.l); a.f1('uLa', v.la); a.f1('uH', v.h); a.f1('uB', B); },
+      });
+    } catch (e) { console.error(e); cv.remove(); }
+    return { v, B, api, cv };
   }
   function salir(idea) {
     P.classList.add('is-sale');
@@ -123,31 +163,38 @@ function montar() {
     const tl = G.timeline();
     /* la portada: su humo de puntos nace desde la chispa (el punto final de la palabra o el del isotipo) */
     const c = n ? n.chispa() : { x: innerWidth * .5, y: innerHeight * .4 };
-    /* detrás de la entrada, la web ya queda lista arriba de todo, para que el anillo la vaya mostrando */
+    /* detrás de la entrada, la web ya queda lista arriba de todo, para que la abertura la vaya mostrando */
     scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
     H.classList.remove('adp-on');
     dispatchEvent(new CustomEvent('amurek:entra', { detail: { x: c.x, y: c.y, idea } }));
-    /* el texto de la portada espera escondido y llega mientras pasa el anillo */
-    llegada(.62);
-    const R = Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + 40;
-    const a = anillo(c), iris = { r: 0, w: 7, o: 1 };
+    /* el texto de la portada espera escondido y llega mientras se abre */
+    llegada(1.15);
+    const V = velo(c), v = V.v, gl = $('.mz-in__gl', P);
+    const W = innerWidth, Hh = innerHeight, abre = Math.max(c.y, Hh - c.y) + V.B + 8;
+    /* sin WebGL, la misma abertura con una máscara lisa */
+    if (V.api) P.style.background = 'transparent';
     const dibujar = () => {
-      const m = `radial-gradient(circle at ${c.x}px ${c.y}px, transparent ${iris.r}px, #000 ${iris.r + 1}px)`;
-      P.style.webkitMaskImage = m; P.style.maskImage = m;
-      a.o.setAttribute('r', iris.r.toFixed(1)); a.o.setAttribute('stroke-width', iris.w.toFixed(2)); a.o.style.opacity = iris.o;
+      const a = Math.max(0, c.y - v.h), b = Math.min(Hh, c.y + v.h);
+      if (!V.api) { const m = `linear-gradient(to bottom, #000 ${a}px, transparent ${a}px, transparent ${b}px, #000 ${b}px)`; P.style.webkitMaskImage = m; P.style.maskImage = m; }
+      /* los puntos de la constelación tampoco se ven dentro de la abertura */
+      if (gl && v.h > 0) gl.style.clipPath = `polygon(0 0, 100% 0, 100% ${a}px, 0 ${a}px, 0 ${b}px, 100% ${b}px, 100% 100%, 0 100%)`;
     };
     if (n) {
-      tl.to(n.u, { warp: 1, duration: 1.8, ease: 'power2.in' }, 0)
-        .to(n.u, { a: 0, duration: .7, ease: 'power1.in' }, 1.2);
+      tl.to(n.u, { warp: 1, duration: 1.9, ease: 'power2.in' }, 0)
+        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .9);
     }
-    /* el destello: la chispa se enciende (los puntos del anillo, todavía juntos, son un punto menta que crece) */
-    tl.fromTo(iris, { r: 0, w: 7 }, { r: 9, w: 7, duration: .28, ease: 'power2.out', onUpdate: dibujar }, .1)
-      /* y se abre: el anillo crece hasta salir de la pantalla; sus puntos se afinan y se apagan al final */
-      .to(iris, { r: R, duration: 1.55, ease: 'power3.inOut', onUpdate: dibujar }, .38)
-      .to(iris, { w: 3.2, duration: .6, ease: 'power2.out' }, .38)
-      .to(iris, { o: 0, duration: .5, ease: 'power1.in' }, 1.45);
-    tl.add(() => { n && n.parar(); P.remove(); a.s.remove(); });
+    /* la chispa se enciende… */
+    tl.fromTo(v, { s: 0 }, { s: g0(), duration: .3, ease: 'power2.out' }, .05)
+      /* …se estira en una línea de puntos de lado a lado… */
+      .to(v, { l: Math.max(c.x, W - c.x) + 20, duration: .95, ease: 'power3.inOut' }, .3)
+      .to(v, { s: 0, duration: .5, ease: 'power2.in' }, .45)
+      /* …y desde la línea la entrada se abre hacia arriba y hacia abajo */
+      .to(v, { h: abre, duration: 1.5, ease: 'power3.inOut', onUpdate: dibujar }, 1.05)
+      .to(v, { la: 0, duration: .35, ease: 'power1.out' }, 1.1);
+    tl.add(() => { V.api && V.api.parar(); n && n.parar(); P.remove(); });
   }
+  /* el tamaño de la chispa al encenderse: un poco más que un punto de la trama */
+  const g0 = () => pasoTrama() * 1.5;
 
   /* las respuestas: apuntar muestra su palabra; elegir entra */
   ops.forEach((o, i) => {

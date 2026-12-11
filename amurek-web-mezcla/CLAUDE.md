@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja el **home** (`index.html`) y, desde la ronda 18, **Servicios, Proyectos, Nosotros y Contacto** (`servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html`). Las páginas legales son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 18 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 19 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -37,7 +37,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Marca de agua:** tres arcos punteados en la esquina (ronda 12, aprobada).
   - **Nada de motas** (ronda 16): sobre el negro, los puntos muy pequeños se ven como suciedad. En la trama un punto tiene un tamaño mínimo claro o no está; sin polvo de fondo; los puntos sueltos son nítidos, no manchas suaves.
   - Escala de puntos: finos en el mapa y la marca de agua, medianos en el relieve y la portada, el doble del paso en el cierre. Intensidad: fuerte en entrada y portada, suave en video, servicios y marca de agua, media en el proceso, fuerte en el cierre.
-  - Planes queda sin fondo. Las secciones claras quedan sin fondo animado (solo la marca de agua). Las fotos y su filtro no llevan trama.
+  - Planes queda sin fondo. Las secciones claras quedan sin fondo animado (solo la marca de agua). Las fotos y su filtro no llevan trama en reposo.
+  - **Filtro de las fotos** (ronda 19, como nk.studio): la foto pasa a grises y se pinta con un mapa de cinco verdes (de `#020B08` a `#D1F2E3`, aprox.), con un 8 % del gris para el detalle. `#ad-duo` en el index y el mismo cálculo en `visor.js`.
+  - **El revelado** (ronda 19, `assets/mezcla/revelado.js`): en todas las fotos y videos con filtro, y solo en ellos, el color real aparece en trama desde donde entra el cursor, con el filo menta. Un solo lienzo WebGL por página. No en el teléfono ni con movimiento reducido.
   - **No repetir la entrada ni un mismo dibujo en otras secciones** (ronda 13): cada sección debe sentirse parte de la web sin ser igual.
   - Cuando algo cambie de forma, que sea **un movimiento continuo de una forma a otra** (cada punto viaja a su lugar), nunca un fundido entre dos dibujos.
   - No mezclar otros estilos de fondo: neuronas dibujadas, «esporas», anillos sueltos, humo liso, líneas de grabado continuas. `neurona.js` y `trazo.js` quedaron sin uso.
@@ -47,7 +49,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 - **Botones** (ronda 17): lleno solo para cotizar o escribir; «ver», «conocer» y similares son texto subrayado con flecha (`.mz-lnk`).
 - **Sin botón de pausa** (ronda 18, pedido del usuario): se quitó «Pausar animaciones» de la ronda 17. No volver a ponerlo; el movimiento se apaga con `prefers-reduced-motion` y `?still`.
 - **Aviso de cookies:** siempre en la esquina inferior izquierda, en todas las páginas y tamaños (ronda 18).
-- **Páginas internas** (ronda 18): misma cabecera, menú, pie y sistema editorial que el home, pero **cada página con su maqueta y su pieza viva** en la trama de puntos: los glifos (Servicios, Canvas 2D), el revelado (Proyectos, WebGL), la corriente (Nosotros, WebGL) y la voz (Contacto, WebGL). No repetir una pieza en otra página. El formulario de Contacto usa los mismos campos que el del home (`main.js` lo valida).
+- **Páginas internas** (ronda 18): misma cabecera, menú, pie y sistema editorial que el home, pero **cada página con su maqueta y su pieza viva** en la trama de puntos: los glifos (Servicios, Canvas 2D), la corriente (Nosotros, WebGL) y la voz (Contacto, WebGL); en Proyectos, el revelado (desde la ronda 19, el mismo de toda la web). No repetir una pieza en otra página. Desde la ronda 19 cada una termina con el panel menta de la marca (separa el llamado del footer) y tiene más contenido: el usuario las sentía vacías y quiere que luzcan como el home. El formulario de Contacto usa los mismos campos que el del home (`main.js` lo valida).
 - **Textos:** cada sección dice algo distinto; no repetir frases entre secciones. Clientes y tres nombres del Equipo son marcadores: no publicar opiniones inventadas.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
 - **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
@@ -76,6 +78,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - Entrada con las curvas del mapa (ronda 13, «poco atractiva») y «el trazo» de una sola línea en el Proceso (ronda 13).
   - Cierre con bandas o escalones lisos de menta («muy simple») y con líneas finas de grabado («parece interferencia»).
   - Entrada con la historia «chispa → ideas → personas → marca» (ronda 16: repetía «Cómo trabajamos»).
+  - Salida de la entrada con un círculo o anillo que sale del centro (ronda 18; el usuario la rechazó en la ronda 19). Desde la ronda 19 la entrada se abre desde una línea.
 
 ## Historia de rondas (resumen)
 
@@ -178,6 +181,17 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Cuatro páginas nuevas** con maqueta y pieza propia (ver «Archivos clave»).
   - Investigación y fuentes en `INVESTIGACION-ronda18.md`. Copia de la ronda 17: commit `84369a9`.
 
+- **Ronda 19** (pedido: filtro como nk.studio, el revelado de Proyectos en todas las fotos con filtro, separar el último llamado del footer, páginas internas con más contenido y movimiento, y otra salida de la entrada sin círculo):
+  - **Filtro:** mapa de cinco verdes medido en la captura de nk.studio; ya no queda color real en reposo.
+  - **Revelado** en todas las fotos y videos con filtro, en el home y las páginas (`revelado.js` compartido).
+  - **Cierres:** cada página termina con el panel menta de la marca (`cierreTrama`, el mismo del home), con su propio texto. Se reusó a propósito; si el usuario lo prefiere distinto, cambiarlo.
+  - **Servicios:** para quién, cómo y dónde; pasos, «Ideal para», «Cómo se contrata» y enlace a sus proyectos en cada servicio; cinta; «Arma el equipo que necesitas» (objetivos → servicios marcados en el formulario); «Por proyecto o todos los meses»; preguntas.
+  - **Proyectos:** qué incluyó cada uno; cuadrícula o lista; filtro desde Servicios (`?f=`); «Todo lo que cabe en un proyecto».
+  - **Nosotros:** manifiesto que se enciende palabra por palabra; «Lo que cambia cuando todo nace junto»; «De la primera idea al lanzamiento».
+  - **Contacto:** «Qué pasa después», preguntas y el cierre con todos los canales.
+  - **Entrada:** «la chispa se vuelve línea»: la chispa se estira en una línea de puntos menta y la entrada se abre hacia arriba y abajo desde ella, con el borde en trama.
+  - Investigación y fuentes en `INVESTIGACION-ronda19.md`. Copia de la ronda 18: commit `f3ed038`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -185,10 +199,11 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `base.js`: utilidades.
   - `gl.js`: capa WebGL común, ruido y `ISO_SDF` (distancia exacta al isotipo, la usa el relieve). Desde la ronda 15, la textura común: `TRAMA` y `paso()` (la rejilla de puntos), `TERRENO`, `PULSO` y `firma()` (nacimiento y pulso), `programa()`, `textura()` y `VS_PLANO` (para las dos pasadas: campo en una textura pequeña → trama).
   - `neurona.js`: la neurona WebGL (sin uso desde la ronda 11).
-  - `inmersion.js`: la entrada (el saludo, la pregunta y sus respuestas, «Saltar intro»). Guarda la respuesta en `sessionStorage` (`amurek-idea`).
+  - `inmersion.js`: la entrada (el saludo, la pregunta y sus respuestas, «Saltar intro») y, desde la ronda 19, su salida «la chispa se vuelve línea» (`velo()` y `salir()`). Guarda la respuesta en `sessionStorage` (`amurek-idea`).
   - `constelacion.js`: «la constelación» de la entrada (ronda 14, WebGL; en trama desde la ronda 15; desde la ronda 16 forma la chispa, el isotipo y palabras).
   - `humo.js`: «humo de puntos» de la portada (ronda 15, WebGL). Reemplaza el lienzo `.hero4__cv` de `main.js` (en el index es `.mz-humo`).
-  - `visor.js`: el visor de proyectos.
+  - `visor.js`: el visor de proyectos (con el filtro y el revelado dentro de su shader).
+  - `revelado.js` (ronda 19): el revelado en trama de todas las fotos con filtro, del home y de las páginas. Un solo lienzo que se muda a la foto que miras.
   - `relieve.js`: «el relieve» del Proceso (ronda 14, WebGL).
   - `trazo.js`: «el trazo» de la ronda 13 (sin uso desde la ronda 14).
   - `fondos.js`: el mapa de actividad (video y servicios) y «la trama» del cierre (`cierreTrama`).
@@ -196,7 +211,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.
 - `servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html` (ronda 18): **se generan** con `herramientas/paginas.py`, que toma del `index.html` la cabecera, el menú, el pie y el visor. Si cambias el home (o una versión `?v=`), vuelve a correr `python3 -I herramientas/paginas.py .` desde esta carpeta; el contenido de cada página está en ese script.
-- `assets/paginas/` (ronda 18): `paginas.js` (lo común y la lógica de cada página), `paginas.css`, `glifos.js` (Servicios), `revelado.js` (Proyectos), `corriente.js` (Nosotros) y `voz.js` (Contacto).
+- `assets/paginas/` (ronda 18): `paginas.js` (lo común y la lógica de cada página), `paginas.css`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Desde la ronda 19, `paginas.js` también arma el cierre de cada página (`cierreTrama`), el manifiesto que se enciende (`leer()`), el camino de Nosotros (`camino()`) y la cuadrícula o lista de Proyectos; con `?still` pone `pg-quieto` en el `html`.
 - `assets/ad/ad.js` y `ad.css`: la base original. `ad.css` usa selectores `html.ad #id`, así que para sobrescribir hay que igualar esa especificidad.
 - `assets/ref/`: imágenes y videos de referencia de terceros. **No usarlos en la web publicada sin licencia.**
 

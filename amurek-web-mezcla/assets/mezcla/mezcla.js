@@ -22,7 +22,8 @@
    idea) con el mismo pulso menta, que vuelve a pasar cada tanto.
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { visor } from './visor.js?v=8';
+import { visor } from './visor.js?v=9';
+import { revelado } from './revelado.js?v=1';
 import { actividad, video, cierreTrama } from './fondos.js?v=18';
 import { relieve } from './relieve.js?v=3';
 import { humo } from './humo.js?v=2';
@@ -30,6 +31,10 @@ import { paso } from './gl.js?v=3';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const seguro = (fn) => { try { fn(); } catch (e) { console.error(e); } };
+/* ronda 19 · «el revelado» (revelado.js): un solo lienzo que revela el color real de la foto o el video que se mira */
+let REV = null;
+try { REV = revelado(); } catch (e) { console.error(e); }
+const medioDe = (el) => el && $(':is(img, video):not(.mz-rev)', el);
 
 /* ---------------------------------------------------------
    MARCA DE AGUA · ronda 12: más pequeña y editorial. Ronda 15: los arcos son filas de puntos de la trama común. Tres arcos finos del mapa de actividad a tinta, abiertos y
@@ -233,6 +238,7 @@ function reels() {
   const abrir = (el) => { if (arrastre) return; $('.mz-rl__am', base[+el.dataset.i]).click(); };
 
   todos.forEach((el) => {
+    REV && REV.sobre(el, medioDe($('.mz-rl__m', el)));
     $('.mz-rl__ir', el).addEventListener('click', () => abrir(el));
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = el; });
     el.addEventListener('pointerleave', () => { if (sobre === el) sobre = null; });
@@ -304,15 +310,21 @@ function proyectos() {
     }
     video(antes, false); video(k, idx.classList.contains('is-sobre'));
   };
-  const sobreOn = (on) => { idx.classList.toggle('is-sobre', on); video(act, on); v && v.color(on); };
+  /* ronda 19: el color real se revela en trama desde donde entra el mouse (el visor lo dibuja en su propio WebGL) */
+  const sobreOn = (on, e) => {
+    idx.classList.toggle('is-sobre', on); video(act, on);
+    if (!v) return;
+    const r = marco.getBoundingClientRect();
+    v.color(on, e ? e.clientX - r.left : r.width / 2, e ? e.clientY - r.top : r.height / 2);
+  };
   its.forEach((it, i) => {
-    it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; sobre = i; activar(i); sobreOn(true); });
-    it.addEventListener('pointerleave', () => { if (sobre === i) { sobre = -1; sobreOn(false); } });
+    it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; sobre = i; activar(i); sobreOn(true, e); });
+    it.addEventListener('pointerleave', (e) => { if (sobre === i) { sobre = -1; sobreOn(false, e); } });
     it.addEventListener('focusin', () => { sobre = i; activar(i); });
     it.addEventListener('focusout', () => { if (sobre === i) sobre = -1; });
   });
-  marco.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { sobre = act; sobreOn(true); } });
-  marco.addEventListener('pointerleave', () => { sobre = -1; sobreOn(false); });
+  marco.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { sobre = act; sobreOn(true, e); } });
+  marco.addEventListener('pointerleave', (e) => { sobre = -1; sobreOn(false, e); });
   marco.addEventListener('click', () => $('.mz-idx__b', its[act]).click());
 
   animar(idx, () => {
@@ -339,11 +351,13 @@ function servicios() {
       $$('video', it).forEach((v) => { if (on && !quieto) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
     });
   };
+  /* ronda 19: al elegir un servicio, el color real de su pieza se revela en trama desde el lado por donde llegó el mouse */
   its.forEach((it, i) => {
-    it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; encima = i; activar(i); });
-    it.addEventListener('pointerleave', () => { if (encima === i) { encima = -1; activar(-1); } });
-    it.addEventListener('focusin', () => { encima = i; activar(i); });
-    it.addEventListener('focusout', () => { if (encima === i) { encima = -1; activar(-1); } });
+    const m = medioDe($('.mz-svc__m', it));
+    it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; encima = i; activar(i); REV && m && REV.entrar(m, ...REV.local(m, e)); });
+    it.addEventListener('pointerleave', (e) => { if (encima === i) { encima = -1; activar(-1); REV && m && REV.salir(m, ...REV.local(m, e)); } });
+    it.addEventListener('focusin', () => { encima = i; activar(i); if (REV && m && document.querySelector(':focus-visible')) REV.entrar(m, ...REV.centroDe(m)); });
+    it.addEventListener('focusout', (e) => { if (it.contains(e.relatedTarget)) return; if (encima === i) { encima = -1; activar(-1); } REV && m && REV.salir(m, ...REV.centroDe(m)); });
   });
   if (tacto) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) activar(its.indexOf(e.target)); }), { rootMargin: '-42% 0px -42% 0px' });
@@ -479,6 +493,15 @@ function cierre() {
 }
 
 /* ---------------------------------------------------------
+   EL REVELADO en las fotos sueltas (ronda 19): la cinta de «Qué hacemos» y el Equipo
+   --------------------------------------------------------- */
+function revelados() {
+  if (!REV) return;
+  $$('.strip .scard').forEach((c) => REV.sobre(c, medioDe($('figure', c))));
+  $$('.mz-eq__fila li').forEach((li) => REV.sobre(li, medioDe($('figure', li))));
+}
+
+/* ---------------------------------------------------------
    Entradas: [data-mz-rv] sube suave
    --------------------------------------------------------- */
 function entradas() {
@@ -504,4 +527,4 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);
+[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, revelados, entradas].forEach(seguro);

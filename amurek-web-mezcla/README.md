@@ -1,4 +1,4 @@
-# Amurek · web «Mezcla» (ronda 18, 11 dic 2026)
+# Amurek · web «Mezcla» (ronda 19, 11 dic 2026)
 
 La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`): el **home** y, desde la ronda 18, las páginas **Servicios, Proyectos, Nosotros y Contacto**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
@@ -11,8 +11,35 @@ Siempre en el mismo puerto: **<http://localhost:5320/>** (en la app, configuraci
 a mano: `node serve.mjs 5320`). Sin pantalla de carga. La entrada sale una vez por sesión; para volver a verla, borrar
 `sessionStorage` (o abrir con `?intro`). Para saltarla al probar: `sessionStorage.setItem('amurek-portal','1')`.
 Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad/antes-ronda7/`, ronda 7 en `scratchpad/antes-ronda8/`.
-La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`.
+La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`; la de la ronda 18, en el commit `f3ed038`.
 Para elegir otra respuesta en la entrada, borrar también `amurek-idea` de `sessionStorage`.
+
+## Ronda 19: filtro como nk.studio, el revelado en todas las fotos, páginas con más contenido y otra salida de la entrada
+
+Investigación, decisiones y fuentes en `INVESTIGACION-ronda19.md`. Copia de la ronda 18: commit `f3ed038`.
+
+- **Filtro de las fotos como nk.studio** (pedido con una captura de nk.studio; `#ad-duo` y `visor.js`):
+  - Se midieron los tonos de la captura: sombras verde muy oscuro, medios esmeralda y luces menta pálida, sin el color original.
+  - Ahora la foto pasa a grises y se pinta con un mapa de cinco tonos verdes (de `#020B08` a `#D1F2E3`, aprox.); queda un 8 % del gris para el detalle.
+- **El revelado en todas las fotos con filtro** (le gustó el de Proyectos; `assets/mezcla/revelado.js`, WebGL):
+  - Al pasar el mouse o llegar con el teclado, el color real aparece en trama desde el punto por donde entras, con el filo menta, y se recoge hacia donde sales.
+  - Un solo lienzo para toda la página, que se muda a la foto que miras. Funciona sobre fotos y sobre videos en marcha.
+  - En el home: «Qué hacemos», reels, el visor de Proyectos (en el mismo shader del visor), Servicios y Equipo. En las páginas: los servicios, los proyectos (también en la lista) y el equipo.
+  - En el teléfono y con movimiento reducido queda el filtro de siempre (con movimiento reducido, el color aparece por CSS).
+- **El último llamado ya no se mezcla con el footer:** cada página termina con el cierre de la marca (el panel menta con la trama que baja a la tinta del footer, la misma pieza del home), con su propio texto: «Te ayudamos a elegir.» (Servicios), «Puede ser el tuyo.» (Proyectos), «Conozcámonos.» (Nosotros) y «Escríbenos por donde prefieras.» con los canales (Contacto).
+- **Páginas con más contenido y más movimiento** (pedido: «siento las secciones muy vacías»). Todo sale de lo que ya dice el home o de lo que hace cada servicio; no se inventaron clientes, cifras ni resultados:
+
+  | Página | Lo nuevo |
+  |---|---|
+  | Servicios | Para quién, cómo y dónde en el encabezado. En cada servicio: «Cómo lo trabajamos» (tres pasos sobre una fila de puntos que se enciende en menta cuando ese servicio es el que lees), «Cómo se contrata» y un enlace a sus proyectos. Una **cinta** con todo lo que hacemos. **«Arma el equipo que necesitas»**: cinco objetivos (lanzar una marca, lanzar un producto o campaña, crecer en redes, vender en línea, renovar tu imagen) con los servicios que conviene juntar; «Cotizar esto» llega al formulario con esos servicios marcados y el objetivo escrito. **«Por proyecto o todos los meses»**. Preguntas que se abren. |
+  | Proyectos | Cada proyecto dice qué incluyó. **Cuadrícula o lista** (la lista son filas con línea fina y la foto chica, con el mismo revelado). Desde Servicios llega con el filtro puesto (`?f=branding`). **«Todo lo que cabe en un proyecto»**: cinco columnas que llevan a cada servicio. |
+  | Nosotros | «Quiénes somos» **se enciende palabra por palabra** al leerlo y suma para quién y cómo. **«Lo que cambia cuando todo nace junto»**: cinco proveedores frente a un solo equipo, fila por fila. **«De la primera idea al lanzamiento»**: las cuatro etapas sobre una fila de puntos que se llena de menta al bajar, con lo que recibes en cada una. |
+  | Contacto | **«Qué pasa después»** (te respondemos, conversamos, propuesta, empezamos). Cinco preguntas que se abren. El cierre con todos los canales (correo, WhatsApp, Instagram, Behance, LinkedIn y TikTok). |
+
+- **La entrada aparece de otra forma: «la chispa se vuelve línea»** (`inmersion.js`; pedido: que no sea un círculo que sale del centro y que se sienta cómodo):
+  - El punto menta de la palabra elegida (o del isotipo) se enciende y se estira en una línea de puntos menta que cruza la pantalla: el punto y la línea de la marca.
+  - Desde esa línea, la entrada se abre como un telón hacia arriba y hacia abajo. El borde se deshace en la trama: los puntos se achican y los del frente son menta, el mismo filo del revelado.
+  - La portada nace desde la chispa y su texto llega mientras se abre. Unos dos segundos y medio, sin fundido. Sin WebGL, la misma abertura con una máscara lisa.
 
 ## Ronda 18: puntos nítidos, filtro más suave, otro verde y cuatro páginas nuevas
 
@@ -168,11 +195,23 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 ## Archivos
 
-`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=8` (WebGL: visor de proyectos, cortina de luz), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=25` (la entrada: saludo, pregunta y el anillo que abre la web), `mezcla.js?v=45` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=47`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
+`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=9` (WebGL: visor de proyectos, cortina de luz y, desde la ronda 19, el revelado en trama), `revelado.js?v=1` (ronda 19, WebGL: el revelado en todas las fotos con filtro), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=26` (la entrada: saludo, pregunta y, desde la ronda 19, la chispa que se vuelve línea y abre la web), `mezcla.js?v=46` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=49`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
 `haz.js` y `hebras.js` (desde la ronda 8).
 En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`. `assets/ad/ad.css?v=48` y `styles.css?v=ad48` (el aviso de cookies abajo a la izquierda).
 
-`assets/paginas/` (ronda 18, todas `?v=1`): `paginas.js` (lo común y la lógica de cada página), `paginas.css`, `glifos.js` (Servicios), `revelado.js` (Proyectos), `corriente.js` (Nosotros) y `voz.js` (Contacto). Las páginas las arma `herramientas/paginas.py`.
+`assets/paginas/` (ronda 18): `paginas.js?v=2` (lo común, el revelado, el cierre y la lógica de cada página), `paginas.css?v=2`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Las páginas las arma `herramientas/paginas.py`.
+
+## Verificado (11 dic 2026, ronda 19)
+
+- **Escritorio (1440×900) y teléfono (390×844)**, las cinco páginas de arriba abajo, sin errores en consola.
+- **Filtro:** el verde de nk en las fotos y en el visor.
+- **Revelado:** Servicios (foto), Proyectos (cuadrícula y lista), Equipo (home y Nosotros), «Qué hacemos», reels (sobre el video en marcha) y el visor de Proyectos: entra en trama con el filo menta, queda en color y vuelve al filtro al salir.
+- **Cierres:** el panel menta con la trama aparece antes del footer en las cuatro páginas.
+- **Proyectos:** la vista en lista (las tarjetas suben a su lugar, sin deformarse) y `?f=branding` llega filtrado.
+- **Nosotros:** el texto se enciende al leerlo y la fila de puntos se llena etapa por etapa (en el teléfono, en vertical).
+- **Contacto:** desde «Cotizar esto» llegan marcados Branding, Web y software y Redes y contenido, con «Quiero lanzar una marca.» escrito.
+- **Entrada:** cuadro a cuadro (también en cámara lenta) en escritorio y teléfono: la chispa, la línea, la abertura con el borde en trama y la portada. La página sigue sana después.
+- **`?still`** en las cinco páginas: sin entrada, sin revelado, todo el texto visible y las etapas encendidas.
 
 ## Verificado (11 dic 2026, ronda 18)
 
