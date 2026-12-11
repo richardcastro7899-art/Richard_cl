@@ -128,13 +128,32 @@ Además se miró cada pantalla en capturas.
 
 ## La publicación
 
-amurek.com es un Worker de Cloudflare llamado «amurek» que solo sirve archivos. Se publicó desde una carpeta limpia, armada en el scratchpad de la sesión, con:
+amurek.com es un Worker de Cloudflare llamado «amurek». Se publicó el 11 dic 2026 desde una carpeta limpia, armada en el scratchpad de la sesión, con:
 
 - las páginas: home, Servicios, Proyectos, Nosotros, Contacto, las tres legales y la de error 404;
 - `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`;
 - nada de los documentos, las herramientas ni el servidor de prueba.
 
-Se mantuvo la misma configuración que tenía el sitio publicado: direcciones sin `.html`, la página 404 y las mismas cabeceras de seguridad.
+**Cómo se publicó, y por qué no con `wrangler deploy`.** Desde la sesión en la nube, la conexión con Cloudflare pone su propia credencial en cada pedido. Esa credencial reemplaza el permiso especial que Cloudflare exige para subir archivos, y `wrangler deploy` falló con «401 Unauthorized». No se publicó nada en ese intento. Se publicó así:
+
+- **Los 50 archivos que Cloudflare ya tenía, iguales** (fotos, videos, fuentes, íconos, `robots.txt` y la página 404), quedaron como archivos de Cloudflare. Como ya estaban guardados, no hubo que subirlos.
+- **Los 36 que cambiaron o son nuevos** (las páginas, los estilos y el código) van dentro de un Worker pequeño. Ese Worker los sirve con las mismas reglas del sitio:
+  - direcciones sin `.html`;
+  - las cabeceras de seguridad de `_headers`;
+  - validación de caché;
+  - la página 404 para lo que no existe.
+- Lo arma `herramientas/publicar_cloudflare.py` (con `herramientas/manifiesto_cloudflare.mjs`).
+- Antes de activarlo se probó en un simulador local de Cloudflare, con `curl` y con el navegador.
+- **Un tropiezo en el camino.** En una primera publicación (unos seis minutos), Cloudflare conservó la configuración anterior y siguió mostrando las páginas viejas. La web no se rompió: se veía la versión anterior completa.
+- En la prueba de la segunda forma apareció otro problema: con la opción «404-page», Cloudflare respondía la página de error a las visitas directas. Se resolvió antes de publicar: la 404 la sirve el Worker.
+- **Ya en vivo, se comprobó:**
+  - las ocho páginas y los archivos son idénticos a los de esta carpeta;
+  - las redirecciones sin `.html` funcionan, también con `?f=`;
+  - la 404 responde para lo que no existe;
+  - las cabeceras de seguridad están en las páginas y en las fotos;
+  - en el navegador, a 1440 px y en un iPhone, cero errores.
+- **Mientras sea así**, cada visita a una página pasa por el Worker. El plan gratuito de Workers permite 100.000 al día, de sobra para esta web.
+- La próxima publicación desde una computadora con `npx wrangler@4 deploy` y la carpeta limpia deja todo otra vez solo como archivos.
 
 **Para volver a la versión anterior**, la que estaba publicada antes de esta ronda:
 

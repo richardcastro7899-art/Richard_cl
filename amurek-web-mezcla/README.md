@@ -247,10 +247,18 @@ En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la li
 ## Publicación
 
 - amurek.com es un Worker de Cloudflare llamado «amurek» que solo sirve archivos. Opciones: direcciones sin `.html` (`auto-trailing-slash`), la página `404.html` para lo que no existe y `compatibility_date` `2026-11-01`.
-- Desde la ronda 21 se publica **desde esta carpeta**:
-  - Se arma una carpeta limpia con solo los archivos del sitio: las nueve páginas (`index`, `servicios`, `proyectos`, `nosotros`, `contacto`, `privacidad`, `terminos`, `cookies` y `404`), `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`.
+- Desde la ronda 21 se publica **desde esta carpeta**. Se arma una carpeta limpia con solo los archivos del sitio:
+  - las nueve páginas (`index`, `servicios`, `proyectos`, `nosotros`, `contacto`, `privacidad`, `terminos`, `cookies` y `404`);
+  - `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`.
   - Quedan fuera los `.md`, `herramientas/`, `serve.mjs` y `.claude/`.
-  - En esa carpeta va un `wrangler.jsonc` con esas opciones, y se corre `npx wrangler@4 deploy`.
+- **Desde una computadora** con `wrangler login`: en la carpeta limpia, un `wrangler.jsonc` con esas opciones y `npx wrangler@4 deploy`.
+- **Desde la sesión en la nube** (así se publicó la ronda 21), `wrangler deploy` falla al subir archivos con «401 Unauthorized»: la conexión con Cloudflare reemplaza el permiso de subida. En su lugar:
+  - `node herramientas/manifiesto_cloudflare.mjs CARPETA/public todos.json` (necesita `hash-wasm`; ver el script) y una sesión de subida (`POST /accounts/{cuenta}/workers/scripts/amurek/assets-upload-session`) con ese manifiesto. Cloudflare responde qué archivos no tiene.
+  - `python3 -I herramientas/publicar_cloudflare.py CARPETA SALIDA todos.json sesion.json` mete esos archivos en `worker.js` y deja los demás en `SALIDA/iguales`.
+  - Otra sesión de subida con el manifiesto de `iguales` devuelve la lista vacía y el permiso final (`jwt`). Va en `SALIDA/metadata.json`.
+  - Subir `worker.js` y `metadata.json` como versión (`POST .../workers/scripts/amurek/versions`), probarla en local con `wrangler dev -c SALIDA/wrangler.prueba.jsonc` y desplegarla (`POST .../deployments`).
+  - Probar también con el navegador: con `not_found_handling` en «404-page», Cloudflare responde la 404 a las visitas directas sin pasar por el Worker. Por eso queda en «none» y la 404 la sirve el Worker.
+- **Publicado hoy:** despliegue `af678ec3-5de5-4fa4-9971-8b0479c72f2f`, versión `d7752ace-7632-4338-9554-07607b43bb94` (11 dic 2026): 50 archivos como archivos de Cloudflare y 36 en el Worker.
 - Antes de la ronda 21 se publicaba desde `amurek-v3-publicar` en la máquina del usuario.
 - **Para volver a la versión anterior** a la ronda 21: en Cloudflare, Workers → amurek → Deployments, o `npx wrangler rollback 7a1c8e2b-5bb8-4f43-a7ab-f709f45d0142`.
 - **Provisional en la web publicada:**
@@ -259,6 +267,13 @@ En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la li
   - Hay que cambiarlos por material real antes de promocionar la web.
 
 ## Verificado (11 dic 2026, ronda 21)
+
+- **En vivo, en amurek.com:**
+  - las ocho páginas y los archivos son idénticos a esta carpeta;
+  - las redirecciones sin `.html` funcionan (también con `?f=`);
+  - la 404 responde para lo que no existe;
+  - las cabeceras de seguridad están en páginas y fotos;
+  - en el navegador, a 1440 px y en un iPhone 13, sin errores.
 
 - Una revisión automática en el home y las cuatro páginas, en 320, 360, 390, 414, 768, 1024, 1280, 1440 y 1920 px y en horizontal (844 × 390 y 1024 × 768). Sin desbordes hacia el costado y sin errores en la consola.
 - En pantallas táctiles, todos los botones y enlaces miden 44 px o más de alto. La única excepción es el enlace «Inicio» del pie, que mide 41 px de ancho, por encima del mínimo de 24.

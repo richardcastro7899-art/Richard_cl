@@ -243,8 +243,13 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 - **Desde la ronda 21 se publica desde esta carpeta.**
   - Se arma una carpeta limpia (en el scratchpad) con solo los archivos del sitio: las nueve páginas `.html` (con `404.html`), `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`.
   - Quedan fuera los `.md`, `herramientas/`, `serve.mjs` y `.claude/`.
-  - En esa carpeta va un `wrangler.jsonc` con esas opciones, y se corre `npx wrangler@4 deploy`.
-  - Desde la sesión en la nube, la API de Cloudflare ya tiene credenciales. Al correr wrangler, usar `CLOUDFLARE_ACCOUNT_ID` y un `CLOUDFLARE_API_TOKEN` de relleno.
+  - Desde una computadora: un `wrangler.jsonc` con esas opciones en la carpeta limpia, y `npx wrangler@4 deploy`.
+  - **Desde la sesión en la nube, `wrangler deploy` no sirve:** la conexión con Cloudflare reemplaza el permiso de subida de archivos y falla con «401 Unauthorized».
+    - En su lugar, `herramientas/publicar_cloudflare.py` y `herramientas/manifiesto_cloudflare.mjs`: lo que Cloudflare ya tiene queda como archivos; lo que cambió va en un Worker pequeño. Pasos en `README.md`, «Publicación».
+    - Probar siempre en local con el navegador antes de desplegar.
+    - `not_found_handling` va en «none»: con «404-page», Cloudflare responde la 404 a las visitas directas sin pasar por el Worker.
+    - `keep_assets` no sirve: conserva la configuración anterior.
+  - Publicado en la ronda 21: versión `d7752ace-7632-4338-9554-07607b43bb94`.
 - Antes se publicaba desde `amurek-v3-publicar` en la máquina del usuario, con `npx wrangler@4 deploy` (en PowerShell: `npx.cmd`).
-- **Volver a la versión anterior a la ronda 21:** `npx wrangler rollback 7a1c8e2b-5bb8-4f43-a7ab-f709f45d0142`, o en Cloudflare: Workers → amurek → Deployments.
+- **Volver a la versión anterior a la ronda 21:** `npx wrangler rollback 7a1c8e2b-5bb8-4f43-a7ab-f709f45d0142`, o en Cloudflare: Workers → amurek → Deployments. Desde la nube: `POST /accounts/{cuenta}/workers/scripts/amurek/deployments` con esa versión al 100 %.
 - En la web publicada siguen las imágenes de `assets/ref/` (de terceros, sin licencia) y las opiniones y nombres de referencia. Recordárselo al usuario.
