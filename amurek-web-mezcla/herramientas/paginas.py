@@ -18,7 +18,7 @@ def entre(a, b, s=idx):
 head = entre('<!doctype html>', '</head>')
 head = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', head, flags=re.S)
 head = head.replace('if("inicio"==="inicio")d.classList.add("nav-morph")', '')
-head = re.sub(r'(<link rel="stylesheet" href="assets/mezcla/mezcla.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="assets/paginas/paginas.css?v=3">', head)
+head = re.sub(r'(<link rel="stylesheet" href="assets/mezcla/mezcla.css\?v=\d+">)', r'\1\n<link rel="stylesheet" href="assets/paginas/paginas.css?v=6">', head)
 assert 'paginas.css' in head and 'ld+json' not in head and 'nav-morph' not in head
 defs = entre('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>', '</defs></svg>')
 duo = entre('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ad-duo"', '<a class="skip" href="#main">Saltar al contenido</a>')
@@ -34,8 +34,8 @@ def pagina(slug, titulo, desc, cuerpo):
         h = re.sub(rf'(<meta (?:property|name)="{k}" content=")[^"]*', lambda m: m.group(1) + titulo, h)
     for k in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
         h = re.sub(rf'(<meta {k} content=")[^"]*', lambda m: m.group(1) + desc, h)
-    h = h.replace('<meta property="og:url" content="https://amurek.com/">', f'<meta property="og:url" content="https://amurek.com/{slug}.html">')
-    h = h.replace('<link rel="canonical" href="https://amurek.com/">', f'<link rel="canonical" href="https://amurek.com/{slug}.html">')
+    h = h.replace('<meta property="og:url" content="https://amurek.com/">', f'<meta property="og:url" content="https://amurek.com/{slug}">')
+    h = h.replace('<link rel="canonical" href="https://amurek.com/">', f'<link rel="canonical" href="https://amurek.com/{slug}">')
     n = nav.replace(' aria-current="page"', '').replace(f'href="{slug}.html">', f'href="{slug}.html" aria-current="page">', 1)
     m = menu.replace(f'href="{slug}.html" data-page-link', f'href="{slug}.html" aria-current="page" data-page-link')
     out = (h + f'\n<body data-page="{slug}">\n' + defs + '\n' + duo + '\n' + n + '\n' + m + '\n' + cuerpo.strip() + '\n' + pie +

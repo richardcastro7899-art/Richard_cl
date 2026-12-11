@@ -1,9 +1,9 @@
-# Amurek · web «Mezcla» (ronda 20, 11 dic 2026)
+# Amurek · web «Mezcla» (ronda 21, 11 dic 2026)
 
 La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`): el **home** y, desde la ronda 18, las páginas **Servicios, Proyectos, Nosotros y Contacto**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
 Es un núcleo de luz con cientos de hilos finos y ondulados, puntas de luz y sinapsis que parpadean en los bordes, todo respirando,
-recoloreado al menta de la marca. La idea: conectar ideas, conexiones neuronales, lo neurodivergente. No se ha publicado nada.
+recoloreado al menta de la marca. La idea: conectar ideas, conexiones neuronales, lo neurodivergente. **Publicada en amurek.com desde la ronda 21** (ver «Publicación»).
 
 ## Cómo verla
 
@@ -11,8 +11,32 @@ Siempre en el mismo puerto: **<http://localhost:5320/>** (en la app, configuraci
 a mano: `node serve.mjs 5320`). Sin pantalla de carga. La entrada sale una vez por sesión; para volver a verla, borrar
 `sessionStorage` (o abrir con `?intro`). Para saltarla al probar: `sessionStorage.setItem('amurek-portal','1')`.
 Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad/antes-ronda7/`, ronda 7 en `scratchpad/antes-ronda8/`.
-La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`; la de la ronda 18, en el commit `f3ed038`.
+La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`; la de la ronda 18, en el commit `f3ed038`; la de la ronda 19, en el commit `079f45e`; la de la ronda 20, en el commit `9aaf150`.
 Para elegir otra respuesta en la entrada, borrar también `amurek-idea` de `sessionStorage`.
+
+## Ronda 21: el responsive, el detalle técnico de diseño y la publicación
+
+Investigación, revisión, cambios y fuentes en `INVESTIGACION-ronda21.md`. Copia de la ronda 20: commit `9aaf150`.
+
+- **Revisión en todos los anchos** (320, 360, 390, 414, 768, 1024, 1280, 1440 y 1920 px, y el teléfono y la tableta en horizontal, como pantalla táctil). No había desbordes hacia el costado ni errores; los cambios son de detalle. Todos están al final de `mezcla.css` y `paginas.css`, en el bloque «RONDA 21».
+- **Zonas táctiles de 44 px** en pantallas táctiles: enlaces con flecha, menú, logo, botones, pie, redes, filtros, índice, objetivos, datos de contacto y «Configurar» del aviso de cookies. En escritorio no cambia nada de lo que se ve.
+- **Ninguna letra bajo 12 px:** la etiqueta del menú, el cargo de los retratos, el autor de las opiniones, las notas de los planes, las etapas del Proceso, «Saltar intro» y lo que incluye cada proyecto.
+- **Tableta:**
+  - Los proyectos del home, en dos columnas.
+  - El filtro de Proyectos, en una fila que se desliza.
+  - El pie, en dos por dos entre 901 y 1279 px; ya no parte el correo.
+- **Teléfono:**
+  - La frase de la portada de Nosotros, abajo y fuera de las líneas animadas.
+  - Preguntas sin el margen derecho que dejaba líneas cortas.
+  - Opiniones un poco más anchas.
+  - De 320 a 380 px, el título grande de las páginas y los datos de Contacto caben dentro del margen.
+- **Teléfono en horizontal:**
+  - El título del video ya no se corta.
+  - El Proceso va en dos columnas (texto y relieve lado a lado).
+  - Los retratos del equipo caben en la pantalla.
+- **Capas de pantalla completa** (visor, reproductor, galería) con `dvh`, que sigue a la barra del navegador.
+- **Buscadores:** la dirección oficial de las páginas internas, sin `.html` (`herramientas/paginas.py`), y el mapa del sitio con la fecha nueva.
+- **Publicada en amurek.com** (pedido expreso del usuario). Ver «Publicación».
 
 ## Ronda 20: el equipo con luz y protagonismo, y la entrada que sale con un destello
 
@@ -214,11 +238,39 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 ## Archivos
 
-`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=9` (WebGL: visor de proyectos, cortina de luz y, desde la ronda 19, el revelado en trama), `revelado.js?v=1` (ronda 19, WebGL: el revelado en todas las fotos con filtro), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=27` (la entrada: saludo, pregunta y, desde la ronda 20, el destello que abre la web), `luz.js?v=1` (ronda 20: la luz menta de los retratos del equipo), `mezcla.js?v=47` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, equipo, entradas), `mezcla.css?v=50`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
+`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=9` (WebGL: visor de proyectos, cortina de luz y, desde la ronda 19, el revelado en trama), `revelado.js?v=1` (ronda 19, WebGL: el revelado en todas las fotos con filtro), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=27` (la entrada: saludo, pregunta y, desde la ronda 20, el destello que abre la web), `luz.js?v=1` (ronda 20: la luz menta de los retratos del equipo), `mezcla.js?v=47` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, equipo, entradas), `mezcla.css?v=53`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
 `haz.js` y `hebras.js` (desde la ronda 8).
 En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`. `assets/ad/ad.css?v=48` y `styles.css?v=ad48` (el aviso de cookies abajo a la izquierda).
 
-`assets/paginas/` (ronda 18): `paginas.js?v=3` (lo común, el revelado, la luz del equipo, el cierre y la lógica de cada página), `paginas.css?v=3`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Las páginas las arma `herramientas/paginas.py`.
+`assets/paginas/` (ronda 18): `paginas.js?v=3` (lo común, el revelado, la luz del equipo, el cierre y la lógica de cada página), `paginas.css?v=6`, `glifos.js` (Servicios), `corriente.js` (Nosotros) y `voz.js` (Contacto). El revelado de Proyectos pasó a `assets/mezcla/revelado.js` en la ronda 19. Las páginas las arma `herramientas/paginas.py`.
+
+## Publicación
+
+- amurek.com es un Worker de Cloudflare llamado «amurek» que solo sirve archivos. Opciones: direcciones sin `.html` (`auto-trailing-slash`), la página `404.html` para lo que no existe y `compatibility_date` `2026-11-01`.
+- Desde la ronda 21 se publica **desde esta carpeta**:
+  - Se arma una carpeta limpia con solo los archivos del sitio: las nueve páginas (`index`, `servicios`, `proyectos`, `nosotros`, `contacto`, `privacidad`, `terminos`, `cookies` y `404`), `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`.
+  - Quedan fuera los `.md`, `herramientas/`, `serve.mjs` y `.claude/`.
+  - En esa carpeta va un `wrangler.jsonc` con esas opciones, y se corre `npx wrangler@4 deploy`.
+- Antes de la ronda 21 se publicaba desde `amurek-v3-publicar` en la máquina del usuario.
+- **Para volver a la versión anterior** a la ronda 21: en Cloudflare, Workers → amurek → Deployments, o `npx wrangler rollback 7a1c8e2b-5bb8-4f43-a7ab-f709f45d0142`.
+- **Provisional en la web publicada:**
+  - Las imágenes de `assets/ref/` son de terceros, sin licencia.
+  - Las opiniones de clientes y tres nombres del equipo son de referencia.
+  - Hay que cambiarlos por material real antes de promocionar la web.
+
+## Verificado (11 dic 2026, ronda 21)
+
+- Una revisión automática en el home y las cuatro páginas, en 320, 360, 390, 414, 768, 1024, 1280, 1440 y 1920 px y en horizontal (844 × 390 y 1024 × 768). Sin desbordes hacia el costado y sin errores en la consola.
+- En pantallas táctiles, todos los botones y enlaces miden 44 px o más de alto. La única excepción es el enlace «Inicio» del pie, que mide 41 px de ancho, por encima del mínimo de 24.
+- Ninguna letra bajo 12 px. Los campos del formulario, de 16 px o más.
+- En capturas:
+  - Escritorio 1440: el elenco, los proyectos y el pie.
+  - 1024: el pie en dos por dos.
+  - 768: los proyectos en dos columnas.
+  - 390: Nosotros, con el aviso de cookies.
+  - 320: Proyectos y Contacto.
+  - En horizontal: el video, el equipo y el Proceso.
+- `?still` sin errores.
 
 ## Verificado (11 dic 2026, ronda 20)
 

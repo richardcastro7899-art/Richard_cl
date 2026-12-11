@@ -419,3 +419,30 @@ html.ad #cta.pg-cierre .cta3__act .mz-lnk:focus-visible { outline: 2px solid var
 /* movimiento reducido o ?still: todo visible y quieto */
 @media (prefers-reduced-motion: reduce) { .pg-s::before, .pg-op i::after, .pg-s__pasos::after { transition: none; } .pg-cinta__v { animation: none; } }
 .pg-quieto .pg-cinta__v { animation: none; }
+
+/* =========================================================
+   RONDA 21 · responsive y detalle técnico (las reglas comunes están al final de mezcla.css)
+   ========================================================= */
+.pg-c__inc { font-size: .78rem; }
+/* Nosotros: en el teléfono la frase bajo el nudo iba encima de las líneas que llegan; pasa a la esquina de abajo, en claro */
+@media (max-width: 760px) {
+  .pg-nos__pie { left: var(--edge, 24px); right: var(--edge, 24px); top: auto; bottom: clamp(28px, 5svh, 48px); translate: none; margin: 0; white-space: normal; }
+}
+/* Proyectos en la tableta vertical: filtros en una sola línea que se desliza, como en el teléfono, con la vista al lado */
+@media (min-width: 701px) and (max-width: 900px) {
+  .pg-pro__bar { flex-wrap: nowrap; }
+  .pg-pro__fil { flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+  .pg-pro__fil::-webkit-scrollbar { display: none; }
+  .pg-pro__fil button, .pg-pro__vis { flex: none; }
+}
+/* zonas táctiles de 44 px en pantallas táctiles */
+@media (pointer: coarse) {
+  :is(.pg-pro__fil, .pg-pro__vis) button, .pg-svc__idx a, .pg-ob__s a { min-height: 44px; }
+  .pg-cap__c h3 a, .pg-con__dat a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .pg-cn a { padding-block: 9px; margin-block: -5px -9px; }
+}
+/* teléfonos de 320 a 380 px: el título grande y los datos de contacto caben dentro del margen */
+@media (max-width: 380px) {
+  html.ad .pg .pg-h { font-size: min(3rem, 13.4vw); }
+  .pg-con__dat li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; }
+}

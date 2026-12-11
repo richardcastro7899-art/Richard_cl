@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja el **home** (`index.html`) y, desde la ronda 18, **Servicios, Proyectos, Nosotros y Contacto** (`servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html`). Las páginas legales son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 20 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 21 entregada el 11 dic 2026** (responsive y detalle técnico) y **publicada en amurek.com** a pedido del usuario. Hay también una vista privada en un artifact de claude.ai.
 
 ## Cómo verla
 
@@ -21,7 +21,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 - Prefiere **entregas rápidas y luego correcciones**, no repasos largos antes de mostrar.
 - Siempre verificar en el navegador (escritorio 1440×900 y teléfono) antes de entregar, y explicar qué cambió en cada sección.
 - Cuando pide un concepto nuevo, quiere que se **investigue con referencias visuales** y se implemente con **WebGL y animación 2D**. Citar las fuentes.
-- **No publicar** (ni Cloudflare ni nada) sin que lo pida explícitamente.
+- **No publicar** (ni Cloudflare ni nada) sin que lo pida explícitamente. En la ronda 21 lo pidió para esa ronda; cada nueva publicación necesita su pedido.
 - Antes de cada ronda, guardar una copia de `index.html`, `assets/mezcla/` y `assets/ad/ad.js` (aquí basta con un commit).
 
 ## Reglas de diseño
@@ -201,6 +201,18 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Entrada, «el destello»:** los puntos vuelan hacia la cámara, la luz de la chispa crece hasta el blanco (halo menta) y se deshace en la trama mientras aparece la portada. Reemplaza «la chispa se vuelve línea» de la ronda 19.
   - Investigación y fuentes en `INVESTIGACION-ronda20.md`. Copia de la ronda 19: commit `079f45e`.
 
+- **Ronda 21** (pedido: investigar cómo se hace un buen responsive y cómo lo hacen otras agencias, corregir espaciado, tipografía, color y lo técnico en escritorio y teléfono, y publicar en amurek.com):
+  - Revisión automática en nueve anchos (320 a 1920) y en horizontal, como pantalla táctil. No había desbordes; se corrigieron detalles.
+  - **Zonas táctiles de 44 px** en pantallas táctiles (en escritorio no cambia lo que se ve).
+  - **Ninguna letra bajo 12 px.**
+  - **Tableta:** proyectos del home en dos columnas, filtro de Proyectos en una fila y pie en dos por dos.
+  - **Teléfono:** la frase de Nosotros fuera de las líneas, Preguntas sin margen derecho y los títulos de las páginas dentro del margen a 320 px.
+  - **Teléfono en horizontal:** el título del video, el Proceso en dos columnas y el equipo que cabe en la pantalla.
+  - Visor y reproductor con `dvh`.
+  - Todo está en el bloque «RONDA 21» al final de `mezcla.css` y `paginas.css`.
+  - **Publicada en amurek.com.**
+  - Investigación, agencias (nk.studio, locomotive.ca, koto.studio) y fuentes en `INVESTIGACION-ronda21.md`. Copia de la ronda 20: commit `9aaf150`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -227,6 +239,12 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 ## Publicación (solo si el usuario lo pide)
 
-- amurek.com es un Cloudflare Worker llamado «amurek», con assets.
-- Se publica desde la carpeta `amurek-v3-publicar` de la máquina del usuario, con `npx wrangler@4 deploy` (en PowerShell: `npx.cmd`).
-- Esta carpeta todavía no es la publicada.
+- amurek.com es un Cloudflare Worker llamado «amurek», con assets: `html_handling` `auto-trailing-slash`, `not_found_handling` `404-page`, `compatibility_date` `2026-11-01`, sin bindings.
+- **Desde la ronda 21 se publica desde esta carpeta.**
+  - Se arma una carpeta limpia (en el scratchpad) con solo los archivos del sitio: las nueve páginas `.html` (con `404.html`), `main.js`, `styles.css`, `assets/`, `_headers`, `robots.txt` y `sitemap.xml`.
+  - Quedan fuera los `.md`, `herramientas/`, `serve.mjs` y `.claude/`.
+  - En esa carpeta va un `wrangler.jsonc` con esas opciones, y se corre `npx wrangler@4 deploy`.
+  - Desde la sesión en la nube, la API de Cloudflare ya tiene credenciales. Al correr wrangler, usar `CLOUDFLARE_ACCOUNT_ID` y un `CLOUDFLARE_API_TOKEN` de relleno.
+- Antes se publicaba desde `amurek-v3-publicar` en la máquina del usuario, con `npx wrangler@4 deploy` (en PowerShell: `npx.cmd`).
+- **Volver a la versión anterior a la ronda 21:** `npx wrangler rollback 7a1c8e2b-5bb8-4f43-a7ab-f709f45d0142`, o en Cloudflare: Workers → amurek → Deployments.
+- En la web publicada siguen las imágenes de `assets/ref/` (de terceros, sin licencia) y las opiniones y nombres de referencia. Recordárselo al usuario.

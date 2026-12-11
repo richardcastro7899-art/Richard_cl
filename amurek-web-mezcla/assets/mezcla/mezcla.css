@@ -531,3 +531,68 @@ html.ad #faq .faq3__card .mz-lnk { --mz-l: var(--mz-profunda); color: var(--mz-t
 
 /* ronda 18 · el visor de proyectos no muestra «1 / 4»: en esta web no se numera nada; se pasa con las flechas */
 #viewerCount { display: none; }
+
+/* =========================================================
+   RONDA 21 · responsive y detalle técnico (ver INVESTIGACION-ronda21.md)
+   Criterios: zonas táctiles de 44 px en pantallas táctiles (WCAG 2.5.5 / Apple; mínimo AA 24 px), ningún texto bajo 12 px,
+   campos de formulario de 16 px o más (el iPhone no hace zoom), alturas con svh, márgenes seguros del iPhone,
+   y cada ancho con su maqueta: teléfono, tableta vertical, tableta horizontal y escritorio.
+   ========================================================= */
+/* textos que quedaban bajo 12 px */
+html.ad .nav__tag { font-size: .76rem; }
+.mz-pe__rol { font-size: .75rem; }
+html.ad #testimonios .tsm__by span, .mz-pl__i { font-size: .76rem; }
+.mz-proc__rot { font-size: .76rem; }
+.mz-in__saltar { font-size: .78rem; }
+@media (max-width: 880px) { .mz-proc__marcas { font-size: .8rem; gap: 12px; } }
+/* preguntas: en el teléfono la respuesta usa todo el ancho (el signo + está en la pregunta, no en la respuesta) */
+@media (max-width: 700px) { html.ad #faq .qa3 p { padding-right: 0; } }
+/* opiniones: en el teléfono la tarjeta casi a todo el ancho, para que la cita no quede en una columna angosta */
+@media (max-width: 560px) { html.ad .tsm__c { width: 86vw; } }
+
+/* pie: entre la tableta horizontal y el portátil, las cuatro columnas de enlaces pasan a dos por dos
+   (antes el correo se partía en «hola@amurek. / com») */
+@media (min-width: 901px) and (max-width: 1279px) { .foot7__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; } }
+
+/* proyectos del home en la tableta vertical: dos columnas en vez de una imagen gigante por pantalla */
+@media (min-width: 600px) and (max-width: 900px) {
+  .mz-idx__l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 32px); }
+  .mz-idx__t { font-size: clamp(2.1rem, 5.6vw, 2.8rem); }
+}
+
+/* zonas táctiles: solo en pantallas táctiles, sin cambiar el dibujo (el área crece hacia afuera, invisible) */
+@media (pointer: coarse) {
+  .mz-lnk { position: relative; }
+  .mz-lnk::before { content: ""; position: absolute; inset: -12px 0; }
+  html.ad .nav__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  html.ad .nav__menu { flex: none; width: 44px; height: 44px; margin-right: -4px; }
+  html.ad .nav__logo { min-height: 44px; align-items: center; padding-block: 0; }
+  html.ad .foot7__cols a, html.ad .foot7__btn { padding-block: 9px; margin-block: -9px; }
+  html.ad .foot7__soc a { width: 44px; height: 44px; }
+  html.ad .foot7 .foot7__soc:not([hidden]) { gap: .5rem; }
+  html.ad .btn, html.ad .stickycta { min-height: 44px; }
+  html.ad .ck__cfg { min-height: 44px; padding-inline: .5rem; }
+  .mz-in__saltar { padding: 14px 4px; }
+  .mz-in__otro { min-height: 44px; }
+  .mz-reel__play { min-height: 44px; }
+}
+/* el visor y los reproductores a pantalla completa: en el iPhone 100vh queda bajo la barra del navegador; dvh sigue la
+   altura visible en cada momento (web.dev, «The large, small, and dynamic viewport units») */
+@supports (height: 100dvh) {
+  .player, .lightbox, .viewer { height: 100dvh; }
+  .viewer__stage img, .viewer__stage video { max-height: calc(100dvh - 200px); }
+}
+/* teléfono en horizontal (pantalla baja): nada más alto que la pantalla */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .mz-reel__fija { min-height: 0; }
+  /* el Proceso vuelve a dos columnas, como en el escritorio: texto a la izquierda, el relieve fijo a la derecha */
+  .mz-proc__cuerpo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; }
+  .mz-proc__escena { order: 0; top: var(--navh, 58px); height: calc(100svh - var(--navh, 58px)); min-height: 0; margin-inline: 0; background: none; box-shadow: none; }
+  .mz-proc__cv { top: 6px; height: calc(100% - 46px); border-radius: var(--mz-r); }
+  .mz-proc__marcas { bottom: 8px; }
+  .mz-proc__pasos { padding-bottom: 30svh; }
+  .mz-proc__pasos > li { min-height: 78svh; }
+  .mz-proc__pasos h3 { font-size: clamp(1.8rem, 4.2vw, 2.4rem); }
+  /* el equipo: cada retrato cabe entero en la pantalla */
+  .mz-eq__elenco > li { flex-basis: min(42vw, calc((100svh - var(--navh, 58px) - 24px) * .75)); }
+}
