@@ -1,4 +1,4 @@
-# Amurek · web «Mezcla» (ronda 16, 10 dic 2026)
+# Amurek · web «Mezcla» (ronda 17, 11 dic 2026)
 
 La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`), solo en el **home**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
@@ -13,6 +13,39 @@ a mano: `node serve.mjs 5320`). Sin pantalla de carga. La entrada sale una vez p
 Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad/antes-ronda7/`, ronda 7 en `scratchpad/antes-ronda8/`.
 La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`.
 Para elegir otra respuesta en la entrada, borrar también `amurek-idea` de `sessionStorage`.
+
+## Ronda 17: revisión completa (tipografía, textos, botones y pausa)
+
+Investigación, diagnóstico y fuentes en `INVESTIGACION-ronda17.md`. Copia de la ronda 16: commit `0327cd2`.
+
+- **Tipografía:**
+  - Los títulos usan **Inter Display**: la misma Inter, en la versión que su autor dibujó para tamaños grandes. El archivo es `assets/fonts/interdisplay-600-latin.woff2` (22 KB, licencia OFL).
+  - Un espaciado por tamaño:
+
+    | Títulos | Espaciado |
+    |---|---|
+    | La mayoría | −0,03 em |
+    | Los más grandes | −0,035 em |
+    | Servicios y menú | −0,02 em |
+    | Reels | −0,015 em |
+
+  - El texto corrido sigue en Inter y las etiquetas en Roboto Mono.
+- **Botones:** lleno solo para cotizar o escribir. «Ver proyectos», «Ver proyecto», «Ver todos los proyectos», «Conoce al equipo» y «Escríbenos» (en Preguntas) son texto subrayado con flecha.
+- **Textos:**
+  - La portada dice para quién es: emprendimientos, pymes y marcas en crecimiento.
+  - Se quitaron repeticiones: «para que tu marca crezca» y las etapas del proceso en la portada.
+  - Títulos nuevos: Proyectos («Ideas que ya tomaron forma.»), Equipo («Las personas detrás de tu proyecto.»), Preguntas («Lo que suelen preguntarnos.») y Cierre («Empecemos tu proyecto.»).
+  - El formulario del pie dice lo que hace.
+- **Pausa:** «Pausar animaciones» en el pie (WCAG 2.2.2).
+  - Deja la página quieta (el modo `?still`), se recuerda en el navegador (`localStorage` `amurek-quieto`) y vuelve al mismo punto.
+  - Dice «Reanudar animaciones» para volver.
+- **Claros detrás del texto:**
+  - El humo de la portada baja detrás del párrafo y los botones.
+  - El mapa de Servicios se aparta del encabezado y del texto de cada servicio.
+- **Pendiente antes de publicar:**
+  - Opiniones reales en Clientes, o quitar la sección.
+  - Los nombres del equipo.
+  - Confirmar las cifras.
 
 ## Ronda 16: la entrada habla con el visitante, puntos limpios y la ola del cierre
 
@@ -100,9 +133,22 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 ## Archivos
 
-`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=1` (WebGL: el humo de puntos de la portada), `visor.js?v=7` (WebGL: visor de proyectos, cortina de luz), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=2` (WebGL: el relieve del proceso), `fondos.js?v=16` (WebGL: **el mapa de actividad** del video y servicios, y la trama del cierre), `inmersion.js?v=24` (la entrada: saludo y pregunta), `mezcla.js?v=43` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=44`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
+`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=7` (WebGL: visor de proyectos, cortina de luz), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=2` (WebGL: el relieve del proceso), `fondos.js?v=17` (WebGL: **el mapa de actividad** del video y servicios, y la trama del cierre), `inmersion.js?v=24` (la entrada: saludo y pregunta), `mezcla.js?v=44` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=45`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
 `haz.js` y `hebras.js` (desde la ronda 8).
 En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`.
+
+## Verificado (11 dic 2026, ronda 17)
+
+- **Escritorio (1440×900) y teléfono (iPhone 13):**
+  - Todo el home de arriba abajo.
+  - La entrada con Inter Display (también la palabra de puntos).
+  - El claro del humo en la portada del teléfono y el del mapa de Servicios.
+- **El botón «Pausar animaciones»:**
+  - Recarga quieta en el mismo punto y dice «Reanudar animaciones».
+  - Al volver a entrar sigue quieta.
+  - «Reanudar animaciones» lo devuelve todo.
+- **`?still`.**
+- **Resultado:** sin desborde horizontal y sin errores en consola.
 
 ## Verificado (10 dic 2026, ronda 16)
 

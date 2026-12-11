@@ -28,6 +28,17 @@ float curvas(float f, float gr, float N, float g){
 const FS_ACTIVIDAD = RUIDO + TRAMA + TERRENO + PULSO + CURVAS + M + `
 uniform vec4 uF;
 uniform float uG;
+uniform vec4 uTx[6];
+/* ronda 17: claros detrás de los textos (el título y cada servicio), para que las curvas no pasen por debajo de las letras */
+float claro(vec2 c){
+  float m = 1e4;
+  for (int i = 0; i < 6; i++) {
+    vec4 r = uTx[i]; if (r.z <= r.x) continue;
+    vec2 d = abs(c - (r.xy + r.zw) * .5) - (r.zw - r.xy) * .5;
+    m = min(m, length(max(d, 0.)) + min(max(d.x, d.y), 0.));
+  }
+  return mix(.16, 1., smoothstep(-6., 34., m));
+}
 float campo(vec2 q){
   float f = terreno(q) * 1.15;
   vec2 d = (q - uF.xy) / vec2(380., 240.);
@@ -42,7 +53,7 @@ void main(){
   vec2 d = (c - uF.xy) / vec2(420., 260.);
   float cerca = exp(-dot(d, d)) * uF.z, pu = pulso(c);
   float bordes = smoothstep(0., 140., c.y) * smoothstep(0., 140., uRes.y - c.y);
-  float k = l * bordes * nacido(c);
+  float k = l * bordes * nacido(c) * claro(c);
   float a = punto(p, c, uG * (.12 + .16 * cerca + .14 * pu) * k) * (.3 + .45 * cerca + .45 * pu);
   vec3 col = mix(G, M, clamp(smoothstep(.05, .6, cerca) + pu * 1.2, 0., 1.));
   gl_FragColor = vec4(col * a, a);
@@ -50,6 +61,7 @@ void main(){
 
 export function actividad(cv, { quieto = false } = {}) {
   const st = { x: -1, y: 0, z: 0, ox: 0, oy: 0, oz: 0 };
+  const tx = new Float32Array(24);
   const pu = firma({ quieto });
   const api = capa(cv, FS_ACTIVIDAD, {
     quieto, dprMax: 1.25,
@@ -59,9 +71,12 @@ export function actividad(cv, { quieto = false } = {}) {
       st.x += (st.ox - st.x) * k; st.y += (st.oy - st.y) * k; st.z += (st.oz - st.z) * Math.min(1, quieto ? 1 : dt * 1.5);
       pu.origen(st.x, st.y); pu.paso(dt);
       g.gl.uniform4f(g.U('uF'), st.x, st.y, st.z, 0); g.f1('uG', paso(g.W)); pu.unif(g.gl, g.U);
+      g.gl.uniform4fv(g.U('uTx'), tx);
     },
   });
   return {
+    /* rectángulos de texto [x0, y0, x1, y1] en px del lienzo (hasta 6) */
+    textos(rs) { tx.fill(0); rs.slice(0, 6).forEach((r, i) => tx.set(r, i * 4)); if (quieto) api.pintar(); },
     foco(x, y, z) { st.ox = x; st.oy = y; st.oz = z; if (quieto) api.pintar(); },
     nacio: pu.nacio,
     nacer(x, y) { pu.nacer(x, y); if (quieto) api.pintar(); },

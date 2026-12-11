@@ -23,9 +23,9 @@
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
 import { visor } from './visor.js?v=7';
-import { actividad, video, cierreTrama } from './fondos.js?v=16';
+import { actividad, video, cierreTrama } from './fondos.js?v=17';
 import { relieve } from './relieve.js?v=2';
-import { humo } from './humo.js?v=1';
+import { humo } from './humo.js?v=2';
 import { paso } from './gl.js?v=3';
 
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -186,6 +186,11 @@ function portada() {
   };
   let h = null;
   try { h = humo(cv, { quieto, origen: punto }); panel.classList.add('con-humo'); } catch (e) { console.error(e); cv.remove(); return; }
+  /* ronda 17: claro detrás del párrafo y los botones (en el teléfono el humo pasaba por debajo del texto) */
+  const txt = $('.hero4__bot', panel);
+  const medirClaro = () => { if (!txt) return; const r = cv.getBoundingClientRect(), t = txt.getBoundingClientRect(); h.claro(t.left - r.left, t.top - r.top, t.right - r.left, t.bottom - r.top); };
+  medirClaro(); addEventListener('resize', medirClaro, { passive: true }); addEventListener('load', medirClaro, { once: true });
+  if (document.fonts) document.fonts.ready.then(medirClaro);
   if (document.documentElement.classList.contains('adp-on')) {
     addEventListener('amurek:entra', (e) => { const r = cv.getBoundingClientRect(); h.nacer(e.detail.x - r.left, e.detail.y - r.top); }, { once: true });
   } else setTimeout(() => h.nacer(), quieto ? 0 : 450);
@@ -347,13 +352,22 @@ function servicios() {
   let mapa = null;
   if (cv) { try { mapa = actividad(cv, { quieto }); S.classList.add('con-gl'); } catch (e) { console.error(e); cv.remove(); } }
   if (!mapa) return;
+  /* ronda 17: claros detrás del encabezado y del texto de cada servicio */
+  const caja = (els) => { const r = cv.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    els.filter(Boolean).forEach((e) => { const b = e.getBoundingClientRect(); if (!b.width) return; x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom); });
+    return x1 > x0 ? [x0 - r.left, y0 - r.top, x1 - r.left, y1 - r.top] : [0, 0, 0, 0]; };
+  const claros = () => mapa.textos([caja([$('.mz-cab h2', S), $('.mz-cab__p', S)]), ...its.map((it) => caja([$('.mz-svc__tx', it), $('.mz-svc__tags', it), $('.mz-svc__act', it)]))]);
+  claros(); addEventListener('resize', claros, { passive: true }); addEventListener('load', claros, { once: true });
+  if (document.fonts) document.fonts.ready.then(claros);
   let mx = -1, my = -1, ultimo = -2, cuando = 0;
   const tit = $('h2 .ad-dot', S) || $('h2', S);
   S.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
   S.addEventListener('pointerleave', () => { mx = -1; });
   let previa = false;
+  let ultClaro = 0;
   animar(S, (t) => {
     const sr = cv.getBoundingClientRect();
+    if (t - ultClaro > .5) { ultClaro = t; claros(); }
     /* ronda 16: si en la entrada eligió este servicio, la sección se abre en él */
     if (!previa) { previa = true; const k = parseInt(document.documentElement.dataset.idea, 10); if (!tacto && k >= 0 && encima < 0) activar(k); }
     /* ronda 15: el mapa nace desde el punto del título; cada vez que se elige otro servicio, sale un pulso de él */
@@ -490,4 +504,28 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);
+/* ---------------------------------------------------------
+   PAUSA · ronda 17 (WCAG 2.2.2): un botón en el pie detiene todo lo que se mueve solo (fondos WebGL, la palabra de la
+   portada, las cintas). Se recuerda en este navegador; la página se recarga quieta (el mismo modo que ?still) y vuelve
+   al mismo punto del scroll.
+   --------------------------------------------------------- */
+function pausa() {
+  const b = $('[data-mov]'); if (!b) return;
+  const parado = /[?&]still/.test(location.search);
+  b.textContent = parado ? 'Reanudar animaciones' : 'Pausar animaciones';
+  let y = null; try { y = sessionStorage.getItem('amurek-y'); sessionStorage.removeItem('amurek-y'); } catch {}
+  if (y !== null) addEventListener('load', () => setTimeout(() => {
+    const l = window.__ad && window.__ad.lenis; if (l) l.scrollTo(+y, { immediate: true, force: true }); else scrollTo(0, +y);
+  }, 120), { once: true });
+  b.addEventListener('click', () => {
+    try {
+      if (parado) localStorage.removeItem('amurek-quieto'); else localStorage.setItem('amurek-quieto', '1');
+      sessionStorage.setItem('amurek-portal', '1'); sessionStorage.setItem('amurek-y', String(Math.round(scrollY)));
+    } catch {}
+    const q = location.search.replace(/^\?/, '').split('&').filter((x) => x && x !== 'still' && x !== 'intro');
+    if (!parado) q.push('still');
+    location.replace(location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash);
+  });
+}
+
+[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas, pausa].forEach(seguro);

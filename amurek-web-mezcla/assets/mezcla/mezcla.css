@@ -202,8 +202,8 @@ html.ad #proyectos.mz-pro { position: relative; padding-block: var(--mz-pad); }
 .mz-idx__t { grid-area: t; font: 600 clamp(2.6rem, 5.4vw, 5.4rem)/.95 var(--f-display); letter-spacing: -.05em; color: rgba(10, 10, 10, .2); transition: color .7s var(--mz-sale); }
 .mz-idx__t::after { content: "."; color: transparent; transition: color .5s ease; }
 .mz-idx__d { grid-area: d; color: var(--ink-2, #4A4A48); opacity: .5; transition: opacity .5s ease; }
-.mz-idx__ver { grid-area: ver; align-self: center; display: inline-flex; align-items: center; gap: .55rem; padding: .7rem .95rem .7rem 1.1rem; border-radius: 5px; background: var(--mz-tinta); color: var(--mz-papel); font: 600 .86rem/1 var(--f-body); white-space: nowrap; opacity: 0; translate: -12px 0; transition: opacity .35s ease, translate .55s var(--mz-sale); }
-.mz-idx__ver::after { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--mz-menta); }
+.mz-idx__ver { grid-area: ver; align-self: center; display: inline-flex; align-items: center; gap: .5em; padding-bottom: 3px; background: linear-gradient(var(--mz-profunda), var(--mz-profunda)) 0 100% / 100% 1px no-repeat; color: var(--mz-tinta); font: 600 .92rem/1.2 var(--f-body); letter-spacing: -.01em; white-space: nowrap; opacity: 0; translate: -12px 0; transition: opacity .35s ease, translate .55s var(--mz-sale); }
+.mz-idx__ver::after { content: ""; width: .85em; height: .62em; background: currentColor; -webkit-mask: var(--mz-flecha) center / contain no-repeat; mask: var(--mz-flecha) center / contain no-repeat; }
 .mz-idx__it.is-on .mz-idx__t { color: var(--mz-tinta); }
 .mz-idx__it.is-on .mz-idx__t::after { color: var(--mz-profunda); }
 .mz-idx__it.is-on .mz-idx__d { opacity: 1; }
@@ -459,3 +459,33 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
    común. Con WebGL se quitan los resplandores difuminados de fondo: todo es de la misma textura. ---------- */
 html.ad #heroPanel .mz-humo { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; }
 html.ad #heroPanel.con-humo .hs__bg { display: none; }
+
+/* =========================================================
+   RONDA 17 · tipografía de títulos, botones y pausa
+   ========================================================= */
+/* Inter Display: la misma Inter, dibujada por su autor para tamaños grandes (más fina y apretada). Solo en títulos;
+   para pesos bajo 600 la familia cae en la Inter de siempre. */
+@font-face { font-family: "Inter Display"; src: url(../fonts/inter-latin.woff2) format("woff2"); font-weight: 100 590; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Display"; src: url(../fonts/interdisplay-600-latin.woff2) format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --f-titulo: "Inter Display", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mz-flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0 4.5h12M8 .5l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E"); }
+/* un solo espaciado para cada tamaño de título (antes había -0.036 y -0.04 en títulos iguales) */
+html.ad :is(.ht__r, .hero4__t, .statement__h, section h2, .ad-claim, #proceso h3, .mz-pl__t, #cifras b, .mz-in__h),
+html.ad :is(.ht__r, .hero4__t, .statement__h, section h2, .ad-claim, #proceso h3, .mz-pl__t, #cifras b, .mz-in__h) * { font-family: var(--f-titulo) !important; letter-spacing: -.03em !important; }
+html.ad :is(.mz-reel__t, .mz-idx__t), html.ad :is(.mz-reel__t, .mz-idx__t) * { font-family: var(--f-titulo) !important; letter-spacing: -.035em !important; }
+html.ad .mz-in__h, html.ad .mz-in__h * { letter-spacing: -.035em !important; }
+html.ad :is(.mz-svc__t, .menu__t) { font-family: var(--f-titulo) !important; letter-spacing: -.02em !important; }
+html.ad .mz-rl__t { font-family: var(--f-titulo) !important; letter-spacing: -.015em !important; }
+html.ad #cifras b { font-variant-numeric: tabular-nums; }
+
+/* botones: lleno solo para cotizar o escribir; ver y conocer son texto subrayado con flecha */
+html.ad .hero4__cta { align-items: center; column-gap: clamp(20px, 2.4vw, 32px); }
+.hero4__lnk { --mz-l: var(--mz-menta); color: var(--mz-papel); font-size: .95rem; }
+.mz-pan__mas .mz-lnk, .mz-eq .center .mz-lnk { --mz-l: var(--mz-profunda); font-size: 1rem; }
+html.ad #faq .faq3__card .mz-lnk { --mz-l: var(--mz-profunda); color: var(--mz-tinta); }
+.mz-idx__ver { color: var(--mz-tinta); }
+
+/* pausar las animaciones de toda la página (WCAG 2.2.2): se recuerda en este navegador */
+.foot7__mov { margin-right: 1.4em; padding: 0 0 2px; border: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; color: inherit; font: inherit; cursor: pointer; opacity: .8; }
+.foot7__mov:hover { opacity: 1; }
+.foot7__mov:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }

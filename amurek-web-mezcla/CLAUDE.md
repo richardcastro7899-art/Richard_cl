@@ -6,7 +6,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 - La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 16 entregada el 10 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 17 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -27,7 +27,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 ## Reglas de diseño
 
 - **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
-- **Tipografía:** no cambiarla.
+- **Tipografía:** no cambiar de familia. Inter para el texto, Roboto Mono para las etiquetas y, desde la ronda 17, **Inter Display** (la versión de Inter para tamaños grandes) en los títulos, con un espaciado por tamaño (ver `README.md`).
 - **Una sola textura: la trama de puntos** (ronda 15, el usuario lo pidió: «todo debería tener la misma textura»). La marca es un punto (la chispa) y una línea (la conexión); todo lo vivo se dibuja con **la misma trama** (`gl.js`: `TRAMA` y `paso()`, rejilla hexagonal de 6 px, 5 px en el teléfono) y una línea es una fila de puntos. En reposo los puntos se ordenan en la trama; cuando algo pasa se sueltan como polvo; luego vuelven. Todos comparten **el terreno** (`TERRENO`), **nacen desde la chispa** (el punto menta del título, del botón o la idea) y llevan **el mismo pulso menta** (`PULSO`, `firma()`). Cada sección la usa a su manera:
   - **Entrada:** «la constelación» (`constelacion.js`): miles de puntos de luz que se leen en trama al quedarse quietos. Desde la ronda 16 la entrada **saluda y pregunta** («Hola, somos AMUREK.» con la chispa que se vuelve el isotipo exacto → «¿Qué quieres crear?»: los puntos escriben la palabra de cada servicio con la chispa menta como punto final) y la web llega con la respuesta (`tuIdea()` en `mezcla.js`: la palabra de la portada, Servicios abierto en ese servicio y «Cotiza tu proyecto» con el servicio). No volver a contar en la entrada la historia del proceso.
   - **Portada:** «humo de puntos» (`humo.js`): el humo gris original dibujado con la trama; nace donde termina la entrada.
@@ -44,6 +44,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - En la ronda 8 el usuario se molestó por repetir la neurona y las esporas de sección en sección.
   - El usuario quiere que se sienta **muy premium y moderno**; lo moderno viene del WebGL y la animación 2D.
   - Una entrada inmersiva siempre con **«Saltar intro»** visible.
+- **Botones** (ronda 17): lleno solo para cotizar o escribir; «ver», «conocer» y similares son texto subrayado con flecha (`.mz-lnk`).
+- **Pausa** (ronda 17): «Pausar animaciones» en el pie deja toda la página en modo `?still` y se recuerda (`localStorage` `amurek-quieto`). No quitarlo (WCAG 2.2.2).
+- **Textos:** cada sección dice algo distinto; no repetir frases entre secciones. Clientes y tres nombres del Equipo son marcadores: no publicar opiniones inventadas.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
 - **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
   - etiqueta de sección = punto de 6 px y una palabra en monoespaciada;
@@ -154,6 +157,14 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Puntos limpios:** sin polvo de fondo, sin motas, tamaños parejos, puntos sueltos nítidos.
   - **Cierre:** el borde hacia el footer ondula como una ola lenta.
   - Investigación y fuentes en `INVESTIGACION-ronda16.md`. Copia de la ronda 15: commit `fc02a31`.
+
+- **Ronda 17** (pedido: revisar toda la web con habilidades de diseño, dirección de arte y redacción; tipografía, textos y animación; investigar y mejorar con libertad creativa):
+  - **Tipografía:** Inter Display en los títulos y un espaciado por tamaño (antes había dos espaciados en títulos iguales).
+  - **Botones:** lleno solo para cotizar o escribir; lo demás es texto con flecha.
+  - **Textos:** la portada dice para quién es; sin repeticiones; títulos nuevos en Proyectos, Equipo, Preguntas y Cierre; el formulario del pie dice lo que hace.
+  - **Pausar animaciones** en el pie.
+  - **Claros detrás del texto:** en el humo de la portada y en el mapa de Servicios.
+  - Investigación y fuentes en `INVESTIGACION-ronda17.md`. Copia de la ronda 16: commit `0327cd2`.
 
 ## Archivos clave
 

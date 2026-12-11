@@ -41,6 +41,7 @@ const FS_TRAMA = `
 precision highp float;
 uniform vec2 uRes; uniform float uDpr, uT, uG;
 uniform vec3 uCur;
+uniform vec4 uClaro;
 uniform sampler2D uTex;
 const vec3 M = vec3(.455, .929, .753);
 const vec3 G = vec3(.96, .96, .95);
@@ -52,6 +53,12 @@ void main(){
   float v = texture2D(uTex, vec2(c.x / uRes.x, 1. - c.y / uRes.y)).r;
   float pu = pulso(c);
   v = v * nacido(c) + pu * .28 * smoothstep(.02, .2, v + .1);
+  /* ronda 17: un claro detrás del texto de la portada (el humo baja a un rastro suave, sin corte) */
+  if (uClaro.z > uClaro.x) {
+    vec2 d = abs(c - (uClaro.xy + uClaro.zw) * .5) - (uClaro.zw - uClaro.xy) * .5;
+    float sd = length(max(d, 0.)) + min(max(d.x, d.y), 0.);
+    v *= mix(.2, 1., smoothstep(-12., 56., sd));
+  }
   /* bajo el cursor los puntos se sueltan: se apartan un poco de su lugar en la rejilla */
   vec2 dm = c - uCur.xy; float dd = length(dm);
   vec2 cc = c + dm / max(dd, 1.) * uCur.z * uG * .42 * exp(-dd * dd / 14000.);
@@ -69,6 +76,7 @@ export function humo(cv, { quieto = false, origen = null } = {}) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const pu = firma({ quieto, cada: 0 });
+  const claro = [0, 0, 0, 0];
   const st = { W: 0, H: 0, dpr: 1, g: 6, t: 8, ver: false, mx: .6, my: .5, tmx: .6, tmy: .5, cx: -9999, cy: -9999, cz: 0, tz: 0 };
 
   const medir = () => {
@@ -93,6 +101,7 @@ export function humo(cv, { quieto = false, origen = null } = {}) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx.tex); gl.uniform1i(B.U('uTex'), 0);
     gl.uniform2f(B.U('uRes'), st.W, st.H); gl.uniform1f(B.U('uDpr'), st.dpr); gl.uniform1f(B.U('uT'), st.t); gl.uniform1f(B.U('uG'), st.g);
     gl.uniform3f(B.U('uCur'), st.cx, st.cy, st.cz);
+    gl.uniform4f(B.U('uClaro'), claro[0], claro[1], claro[2], claro[3]);
     pu.unif(gl, B.U);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -121,6 +130,8 @@ export function humo(cv, { quieto = false, origen = null } = {}) {
       if (x === undefined) { const o = origen ? origen() : null; x = o ? o.x : st.W * .5; y = o ? o.y : st.H * .4; }
       pu.nacer(x, y); if (quieto) pintar(0);
     },
+    /* el claro detrás del texto, en px del lienzo */
+    claro(x0, y0, x1, y1) { claro.splice(0, 4, x0, y0, x1, y1); pintar(0); },
     parar() { vivo = false; ro.disconnect(); io.disconnect(); },
   };
 }
