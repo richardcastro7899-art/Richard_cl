@@ -4,9 +4,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 ## Qué es
 
-- La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja **solo el home** (`index.html`); el resto de páginas son las originales.
+- La web de la agencia creativa **AMUREK** (amurek.com). Aquí se trabaja el **home** (`index.html`) y, desde la ronda 18, **Servicios, Proyectos, Nosotros y Contacto** (`servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html`). Las páginas legales son las originales.
 - La línea gráfica vigente se llama **«Neurona»** (aprobada en la ronda 6): la idea como una neurona que se enciende; conectar ideas, conexiones neuronales, lo neurodivergente.
-- Estado: **ronda 17 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
+- Estado: **ronda 18 entregada el 11 dic 2026**, esperando observaciones del usuario. **No está publicada** (solo una vista privada en un artifact de claude.ai).
 
 ## Cómo verla
 
@@ -26,7 +26,7 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
 
 ## Reglas de diseño
 
-- **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel). El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
+- **Paleta oficial:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), **menta media `#119C69`** (sobre papel; ronda 18, reemplaza a la menta profunda `#0B5C45`). La menta media tiene 3,2 a 1 con el papel: sirve para puntos, líneas e iconos, **nunca como color de texto**. El neón `#00FF8B` antiguo ya no se usa. El logo no cambia.
 - **Tipografía:** no cambiar de familia. Inter para el texto, Roboto Mono para las etiquetas y, desde la ronda 17, **Inter Display** (la versión de Inter para tamaños grandes) en los títulos, con un espaciado por tamaño (ver `README.md`).
 - **Una sola textura: la trama de puntos** (ronda 15, el usuario lo pidió: «todo debería tener la misma textura»). La marca es un punto (la chispa) y una línea (la conexión); todo lo vivo se dibuja con **la misma trama** (`gl.js`: `TRAMA` y `paso()`, rejilla hexagonal de 6 px, 5 px en el teléfono) y una línea es una fila de puntos. En reposo los puntos se ordenan en la trama; cuando algo pasa se sueltan como polvo; luego vuelven. Todos comparten **el terreno** (`TERRENO`), **nacen desde la chispa** (el punto menta del título, del botón o la idea) y llevan **el mismo pulso menta** (`PULSO`, `firma()`). Cada sección la usa a su manera:
   - **Entrada:** «la constelación» (`constelacion.js`): miles de puntos de luz que se leen en trama al quedarse quietos. Desde la ronda 16 la entrada **saluda y pregunta** («Hola, somos AMUREK.» con la chispa que se vuelve el isotipo exacto → «¿Qué quieres crear?»: los puntos escriben la palabra de cada servicio con la chispa menta como punto final) y la web llega con la respuesta (`tuIdea()` en `mezcla.js`: la palabra de la portada, Servicios abierto en ese servicio y «Cotiza tu proyecto» con el servicio). No volver a contar en la entrada la historia del proceso.
@@ -45,7 +45,9 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - El usuario quiere que se sienta **muy premium y moderno**; lo moderno viene del WebGL y la animación 2D.
   - Una entrada inmersiva siempre con **«Saltar intro»** visible.
 - **Botones** (ronda 17): lleno solo para cotizar o escribir; «ver», «conocer» y similares son texto subrayado con flecha (`.mz-lnk`).
-- **Pausa** (ronda 17): «Pausar animaciones» en el pie deja toda la página en modo `?still` y se recuerda (`localStorage` `amurek-quieto`). No quitarlo (WCAG 2.2.2).
+- **Sin botón de pausa** (ronda 18, pedido del usuario): se quitó «Pausar animaciones» de la ronda 17. No volver a ponerlo; el movimiento se apaga con `prefers-reduced-motion` y `?still`.
+- **Aviso de cookies:** siempre en la esquina inferior izquierda, en todas las páginas y tamaños (ronda 18).
+- **Páginas internas** (ronda 18): misma cabecera, menú, pie y sistema editorial que el home, pero **cada página con su maqueta y su pieza viva** en la trama de puntos: los glifos (Servicios, Canvas 2D), el revelado (Proyectos, WebGL), la corriente (Nosotros, WebGL) y la voz (Contacto, WebGL). No repetir una pieza en otra página. El formulario de Contacto usa los mismos campos que el del home (`main.js` lo valida).
 - **Textos:** cada sección dice algo distinto; no repetir frases entre secciones. Clientes y tres nombres del Equipo son marcadores: no publicar opiniones inventadas.
 - **Minimalista y no invasivo:** los fondos no deben competir con el contenido; lo importante es que se lean los servicios, los planes, etc.
 - **Una sola línea gráfica, nunca un «Frankenstein»** (ronda 10). Todo sale del mismo sistema editorial, descrito en `README.md` y `INVESTIGACION-ronda10.md`:
@@ -166,6 +168,16 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - **Claros detrás del texto:** en el humo de la portada y en el mapa de Servicios.
   - Investigación y fuentes en `INVESTIGACION-ronda17.md`. Copia de la ronda 16: commit `0327cd2`.
 
+- **Ronda 18** (pedido: puntos más nítidos, filtro más suave, investigar otro verde, entrada fluida, otra forma para «Y la lanzamos», revisar planes, quitar la pausa, cookies abajo a la izquierda y crear las páginas internas, cada una con su diseño):
+  - **Mapa** de video y Servicios en dos pasadas: puntos nítidos a la resolución real y sin velo gris.
+  - **Filtro:** la foto conserva el 40 % de su color; el duotono pesa el 34 %.
+  - **Menta media `#119C69`** sobre papel, en lugar de `#0B5C45`.
+  - **Entrada:** la chispa se abre en un anillo de puntos que muestra la web (sin fundido).
+  - **«Y la lanzamos»:** el punto del isotipo se carga en su plataforma y despega con una estela.
+  - **Planes:** revisados, sin cambios. **Pausa:** quitada. **Cookies:** abajo a la izquierda.
+  - **Cuatro páginas nuevas** con maqueta y pieza propia (ver «Archivos clave»).
+  - Investigación y fuentes en `INVESTIGACION-ronda18.md`. Copia de la ronda 17: commit `84369a9`.
+
 ## Archivos clave
 
 - `index.html`: el home. El filtro de imágenes es `#ad-duo`, dentro del SVG del principio. Los scripts llevan `?v=` para forzar la recarga; **súbelo en cada cambio**.
@@ -183,6 +195,8 @@ Léelo completo antes de tocar nada. El detalle de cada sección está en `READM
   - `mezcla.js`: la lógica de cada sección.
   - `mezcla.css`: los estilos.
   - `haz.js` y `hebras.js` quedaron sin uso.
+- `servicios.html`, `proyectos.html`, `nosotros.html`, `contacto.html` (ronda 18): **se generan** con `herramientas/paginas.py`, que toma del `index.html` la cabecera, el menú, el pie y el visor. Si cambias el home (o una versión `?v=`), vuelve a correr `python3 -I herramientas/paginas.py .` desde esta carpeta; el contenido de cada página está en ese script.
+- `assets/paginas/` (ronda 18): `paginas.js` (lo común y la lógica de cada página), `paginas.css`, `glifos.js` (Servicios), `revelado.js` (Proyectos), `corriente.js` (Nosotros) y `voz.js` (Contacto).
 - `assets/ad/ad.js` y `ad.css`: la base original. `ad.css` usa selectores `html.ad #id`, así que para sobrescribir hay que igualar esa especificidad.
 - `assets/ref/`: imágenes y videos de referencia de terceros. **No usarlos en la web publicada sin licencia.**
 

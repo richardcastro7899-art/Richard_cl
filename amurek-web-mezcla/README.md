@@ -1,6 +1,6 @@
-# Amurek · web «Mezcla» (ronda 17, 11 dic 2026)
+# Amurek · web «Mezcla» (ronda 18, 11 dic 2026)
 
-La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`), solo en el **home**.
+La web original de amurek.com (`amurek-v3-publicar/public`) con lo mejor de la «Cristal claro» (`v1.html`): el **home** y, desde la ronda 18, las páginas **Servicios, Proyectos, Nosotros y Contacto**.
 Desde la ronda 6 la línea gráfica es **«Neurona»**: el concepto del video que mandó el usuario (`Grabación 2026-12-06 225529.mp4`).
 Es un núcleo de luz con cientos de hilos finos y ondulados, puntas de luz y sinapsis que parpadean en los bordes, todo respirando,
 recoloreado al menta de la marca. La idea: conectar ideas, conexiones neuronales, lo neurodivergente. No se ha publicado nada.
@@ -11,8 +11,45 @@ Siempre en el mismo puerto: **<http://localhost:5320/>** (en la app, configuraci
 a mano: `node serve.mjs 5320`). Sin pantalla de carga. La entrada sale una vez por sesión; para volver a verla, borrar
 `sessionStorage` (o abrir con `?intro`). Para saltarla al probar: `sessionStorage.setItem('amurek-portal','1')`.
 Copias temporales: ronda 5 en `scratchpad/antes-ronda6/`, ronda 6 en `scratchpad/antes-ronda7/`, ronda 7 en `scratchpad/antes-ronda8/`.
-La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`.
+La copia de la ronda 9 está en git (commit `b0d1fcf`); la de la ronda 11, en el commit `2b1c4e8`; la de la ronda 12, en el commit `dd55f9d`; la de la ronda 13, en el commit `371cc31`; la de la ronda 14, en el commit `3d216a6`; la de la ronda 15, en el commit `fc02a31`; la de la ronda 16, en el commit `0327cd2`; la de la ronda 17, en el commit `84369a9`.
 Para elegir otra respuesta en la entrada, borrar también `amurek-idea` de `sessionStorage`.
+
+## Ronda 18: puntos nítidos, filtro más suave, otro verde y cuatro páginas nuevas
+
+Investigación, decisiones y fuentes en `INVESTIGACION-ronda18.md`. Copia de la ronda 17: commit `84369a9`.
+
+- **Puntos nítidos en el mapa** (video y Servicios, `fondos.js`):
+  - El lienzo se estiraba en pantallas de alta densidad y dejaba un velo gris de puntitos.
+  - Ahora va en dos pasadas: las curvas en una imagen pequeña y la trama a la resolución real de la pantalla, hasta 2×.
+  - Cada punto está, nítido, o no está.
+- **Filtro de las fotos más suave** (`#ad-duo` y `visor.js`):
+  - La foto conserva el 40 % de su color (antes el 15 %).
+  - El duotono de la marca pesa el 34 % (antes el 62 %) y la foto el 62 % (antes el 32 %).
+- **Menta media `#119C69`** sobre papel, en lugar de la menta profunda `#0B5C45`:
+  - Contraste de 3,2 a 1 con el papel: suficiente para puntos, líneas e iconos (WCAG 1.4.11) y más cerca de la menta de la marca.
+  - **Nunca como color de texto**: no llega al 4,5 a 1 del texto.
+- **La entrada se abre desde la chispa** (`inmersion.js`):
+  - El punto menta final se enciende y se vuelve un anillo de puntos que crece hasta salir de la pantalla. Dentro ya está la web y el texto de la portada llega mientras pasa.
+  - Unos dos segundos, sin fundido.
+- **«Y la lanzamos»: el punto despega** (`relieve.js`):
+  - El punto del isotipo se carga en una plataforma del paisaje.
+  - Al despegar sale una onda, y el punto sube y se inclina a la derecha con una estela de puntos.
+- **Planes:** revisados y sin cambios, porque ya cumplen la línea.
+- **Sin botón de pausa:** se quitó, como pidió el usuario, y se borra lo guardado (`amurek-quieto`). Siguen `prefers-reduced-motion` y `?still`.
+- **Cookies siempre abajo a la izquierda** (`styles.css`), en todas las páginas y tamaños; en el teléfono ocupa el ancho, pegado abajo.
+- **Cuatro páginas nuevas**: misma cabecera, menú, pie, etiquetas, títulos, filas y botones que el home, pero cada una con su maqueta y su pieza viva en trama de puntos (`assets/paginas/`):
+
+  | Página | Maqueta | Pieza viva |
+  |---|---|---|
+  | `servicios.html` | Servicios a la izquierda y escenario fijo a la derecha. En el teléfono, el escenario es una franja fija arriba. | **Los glifos** (`glifos.js`, Canvas 2D): un dibujo de puntos para cada servicio. Al bajar, cada punto viaja al dibujo siguiente. |
+  | `proyectos.html` | Filtros fijos y una cuadrícula pareja con el visor del home. | **El revelado** (`revelado.js`, WebGL): el color real aparece en trama desde donde entra el cursor, con un filo menta. |
+  | `nosotros.html` | Pantalla completa en tinta, «Quiénes somos», cuatro ideas y el equipo. | **La corriente** (`corriente.js`, WebGL): cuatro filas de puntos, una por persona, que se juntan en una chispa. |
+  | `contacto.html` | Panel fijo en tinta y formulario en papel en tres bloques, con pasos fijos arriba y preguntas al final. | **La voz** (`voz.js`, WebGL): una onda de puntos que responde a lo que se escribe y elige. |
+
+  - **Cómo se generan:** `herramientas/paginas.py` arma las cuatro a partir del `index.html`, tomando la cabecera, el menú, el pie y el visor. Para rehacerlas después de cambiar el home: `python3 -I herramientas/paginas.py .` desde esta carpeta.
+  - El código común está en `assets/paginas/paginas.js` (entradas, punto de los títulos, anclas y la lógica de cada página) y `paginas.css`.
+  - «Cotizar …» lleva el servicio al formulario de Contacto (`?servicio=`).
+- **Sin numerar:** el contador «1 / 4» del visor quedó escondido.
 
 ## Ronda 17: revisión completa (tipografía, textos, botones y pausa)
 
@@ -36,9 +73,7 @@ Investigación, diagnóstico y fuentes en `INVESTIGACION-ronda17.md`. Copia de l
   - Se quitaron repeticiones: «para que tu marca crezca» y las etapas del proceso en la portada.
   - Títulos nuevos: Proyectos («Ideas que ya tomaron forma.»), Equipo («Las personas detrás de tu proyecto.»), Preguntas («Lo que suelen preguntarnos.») y Cierre («Empecemos tu proyecto.»).
   - El formulario del pie dice lo que hace.
-- **Pausa:** «Pausar animaciones» en el pie (WCAG 2.2.2).
-  - Deja la página quieta (el modo `?still`), se recuerda en el navegador (`localStorage` `amurek-quieto`) y vuelve al mismo punto.
-  - Dice «Reanudar animaciones» para volver.
+- **Pausa:** «Pausar animaciones» en el pie (WCAG 2.2.2). Se quitó en la ronda 18 a pedido del usuario.
 - **Claros detrás del texto:**
   - El humo de la portada baja detrás del párrafo y los botones.
   - El mapa de Servicios se aparta del encabezado y del texto de cada servicio.
@@ -92,7 +127,7 @@ hablaba con su propio acento (números, tarjetas, botones distintos) y ahora tod
 - **Etiqueta de sección:** un punto de 6 px y una palabra en monoespaciada mayúscula (`.mz-k`). **Nada numerado**:
   ni secciones, ni proyectos, ni cifras.
 - **Título:** el mismo tamaño en todas las secciones (`--t-h2`), a 18 px de su etiqueta, y **termina en el punto de la marca**
-  (`<i class="ad-dot">.</i>`): menta sobre tinta, menta profunda sobre papel. `puntos()` en `mezcla.js` lo pega a la última palabra.
+  (`<i class="ad-dot">.</i>`): menta sobre tinta, menta media sobre papel. `puntos()` en `mezcla.js` lo pega a la última palabra.
 - **Encabezado:** título en dos tercios a la izquierda y párrafo a la derecha (`.mz-cab`), alineado abajo; todos los párrafos
   empiezan en la misma línea.
 - **Filas con línea fina, sin tarjetas:** servicios, planes, opiniones y preguntas.
@@ -110,20 +145,20 @@ hablaba con su propio acento (números, tarjetas, botones distintos) y ahora tod
 | **Portada** «humo de puntos» | **Ronda 15** (`humo.js`, WebGL). El mismo humo gris de la portada original, ahora **dibujado con la trama común**: donde el humo es denso los puntos crecen y se aclaran; donde es fino quedan pequeños y grises. Después de la entrada **nace desde la chispa** (los puntos de la constelación se sueltan y el humo se abre desde ahí con el pulso menta); sin entrada, nace desde el punto del título. Bajo el cursor los puntos se apartan apenas y vuelven. Reemplaza al lienzo `.hero4__cv` de `main.js`. **Ronda 16:** si en la entrada el visitante eligió qué quiere crear, la frase empieza con su palabra («Donde tu idea encuentra movimiento.») y se queda unos segundos más antes de seguir con las demás; los botones «Cotiza tu proyecto» (portada, menú y cierre) llevan su servicio al formulario (`tuIdea()` en `mezcla.js`). |
 | **Entrada** «la constelación» | **Ronda 16: otra historia y puntos limpios.** La historia de antes repetía «Cómo trabajamos»; ahora la entrada **saluda y pregunta**, en dos pasos: «Hola, somos AMUREK.» (los puntos llegan, se juntan en la chispa y la chispa se vuelve **el isotipo exacto**) → «¿Qué quieres crear?» con cinco respuestas (una marca, un video, redes y contenido, una campaña, una web), como etiquetas de la web: un punto de 6 px y la palabra. Los puntos **escriben la palabra** de la respuesta en grande («marca.», «video.», «redes.», «campaña.», «web.»), de izquierda a derecha, con **la chispa menta como punto final**; pasan solas cada ~3,6 s y se quedan en la que el visitante apunta (mouse, teclado o flechas). Al elegir, los puntos terminan la palabra, vuelan hacia la cámara y el humo de la portada nace desde su punto menta. «Prefiero ver todo», bajar, Esc o «Saltar intro» entran sin elegir. **Puntos limpios:** ya no hay polvo de fondo (todos los puntos pertenecen a la forma), la trama no dibuja motas (un punto tiene un tamaño mínimo claro o no está), cada punto lee la luz con un leve promedio con sus vecinos y los puntos sueltos son redondos y nítidos. **Ronda 15:** al quedarse quietos, los puntos **se ordenan en la trama común** (la chispa, los grupos y el isotipo se leen como una imagen impresa en trama); mientras viajan de una forma a otra, bajo el cursor o al nacer, se sueltan como polvo de luz y luego vuelven a su lugar en la rejilla. Al entrar, la portada nace del mismo punto. **Ronda 14** (`constelacion.js`, WebGL; al usuario la entrada de curvas le pareció poco atractiva). Miles de **puntos de luz** (papel y menta) en un espacio con profundidad; cada gesto (rueda, deslizar, flechas o un toque) avanza un paso y cada punto viaja a su nuevo lugar con un pequeño remolino, uno detrás de otro (nunca un fundido): «Todo empieza con una chispa.» (los puntos llegan desde lejos y se juntan en un núcleo menta) → «Una idea se conecta con otra…» (dos núcleos y un río de puntos entre ellos; un pulso de luz lo recorre) → «…y encuentra a las personas correctas.» (seis grupos alrededor de la idea, cada uno con su río) → «Así nace una marca que se recuerda.» (los puntos forman **el isotipo exacto**, relleno y contorno muestreados del trazado; la chispa es su punto, en menta) → «Tu idea puede ser la siguiente.» (la marca se suelta en un anillo inclinado que gira alrededor de la chispa) con el botón **Entrar a AMUREK**. Al entrar, los puntos **vuelan hacia la cámara** y se abre la portada. El cursor aparta los puntos y mueve apenas la cámara (salvo en el isotipo, que queda recto). Detrás del texto los puntos casi desaparecen. **«Saltar intro»** arriba a la derecha (y Esc) entra de una vez. 26 000 puntos en escritorio, 12 000 en el teléfono. |
 | **Ideas en movimiento** | Desde la ronda 11, detrás del video está **el mismo mapa**: sus curvas lo rodean como el agua a una piedra (corren paralelas a su borde). Cuando el video llega a su lugar en la frase, **una sola onda** recorre el mapa. **Ronda 12:** el video queda **exactamente al centro**: «Ideas en» arriba, el video y «movimiento.» abajo; al bajar, las dos líneas se abren desde el centro. **Ronda 15:** las curvas son **líneas de puntos** de la trama común (un mapa impreso en trama), nacen desde el centro del video y la onda es el pulso menta común. |
-| **Filtro de la marca** | **Tipo nk.studio** (pedido del usuario en la ronda 12): duotono de tinta a menta **al 62 %** sobre la foto **casi sin color** (saturación al 15 %). **Ronda 13:** un poco menos brillante (luces y medios tonos más bajos; la foto aporta el 32 %) y la misma saturación baja. `#ad-duo` en el index; el visor de proyectos (`visor.js`) usa la misma fórmula. El color real aparece **solo al elegir con el mouse**: desde la ronda 13, en el teléfono el servicio al centro y la pieza al centro de los reels ya no se encienden a todo color. |
+| **Filtro de la marca** | **Tipo nk.studio** (pedido del usuario en la ronda 12): duotono de tinta a menta **al 62 %** sobre la foto **casi sin color** (saturación al 15 %). **Ronda 13:** un poco menos brillante (luces y medios tonos más bajos; la foto aporta el 32 %) y la misma saturación baja. `#ad-duo` en el index; el visor de proyectos (`visor.js`) usa la misma fórmula. El color real aparece **solo al elegir con el mouse**: desde la ronda 13, en el teléfono el servicio al centro y la pieza al centro de los reels ya no se encienden a todo color. **Ronda 18:** más suave: la foto conserva el 40 % de su color y el duotono pesa el 34 %. |
 | **Reels** | Cinta continua; solo se reproduce el del centro. Una línea fina sobre la etiqueta lo separa del video (misma tinta, otra sección). **Ronda 13:** todas las piezas llevan el filtro de la marca, también la del centro (antes iba a todo color); las de los lados, un poco más oscuras; el color real al pasar el mouse. |
 | **Proyectos** «índice y visor» | A la izquierda, los cuatro nombres en grande (sin números desde la ronda 10); a la derecha, el visor (`visor.js`, WebGL). Al bajar (o con el mouse) cambia el proyecto con una **«cortina de luz»**: la imagen nueva entra de abajo hacia arriba al bajar (de arriba hacia abajo al subir) con un borde orgánico muy suave y un filo menta casi invisible; a la vez se asienta de 106 % a 100 % y la anterior se oscurece. 1,3 s. Sin WebGL, una cortina recta con CSS. En el teléfono: una columna con la imagen arriba de cada nombre. |
 | **Servicios** «filas y mapa de actividad» | Cinco filas iguales con separadores finos; cada una cierra con «Cotizar … →» (enlace subrayado) y «Qué incluye». Detrás, un **mapa de actividad** (`fondos.js`, WebGL): curvas de nivel finísimas que se mueven muy despacio; donde está la atención (el mouse o el servicio al centro) se juntan y se encienden en menta. En el teléfono, el servicio al centro mantiene el filtro (ronda 13). **Ronda 15:** las curvas son **líneas de puntos** de la trama común, el mapa nace desde el punto del título y, al cambiar de servicio, el pulso menta sale desde la atención. **Ronda 16:** si en la entrada eligió un servicio, en escritorio la sección se abre en él. |
 | **Cifras** (sección propia, justo después de Proyectos) | Editorial: una línea fina se dibuja sobre cada cifra, los dígitos **giran como un contador mecánico** (números de ancho fijo) y al terminar se enciende **la chispa** (el punto de la marca). Etiquetas sin número. Desde el cierre de la ronda 9 van solas, como prueba de los proyectos que se acaban de ver. |
-| **Opiniones** (testimonios) | Movidas antes de Planes: la prueba social justo antes de decidir. Desde la ronda 10 son **citas editoriales** sin tarjetas ni fotos: línea fina arriba, la frase en la tipografía de títulos, comillas en menta profunda y la firma en monoespaciada. |
-| **Cómo trabajamos** | **Ronda 14: «el relieve»** (`relieve.js`, WebGL; el trazo de la ronda 13 no convenció). Un paisaje de **72 líneas finas en perspectiva** (cada una tapa a las de atrás, como un grabado en relieve) que se levanta en una forma distinta en cada etapa: **Pensamos tu idea** (el paisaje en calma y la idea se levanta al centro, con su cima en menta) → **La conectamos con tu público** (de la idea salen ondas que recorren el paisaje y llegan a seis personas, con la cima menta) → **Le damos forma** (el paisaje se levanta en **el isotipo exacto**, en relieve; su punto es una cúpula menta) → **Y la lanzamos** (una cresta sube de izquierda a derecha como una curva de crecimiento y un brillo menta la recorre). El cambio entre etapas **barre el paisaje de izquierda a derecha**: cada punto de cada línea sube o baja hacia su nueva altura, sin fundidos. Bajo el cursor el paisaje se levanta apenas. Las formas se miden en el plano de la pantalla, así el isotipo queda recto. Es otro lenguaje que la entrada (puntos) y el mapa (curvas vistas desde arriba). **Ronda 15:** cada línea es **una fila de puntos** de la trama común (los puntos crecen donde la luz pega de frente), el paisaje sale del mismo terreno que el mapa y nace desde la idea con el pulso menta. |
+| **Opiniones** (testimonios) | Movidas antes de Planes: la prueba social justo antes de decidir. Desde la ronda 10 son **citas editoriales** sin tarjetas ni fotos: línea fina arriba, la frase en la tipografía de títulos, comillas en menta media (menta profunda hasta la ronda 17) y la firma en monoespaciada. |
+| **Cómo trabajamos** | **Ronda 14: «el relieve»** (`relieve.js`, WebGL; el trazo de la ronda 13 no convenció). Un paisaje de **72 líneas finas en perspectiva** (cada una tapa a las de atrás, como un grabado en relieve) que se levanta en una forma distinta en cada etapa: **Pensamos tu idea** (el paisaje en calma y la idea se levanta al centro, con su cima en menta) → **La conectamos con tu público** (de la idea salen ondas que recorren el paisaje y llegan a seis personas, con la cima menta) → **Le damos forma** (el paisaje se levanta en **el isotipo exacto**, en relieve; su punto es una cúpula menta) → **Y la lanzamos** (una cresta sube de izquierda a derecha como una curva de crecimiento y un brillo menta la recorre). El cambio entre etapas **barre el paisaje de izquierda a derecha**: cada punto de cada línea sube o baja hacia su nueva altura, sin fundidos. Bajo el cursor el paisaje se levanta apenas. Las formas se miden en el plano de la pantalla, así el isotipo queda recto. Es otro lenguaje que la entrada (puntos) y el mapa (curvas vistas desde arriba). **Ronda 15:** cada línea es **una fila de puntos** de la trama común (los puntos crecen donde la luz pega de frente), el paisaje sale del mismo terreno que el mapa y nace desde la idea con el pulso menta. **Ronda 18:** en **Y la lanzamos** el punto del isotipo despega: se carga en su plataforma, sale una onda por el paisaje y el punto sube y se inclina a la derecha con una estela de puntos. |
 | **Planes** | **Sobre tinta** desde la ronda 11 (para alternar con Clientes y Preguntas). **Ronda 13: sin fondo animado** (se quitó el de la ronda 12: es donde se decide y las curvas pasaban cerca del texto). **Filas con la misma gramática que Servicios**: nombre y frase a la izquierda, lo que incluye al centro con puntos menta, y a la derecha el botón claro «Quiero este plan» con una nota en monoespaciada. Al elegir un plan (mouse, teclado o, en el teléfono, el plan al centro de la pantalla) la línea de arriba se dibuja en menta y aparece el punto tras el nombre. Mientras Planes se ve, el botón flotante «Cotiza tu proyecto» se esconde. «¿No sabes cuál elegir?» cierra con un enlace subrayado y WhatsApp. |
 | **Cierre** | **Ronda 14: «la trama»** (`fondos.js`, WebGL). El usuario pidió el fondo del cierre de **amurek.com** adaptado a la marca: panel menta con el texto en tinta y, bajo el texto, una **trama de puntos de imprenta** (rejilla hexagonal) que crece hasta volverse la tinta del footer. Cada punto tiene un solo tamaño (se lee como trama impresa, no como degradado). Una ola muy lenta mueve el borde de la trama, cada ~19 s **un pulso** la recorre de izquierda a derecha y bajo el cursor los puntos crecen como bajo **una lupa**. Detrás del texto solo hay puntos finísimos. Reemplaza los escalones de la ronda 13 («se siente muy simple»). Sin WebGL, una trama quieta en CSS. **Ronda 15:** la misma rejilla con **el doble del paso común** (12 px; 10 px en el teléfono) y puntos más pequeños; el borde de la trama sale del terreno común; el pulso nace del **punto del botón** «Cotiza tu proyecto» y la trama se abre desde ahí al llegar. **Ronda 16:** el borde que baja al footer **ondula como una ola lenta**: una onda larga que avanza despacio y otra más corta a otro paso (±25 px, una vuelta cada ~12 s); quieta con `prefers-reduced-motion` o `?still`. |
 | **Marca de agua** | En «Qué hacemos» y Equipo. **Ronda 12: más pequeña y editorial**: **tres arcos finos** en la esquina superior derecha, cortados por el borde, sin el punto. Se dibujan una vez, de adentro hacia afuera, y dejan un claro alrededor del texto. (Ronda 11: siete curvas del mapa alrededor del punto.) **Ronda 15:** los arcos son **punteados**, con el paso de la trama común. |
 
 ## Reglas de la línea
 
-1. **Paleta:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta profunda `#0B5C45` (sobre papel).
+1. **Paleta:** tinta `#0A0A0A`, papel `#F5F5F3`, menta `#74EDC0` (sobre oscuro), menta media `#119C69` (sobre papel, desde la ronda 18; antes `#0B5C45`). La menta media es solo para puntos, líneas e iconos, **nunca para texto**.
 2. **Una sola textura: la trama de puntos** (ronda 15). La marca es un punto (la chispa) y una línea (la conexión); desde la ronda 15 **todo lo vivo se dibuja con la misma trama** (`gl.js`: rejilla hexagonal de 6 px, 5 px en el teléfono), y la línea es una fila de puntos. Cada sección la usa a su manera: la constelación (entrada), el humo de puntos (portada), el mapa en trama (video y servicios, curvas vistas desde arriba), el relieve en filas de puntos (proceso), los arcos punteados (marca de agua) y la trama del cierre (doble paso). Todas comparten **el terreno**, **el nacimiento desde la chispa** y **el pulso menta**. Planes queda sin fondo; las fotos y su filtro no cambian. **No repetir un mismo dibujo en dos secciones** ni mezclar otros estilos (neuronas dibujadas, esporas, anillos sueltos, humo liso, líneas de grabado).
 3. **Lectura primero:** viñeta o claro detrás del texto.
 4. **Liviana:** videos solo al centro o al pasar el mouse; WebGL solo mientras se ve (máx. 1,5× de densidad).
@@ -133,9 +168,33 @@ Respeta `prefers-reduced-motion` y `?still`. Sin WebGL, la entrada queda sobre f
 
 ## Archivos
 
-`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=7` (WebGL: visor de proyectos, cortina de luz), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=2` (WebGL: el relieve del proceso), `fondos.js?v=17` (WebGL: **el mapa de actividad** del video y servicios, y la trama del cierre), `inmersion.js?v=24` (la entrada: saludo y pregunta), `mezcla.js?v=44` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=45`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
+`assets/mezcla/`: `gl.js?v=3` (capa WebGL común, ruido, la distancia exacta al isotipo `ISO_SDF` y, desde la ronda 15, la trama común `TRAMA`/`paso`, el terreno `TERRENO`, el pulso `PULSO`/`firma` y la textura pequeña para las dos pasadas), `humo.js?v=2` (WebGL: el humo de puntos de la portada), `visor.js?v=8` (WebGL: visor de proyectos, cortina de luz), `constelacion.js?v=3` (WebGL: los puntos de la entrada, el isotipo y las palabras), `relieve.js?v=3` (WebGL: el relieve del proceso y el despegue de «Y la lanzamos»), `fondos.js?v=18` (WebGL: **el mapa de actividad** del video y servicios, en dos pasadas, y la trama del cierre), `inmersion.js?v=25` (la entrada: saludo, pregunta y el anillo que abre la web), `mezcla.js?v=45` (punto de los títulos, la respuesta del visitante, portada, marca de agua, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas), `mezcla.css?v=47`, `base.js`. Sin uso: `trazo.js` (desde la ronda 14), `neurona.js` (desde la ronda 11),
 `haz.js` y `hebras.js` (desde la ronda 8).
-En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`.
+En `assets/ad/ad.js?v=50` las cifras viejas (partículas) se apagan cuando la lista lleva `data-mz`. `assets/ad/ad.css?v=48` y `styles.css?v=ad48` (el aviso de cookies abajo a la izquierda).
+
+`assets/paginas/` (ronda 18, todas `?v=1`): `paginas.js` (lo común y la lógica de cada página), `paginas.css`, `glifos.js` (Servicios), `revelado.js` (Proyectos), `corriente.js` (Nosotros) y `voz.js` (Contacto). Las páginas las arma `herramientas/paginas.py`.
+
+## Verificado (11 dic 2026, ronda 18)
+
+- **Escritorio (1440×900) y teléfono (iPhone 13):**
+  - El mapa de video y Servicios con puntos nítidos y sin velo.
+  - El filtro más suave en las fotos y en el visor.
+  - La menta media en las secciones claras.
+  - La salida de la entrada: el anillo de puntos que se abre desde la chispa.
+  - «Y la lanzamos»: la carga, la onda y el vuelo del punto.
+  - El aviso de cookies abajo a la izquierda.
+- **Servicios:** los glifos cambian de un servicio a otro y la franja fija funciona en el teléfono.
+- **Proyectos:**
+  - El revelado al pasar el mouse: la trama con el filo menta, luego el color real y, al salir, de vuelta al duotono.
+  - El filtro «Audiovisual» muestra Aurora y Brisa y lo anuncia.
+  - El visor abre sin el contador.
+- **Nosotros:** las cuatro líneas llegan a la chispa con su texto y dejan un claro para leer.
+- **Contacto:**
+  - La onda responde a elegir un servicio, escribir y completar.
+  - `?servicio=Branding` llega elegido.
+  - Enviar sin nombre lleva al campo con su mensaje.
+- **`?still`** en las cuatro páginas: todo el texto se ve.
+- **Resultado:** sin desborde horizontal y sin errores en consola.
 
 ## Verificado (11 dic 2026, ronda 17)
 
@@ -143,7 +202,7 @@ En `assets/ad/ad.js?v=49` las cifras viejas (partículas) se apagan cuando la li
   - Todo el home de arriba abajo.
   - La entrada con Inter Display (también la palabra de puntos).
   - El claro del humo en la portada del teléfono y el del mapa de Servicios.
-- **El botón «Pausar animaciones»:**
+- **El botón «Pausar animaciones»** (quitado en la ronda 18):
   - Recarga quieta en el mismo punto y dice «Reanudar animaciones».
   - Al volver a entrar sigue quieta.
   - «Reanudar animaciones» lo devuelve todo.

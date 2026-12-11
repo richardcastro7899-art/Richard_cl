@@ -488,3 +488,6 @@ html.ad .hero4__cta { align-items: center; column-gap: clamp(20px, 2.4vw, 32px);
 html.ad #faq .faq3__card .mz-lnk { --mz-l: var(--mz-profunda); color: var(--mz-tinta); }
 .mz-idx__ver { color: var(--mz-tinta); }
 
+
+/* ronda 18 · el visor de proyectos no muestra «1 / 4»: en esta web no se numera nada; se pasa con las flechas */
+#viewerCount { display: none; }
