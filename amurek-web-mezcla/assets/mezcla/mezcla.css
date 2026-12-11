@@ -1,6 +1,6 @@
 /* =========================================================
    AMUREK · mezcla · línea «Neurona» (ronda 15)
-   1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta profunda #0B5C45.
+   1. Paleta: tinta #0A0A0A · papel #F5F5F3 · menta #74EDC0 · menta media #119C69 (sobre papel; ronda 18, antes menta profunda #0B5C45).
    2. El concepto: la idea como una chispa que enciende la actividad del cerebro. Un solo fondo animado, el «mapa de
       actividad» (fondos.js, WebGL: curvas de nivel finísimas), rodea el video de «Ideas en movimiento» y sigue la
       atención en servicios. Desde la ronda 14 la entrada es «la constelación» (miles de puntos de luz que forman el
@@ -24,7 +24,7 @@
    ========================================================= */
 
 :root {
-  --mz-menta: #74EDC0; --mz-profunda: #0B5C45; --mz-tinta: #0A0A0A; --mz-papel: #F5F5F3;
+  --mz-menta: #74EDC0; --mz-profunda: #119C69; --mz-tinta: #0A0A0A; --mz-papel: #F5F5F3;
   --mz-sombra: #0C110F; --mz-luz: #DAE6E1;
   --mz-sale: cubic-bezier(.16, .84, .2, 1); --mz-va: cubic-bezier(.65, 0, .25, 1);
   --mz-r: 20px;
@@ -394,6 +394,9 @@ html.ad #cta .mz-cta__gl { position: absolute; z-index: 0; inset: 0; display: bl
 .mz-in { position: fixed; inset: 0; z-index: 999; overflow: hidden; background: var(--mz-tinta); color: var(--mz-papel); user-select: none; -webkit-user-select: none; }
 .mz-in[hidden] { display: none; }
 .mz-in.is-sale { pointer-events: none; }
+/* ronda 18: el anillo de puntos menta que abre la web desde la chispa (inmersion.js, salir) */
+.mz-in__aro { position: fixed; inset: 0; z-index: 1000; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mz-in__aro circle { fill: none; stroke: var(--mz-menta); stroke-linecap: round; }
 .mz-in__gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .mz-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 45%, rgba(10, 10, 10, .72) 92%); }
 .mz-in__st { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(84px, 14vh, 150px); display: grid; justify-items: center; gap: clamp(22px, 3.4vh, 34px); padding: 0 var(--gut, 24px); text-align: center; pointer-events: none; }
@@ -461,7 +464,7 @@ html.ad #heroPanel .mz-humo { position: absolute; inset: 0; z-index: 1; display:
 html.ad #heroPanel.con-humo .hs__bg { display: none; }
 
 /* =========================================================
-   RONDA 17 · tipografía de títulos, botones y pausa
+   RONDA 17 · tipografía de títulos y botones
    ========================================================= */
 /* Inter Display: la misma Inter, dibujada por su autor para tamaños grandes (más fina y apretada). Solo en títulos;
    para pesos bajo 600 la familia cae en la Inter de siempre. */
@@ -485,7 +488,3 @@ html.ad .hero4__cta { align-items: center; column-gap: clamp(20px, 2.4vw, 32px);
 html.ad #faq .faq3__card .mz-lnk { --mz-l: var(--mz-profunda); color: var(--mz-tinta); }
 .mz-idx__ver { color: var(--mz-tinta); }
 
-/* pausar las animaciones de toda la página (WCAG 2.2.2): se recuerda en este navegador */
-.foot7__mov { margin-right: 1.4em; padding: 0 0 2px; border: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; color: inherit; font: inherit; cursor: pointer; opacity: .8; }
-.foot7__mov:hover { opacity: 1; }
-.foot7__mov:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }

@@ -255,7 +255,7 @@ html.ad .plans6 .btn--glass { background: transparent; color: var(--ink); border
 /* =========================================================
    IDENTIDAD NUEVA (21 nov 2026) · negro #0A0A0A, blanco #F5F5F3, verde neón #74EDC0
    Proporción en la web: negro ~62 % · blanco ~24 % · superficie y grises ~12 % · verde ≤ 2 %.
-   El verde neón va solo sobre negro; sobre blanco se usa el verde profundo #0B5C45.
+   El verde neón va solo sobre negro; sobre blanco se usa el menta media #119C69 (ronda 18; antes el verde profundo, más oscuro). Nunca como color de texto.
    ========================================================= */
 html.ad {
   --bg: #0A0A0A; --card: #1A1A1A; --ink: #F5F5F3; --ink-2: #BDBDBA; --ink-3: #8C8C8A; --line: #2A2A29; --line-l: rgba(245, 245, 243, .08);
@@ -268,7 +268,7 @@ html.ad body { background: #0A0A0A; color: var(--ink); }
 /* secciones claras: «Ideas con forma», Equipo, Planes y Preguntas */
 html.ad :is(#hacemos, #proyectos, #testimonios, #equipo, #faq) {
   --bg: #F5F5F3; --card: #FFFFFF; --ink: #0A0A0A; --ink-2: #4A4A48; --ink-3: #6E6E6C; --line: #DEDEDB; --line-l: rgba(10, 10, 10, .08);
-  --vino: #0B5C45; --vino-h: #0F7058; --vino-m: #084A38; --rosa: #0B5C45; --orq: #0B5C45; --papel: #DEDEDB;
+  --vino: #119C69; --vino-h: #0F7058; --vino-m: #084A38; --rosa: #119C69; --orq: #119C69; --papel: #DEDEDB;
   background: #F5F5F3; color: var(--ink); margin-block: 0; padding-block: var(--sec-gap, 72px);
 }
 html.ad #planes + #faq { padding-top: 0; }
@@ -276,7 +276,7 @@ html.ad #planes + #faq { padding-top: 0; }
 
 /* logotipo e isotipo: el punto verde */
 .wm-dot, .iso-dot { fill: #74EDC0; }
-html.ad :is(#hacemos, #proyectos, #testimonios, #equipo, #faq) :is(.wm-dot, .iso-dot) { fill: #0B5C45; }
+html.ad :is(#hacemos, #proyectos, #testimonios, #equipo, #faq) :is(.wm-dot, .iso-dot) { fill: #119C69; }
 html.ad :is(.hcard__iso, .faq3__iso, .wa__av, .avatar--iso) { background: #0A0A0A; color: #F5F5F3; border: 1px solid #2A2A29; }
 html.ad :is(.hcard__iso, .faq3__iso, .wa__av, .avatar--iso) .iso-dot { fill: #74EDC0; }
 html.ad :is(.hcard__iso, .faq3__iso, .avatar--iso) svg { width: 62%; height: auto; }
@@ -290,12 +290,12 @@ html.ad .nav__links a:after { background: #74EDC0; }
 html.ad .nav__links a[aria-current=page]:after { transform: scaleX(1); }
 html.ad .nav__links a[aria-current=page]:before { display: none; }
 html.ad .nav .nav__cta, html.ad .stickycta { background: #F5F5F3; color: #0A0A0A; }
-html.ad .nav .nav__cta .dot, html.ad .stickycta .dot { background: #0B5C45; }
+html.ad .nav .nav__cta .dot, html.ad .stickycta .dot { background: #119C69; }
 html.ad .nav .nav__cta:hover { background: #FFFFFF; }
 
 /* botones: blancos sobre negro, negros sobre blanco */
 html.ad :is(.btn--dark, .btn--light) { background: #F5F5F3; color: #0A0A0A; }
-html.ad :is(.btn--dark, .btn--light) .dot { background: #0B5C45; }
+html.ad :is(.btn--dark, .btn--light) .dot { background: #119C69; }
 html.ad :is(.btn--dark, .btn--light):hover { background: #FFFFFF; }
 html.ad :is(#hacemos, #proyectos, #testimonios, #equipo, #faq) :is(.btn--dark, .btn--light) { background: #0A0A0A; color: #F5F5F3; }
 html.ad :is(#hacemos, #proyectos, #testimonios, #equipo, #faq) :is(.btn--dark, .btn--light) .dot { background: #74EDC0; }
@@ -469,8 +469,8 @@ html.ad #planes .plans6 { background: transparent; overflow: hidden; }
 html.ad #planes .plans6 > .ad-scene { height: 100%; opacity: .9; }
 html.ad #planes .plans6__h { color: #F5F5F3; }
 .ad-plans__p { position: relative; z-index: 1; max-width: 46ch; margin: clamp(12px, 1.6vw, 20px) auto 0; text-align: center; font-size: var(--t-lead, 1.12rem); line-height: 1.5; color: #BDBDBA; }
-html.ad #planes .pl6 { --ink: #0A0A0A; --ink-2: #4A4A48; --ink-3: #6E6E6C; --line: #DEDEDB; --vino: #0B5C45; --rosa: #0B5C45; position: relative; z-index: 1; background: #F5F5F3; color: #0A0A0A; border: 0; box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .9); }
-html.ad #planes .pl6:nth-child(2) { box-shadow: inset 0 3px 0 #0B5C45, 0 50px 90px -50px rgba(0, 0, 0, .9); }
+html.ad #planes .pl6 { --ink: #0A0A0A; --ink-2: #4A4A48; --ink-3: #6E6E6C; --line: #DEDEDB; --vino: #119C69; --rosa: #119C69; position: relative; z-index: 1; background: #F5F5F3; color: #0A0A0A; border: 0; box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .9); }
+html.ad #planes .pl6:nth-child(2) { box-shadow: inset 0 3px 0 #119C69, 0 50px 90px -50px rgba(0, 0, 0, .9); }
 html.ad #planes .pl6 :is(.btn--light, .btn--dark) { background: #0A0A0A; color: #F5F5F3; }
 html.ad #planes .pl6 :is(.btn--light, .btn--dark) .dot { background: #74EDC0; }
 html.ad #planes .plans6__meet { position: relative; z-index: 1; background: #1A1A1A; border-color: #2A2A29; color: #F5F5F3; }
@@ -764,12 +764,12 @@ html.ad { --ix-pad: var(--pad-x, clamp(20px, 4vw, 64px)); }
 html.ad #nav .nav__links a { color: #8C8C8A; }
 html.ad #nav .nav__links a:hover, html.ad #nav .nav__links a[aria-current=page] { color: #F5F5F3; }
 html.ad #nav .nav__cta { background: #F5F5F3; color: #0A0A0A; border-color: #F5F5F3; }
-html.ad #nav .nav__cta .dot { background: #0B5C45; }
+html.ad #nav .nav__cta .dot { background: #119C69; }
 
 /* ---------- etiqueta común ---------- */
 html.ad .ad-k { display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #8C8C8A; }
 html.ad .ad-k::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #74EDC0; }
-html.ad :is(.svx--light, .mfx, .pgx, .lgb) .ad-k::before { background: #0B5C45; }
+html.ad :is(.svx--light, .mfx, .pgx, .lgb) .ad-k::before { background: #119C69; }
 
 /* ---------- hero con escena de puntos ---------- */
 .dxh { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; background: radial-gradient(70% 70% at 70% 45%, #161616 0%, #0E0E0E 55%, #0A0A0A 100%); color: #F5F5F3; overflow: hidden; }
@@ -882,7 +882,7 @@ html.ad .dxc__form .field :is(input, textarea)::placeholder { color: #6E6E6C; }
 html.ad .dxc__form .chips span { border: 1px solid #2A2A29; color: #BDBDBA; border-radius: 999px; background: transparent; }
 html.ad .dxc__form .chips input:checked + span { background: #74EDC0; border-color: #74EDC0; color: #0A0A0A; }
 html.ad .dxc__form .form__foot .btn { background: #F5F5F3; color: #0A0A0A; }
-html.ad .dxc__form .form__foot .btn .dot { background: #0B5C45; }
+html.ad .dxc__form .form__foot .btn .dot { background: #119C69; }
 
 /* ---------- legales: lectura cómoda en claro con índice ---------- */
 .lgx { background: radial-gradient(70% 80% at 80% 20%, #151515 0%, #0A0A0A 70%); color: #F5F5F3; padding: calc(var(--navh, 64px) + clamp(56px, 10vh, 112px)) 0 clamp(56px, 8vh, 96px); }
@@ -900,7 +900,7 @@ html.ad .lgb .legal { padding: 0; max-width: 72ch; }
 html.ad .lgb .legal h2 { scroll-margin-top: calc(var(--navh, 64px) + 24px); margin: 48px 0 12px; color: #0A0A0A; font: 600 clamp(1.4rem, 2vw, 1.8rem)/1.2 var(--f-display); letter-spacing: -.02em; }
 html.ad .lgb .legal h2:first-child { margin-top: 0; }
 html.ad .lgb .legal :is(p, li) { color: #4A4A48; }
-html.ad .lgb .legal a { color: #0B5C45; }
+html.ad .lgb .legal a { color: #0A0A0A; text-decoration-color: #119C69; text-underline-offset: .18em; }
 
 /* ---------- móvil ---------- */
 @media (max-width: 900px) {
@@ -928,10 +928,10 @@ html.ad .lgb .legal a { color: #0B5C45; }
 html.ad .svx--light .svx__head .btn { background: #0A0A0A; color: #F5F5F3; border-color: #0A0A0A; }
 html.ad .svx--light .svx__head .btn .dot { background: #74EDC0; }
 html.ad .svx--dark .svx__head .btn { background: #F5F5F3; color: #0A0A0A; border-color: #F5F5F3; }
-html.ad .svx--dark .svx__head .btn .dot { background: #0B5C45; }
+html.ad .svx--dark .svx__head .btn .dot { background: #119C69; }
 
 /* legales: los destacados en negro sobre claro */
 html.ad .lgb .legal :is(b, strong) { color: #0A0A0A; }
-html.ad .lgb .legal li::marker { color: #0B5C45; }
+html.ad .lgb .legal li::marker { color: #119C69; }
 
 @media (max-width: 900px) { .dxc__stage { width: min(60vw, 240px); } }

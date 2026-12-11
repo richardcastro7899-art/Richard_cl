@@ -22,9 +22,9 @@
    idea) con el mismo pulso menta, que vuelve a pasar cada tanto.
    ========================================================= */
 import { $, $$, lim, mezcla, entre, eio, sale, quieto, tacto, avance, animar, alVer } from './base.js';
-import { visor } from './visor.js?v=7';
-import { actividad, video, cierreTrama } from './fondos.js?v=17';
-import { relieve } from './relieve.js?v=2';
+import { visor } from './visor.js?v=8';
+import { actividad, video, cierreTrama } from './fondos.js?v=18';
+import { relieve } from './relieve.js?v=3';
 import { humo } from './humo.js?v=2';
 import { paso } from './gl.js?v=3';
 
@@ -67,7 +67,7 @@ function marcas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       /* ronda 15: los arcos son puntos de la trama común, uno cada paso */
       const hasta = dib.largo * sale(u), g = paso(w);
-      ctx.fillStyle = 'rgba(11,92,69,.34)';
+      ctx.fillStyle = 'rgba(17,156,105,.4)'; /* ronda 18: la menta media de los fondos claros */
       ctx.beginPath();
       for (const t of dib.trazos) {
         let sig = t[0][2];
@@ -504,28 +504,4 @@ function puntos() {
   pegar(); addEventListener('load', pegar, { once: true });
 }
 
-/* ---------------------------------------------------------
-   PAUSA · ronda 17 (WCAG 2.2.2): un botón en el pie detiene todo lo que se mueve solo (fondos WebGL, la palabra de la
-   portada, las cintas). Se recuerda en este navegador; la página se recarga quieta (el mismo modo que ?still) y vuelve
-   al mismo punto del scroll.
-   --------------------------------------------------------- */
-function pausa() {
-  const b = $('[data-mov]'); if (!b) return;
-  const parado = /[?&]still/.test(location.search);
-  b.textContent = parado ? 'Reanudar animaciones' : 'Pausar animaciones';
-  let y = null; try { y = sessionStorage.getItem('amurek-y'); sessionStorage.removeItem('amurek-y'); } catch {}
-  if (y !== null) addEventListener('load', () => setTimeout(() => {
-    const l = window.__ad && window.__ad.lenis; if (l) l.scrollTo(+y, { immediate: true, force: true }); else scrollTo(0, +y);
-  }, 120), { once: true });
-  b.addEventListener('click', () => {
-    try {
-      if (parado) localStorage.removeItem('amurek-quieto'); else localStorage.setItem('amurek-quieto', '1');
-      sessionStorage.setItem('amurek-portal', '1'); sessionStorage.setItem('amurek-y', String(Math.round(scrollY)));
-    } catch {}
-    const q = location.search.replace(/^\?/, '').split('&').filter((x) => x && x !== 'still' && x !== 'intro');
-    if (!parado) q.push('still');
-    location.replace(location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash);
-  });
-}
-
-[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas, pausa].forEach(seguro);
+[puntos, tuIdea, portada, marcas, showreel, reels, proyectos, servicios, cifras, proceso, planes, cierre, entradas].forEach(seguro);

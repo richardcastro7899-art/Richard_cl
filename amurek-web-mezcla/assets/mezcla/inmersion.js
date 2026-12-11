@@ -102,6 +102,20 @@ function montar() {
     const espera = n && idea >= 0 && n.viajando() ? 1.3 : 0;
     G.delayedCall(espera, salir, [idea]);
   }
+  /* ronda 18 · la salida: «la chispa se abre». Pedido del usuario: que el paso de la entrada a la web sea fluido, no
+     que se abra de golpe. La chispa (el punto final de la palabra o el del isotipo) se enciende y se abre en un anillo
+     de puntos menta, de la misma trama (un punto cada paso); el anillo crece hasta salir de la pantalla y por dentro
+     ya está la web: la portada nace desde ese mismo punto (su humo sale de la chispa con el mismo pulso) y su texto
+     llega mientras el anillo pasa. Afuera, los puntos de la entrada siguen volando hacia la cámara. Sin fundido. */
+  function anillo(c) {
+    const ns = 'http://www.w3.org/2000/svg', g = innerWidth < 700 ? 5 : 6;
+    const s = document.createElementNS(ns, 'svg'), o = document.createElementNS(ns, 'circle');
+    s.setAttribute('class', 'mz-in__aro'); s.setAttribute('aria-hidden', 'true');
+    o.setAttribute('cx', c.x); o.setAttribute('cy', c.y); o.setAttribute('r', 0);
+    o.setAttribute('stroke-dasharray', `0 ${g}`);
+    s.append(o); document.body.append(s);
+    return { s, o };
+  }
   function salir(idea) {
     P.classList.add('is-sale');
     sts.forEach((st) => { if (st.classList.contains('is-on')) st.classList.add('is-fue'); st.classList.remove('is-on'); });
@@ -109,18 +123,30 @@ function montar() {
     const tl = G.timeline();
     /* la portada: su humo de puntos nace desde la chispa (el punto final de la palabra o el del isotipo) */
     const c = n ? n.chispa() : { x: innerWidth * .5, y: innerHeight * .4 };
+    /* detrás de la entrada, la web ya queda lista arriba de todo, para que el anillo la vaya mostrando */
+    scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
+    H.classList.remove('adp-on');
     dispatchEvent(new CustomEvent('amurek:entra', { detail: { x: c.x, y: c.y, idea } }));
+    /* el texto de la portada espera escondido y llega mientras pasa el anillo */
+    llegada(.62);
+    const R = Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + 40;
+    const a = anillo(c), iris = { r: 0, w: 7, o: 1 };
+    const dibujar = () => {
+      const m = `radial-gradient(circle at ${c.x}px ${c.y}px, transparent ${iris.r}px, #000 ${iris.r + 1}px)`;
+      P.style.webkitMaskImage = m; P.style.maskImage = m;
+      a.o.setAttribute('r', iris.r.toFixed(1)); a.o.setAttribute('stroke-width', iris.w.toFixed(2)); a.o.style.opacity = iris.o;
+    };
     if (n) {
-      tl.to(n.u, { warp: 1, duration: 1.7, ease: 'power2.in' }, 0)
-        .to(n.u, { a: 0, duration: .8, ease: 'power1.in' }, .9);
+      tl.to(n.u, { warp: 1, duration: 1.8, ease: 'power2.in' }, 0)
+        .to(n.u, { a: 0, duration: .7, ease: 'power1.in' }, 1.2);
     }
-    tl.add(() => {
-      scrollTo(0, 0); window.__ad && window.__ad.lenis && window.__ad.lenis.scrollTo(0, { immediate: true, force: true });
-      H.classList.remove('adp-on');
-      llegada(.2);
-    }, n ? .9 : 0);
-    tl.to(P, { opacity: 0, duration: 1, ease: 'power2.inOut' }, n ? .9 : 0);
-    tl.add(() => { n && n.parar(); P.remove(); });
+    /* el destello: la chispa se enciende (los puntos del anillo, todavía juntos, son un punto menta que crece) */
+    tl.fromTo(iris, { r: 0, w: 7 }, { r: 9, w: 7, duration: .28, ease: 'power2.out', onUpdate: dibujar }, .1)
+      /* y se abre: el anillo crece hasta salir de la pantalla; sus puntos se afinan y se apagan al final */
+      .to(iris, { r: R, duration: 1.55, ease: 'power3.inOut', onUpdate: dibujar }, .38)
+      .to(iris, { w: 3.2, duration: .6, ease: 'power2.out' }, .38)
+      .to(iris, { o: 0, duration: .5, ease: 'power1.in' }, 1.45);
+    tl.add(() => { n && n.parar(); P.remove(); a.s.remove(); });
   }
 
   /* las respuestas: apuntar muestra su palabra; elegir entra */

@@ -320,7 +320,7 @@ function statsForm() {
     const cv = document.createElement('canvas'); cv.className = 'ad-numcv'; cv.setAttribute('aria-hidden', 'true');
     cv.width = W * dpr; cv.height = Hh * dpr; cv.style.cssText = `width:${W}px;height:${Hh}px;left:${-M}px;top:${-M}px`;
     b.append(cv); const x = cv.getContext('2d'); x.scale(dpr, dpr);
-    const ink = getComputedStyle(b.closest('section') || b.parentElement).getPropertyValue('--ink').trim() || '#0A0A0A', green = getComputedStyle(H).getPropertyValue('--ad-g2').trim() || '#0B5C45', t0 = performance.now(), T = 1.25;
+    const ink = getComputedStyle(b.closest('section') || b.parentElement).getPropertyValue('--ink').trim() || '#0A0A0A', green = getComputedStyle(H).getPropertyValue('--ad-g2').trim() || '#119C69', t0 = performance.now(), T = 1.25;
     const ez = (v) => 1 - Math.pow(1 - v, 4);
     const frame = () => {
       const t = (performance.now() - t0) / 1000; x.clearRect(0, 0, W, Hh);
