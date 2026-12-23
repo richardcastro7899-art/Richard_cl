@@ -1,0 +1,21 @@
+{
+  "nota": "Coordenadas del mundo en px con zoom 1. (0,0) = centro de la foto de la cima; y crece hacia abajo. 'foto' = tamano de la imagen dentro del marco.",
+  "fotos": [
+    {"id": 8,  "x": -2190, "y": 4800, "foto": [1080, 810], "giro": -1.6},
+    {"id": 10, "x": -730,  "y": 4860, "foto": [1080, 810], "giro": 1.2},
+    {"id": 13, "x": 690,   "y": 4780, "foto": [736, 845],  "giro": -1.0},
+    {"id": 9,  "x": 2130,  "y": 4850, "foto": [1080, 810], "giro": 1.8},
+    {"id": 6,  "x": 1500,  "y": 3620, "foto": [1080, 810], "giro": -1.8},
+    {"id": 5,  "x": 0,     "y": 3570, "foto": [1210, 681], "giro": 1.0},
+    {"id": 3,  "x": -1520, "y": 3630, "foto": [1080, 810], "giro": 1.6},
+    {"id": 7,  "x": -1260, "y": 2400, "foto": [1080, 809], "giro": -1.4},
+    {"id": 11, "x": 40,    "y": 2370, "foto": [840, 830],  "giro": 1.1},
+    {"id": 12, "x": 1290,  "y": 2410, "foto": [1210, 664], "giro": -1.2},
+    {"id": 4,  "x": 640,   "y": 1200, "foto": [1210, 681], "giro": 1.5},
+    {"id": 2,  "x": -520,  "y": 1190, "foto": [634, 845],  "giro": -1.7},
+    {"id": 1,  "x": 0,     "y": 0,    "foto": [1080, 810], "giro": 0.8}
+  ],
+  "marco": {"lado": 34, "arriba": 34, "abajo": 146},
+  "arbol": {"punta": -880, "base": 5900, "radioBase": 3450, "radioPunta": 120},
+  "estrella": {"x": 0, "y": -960, "r": 330}
+}

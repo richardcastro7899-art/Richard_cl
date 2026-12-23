@@ -1,0 +1,17 @@
+Tipografias incluidas, todas bajo SIL Open Font License 1.1 (https://openfontlicense.org)
+
+StyleScript.ttf
+  Copyright 2013 The Style Script Project Authors (https://github.com/googlefonts/style-script)
+  
+
+LaBelleAurore.ttf
+  Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+  
+
+Fraunces.ttf
+  Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+  
+
+RedHatDisplay-500.ttf
+  Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
+  

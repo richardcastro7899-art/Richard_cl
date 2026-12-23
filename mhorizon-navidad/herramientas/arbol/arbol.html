@@ -1,0 +1,48 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><body style="margin:0;background:transparent"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+let seed=7;const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};const rr=(a,b)=>a+(b-a)*R();
+const r=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});document.body.append(r.domElement);r.toneMapping=THREE.ACESFilmicToneMapping;r.setPixelRatio(1);
+const M=await (await fetch('/mundo.json')).json();const U=1000; // 1 unidad = 1000 px
+const s=new THREE.Scene();const h=await new RGBELoader().loadAsync('/env01.hdr');h.mapping=THREE.EquirectangularReflectionMapping;s.environment=h;
+const A=M.arbol;const radio=y=>{const t=THREE.MathUtils.clamp((y-A.punta)/(A.base-A.punta),0,1);return (A.radioPunta+(A.radioBase-A.radioPunta)*Math.pow(t,.92))/U};
+const g=await new GLTFLoader().loadAsync('/fir/fir_sapling.gltf');
+const vars=[];for(const [i,n] of ['fir_sapling_a','fir_sapling_b','fir_sapling_c'].entries()){const o=g.scene.getObjectByName(n);const parts=[];o.traverse(m=>{if(m.isMesh){const ge=m.geometry.clone();parts.push([ge,m.material])}});vars.push(parts)}
+const ao={value:1};
+const prep=(m,verde)=>{m=m.clone();if(verde){m.color.setRGB(.30,.72,.40);m.side=THREE.DoubleSide;m.envMapIntensity=.55}else{m.color.setRGB(.5,.42,.36);m.envMapIntensity=.4}m.roughness=.8;
+ m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 wpp=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwpp=instanceMatrix*wpp;\n#endif\nvWP=(modelMatrix*wpp).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <opaque_fragment>',`
+ float yy=-vWP.y*1000.;float tt=clamp((yy-(${A.punta}.))/(${A.base-A.punta}.),0.,1.);float RR=(${A.radioPunta}.+${A.radioBase-A.radioPunta}.*pow(tt,.92))/1000.;
+ float rho=length(vWP.xz)/max(RR,.15);float z01=vWP.z/max(RR,.15);float occ=mix(.02,1.15,pow(smoothstep(.50,1.18,rho),1.35))*mix(.30,1.,smoothstep(-.3,.6,z01));
+ outgoingLight*=occ;\n#include <opaque_fragment>`)};return m};
+let nInst=0;
+// ramas
+const lista=[[],[],[]];
+const filas=34;for(let f=0;f<filas;f++){const t=(f+.5)/filas;const y=A.punta+330+(A.base-A.punta-330)*Math.pow(t,.80);const Rr=radio(y);const arriba=THREE.MathUtils.clamp(1-(y-A.punta-330)/900,0,1);const n=Math.max(4,Math.round(3+Rr*3.6));for(let k=0;k<n;k++){const phi=THREE.MathUtils.degToRad(-104+208*(k+rr(.1,.9))/n);const v=Math.floor(R()*3);const esc=THREE.MathUtils.clamp(rr(.95,1.35)*(.55+Rr*.42),.42,1.75)*(1-.35*arriba);const alto=[1.25,.95,.72][v]*esc;
+ const dir=new THREE.Vector3(Math.sin(phi)*Math.cos(-.32),Math.sin(-rr(.12,.5)+arriba*.55),Math.cos(phi)*Math.cos(-.32)).normalize();const base=Math.max(0,Rr-alto*rr(.78,.95));const p=new THREE.Vector3(Math.sin(phi)*base,-y/U+rr(-.08,.08)+alto*.25,Math.cos(phi)*base);
+ const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),R()*6.283));lista[v].push(new THREE.Matrix4().compose(p,q,new THREE.Vector3(esc,esc,esc)));nInst++}}
+// guia superior
+for(let k=0;k<3;k++)lista[2].push(new THREE.Matrix4().compose(new THREE.Vector3(rr(-.03,.03),-(A.punta+560)/U,.05*k),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),k*2.1),new THREE.Vector3(.62,.95,.62)));
+const ramas=new THREE.Group();lista.forEach((L,v)=>{for(const [ge,ma] of vars[v]){const im=new THREE.InstancedMesh(ge,prep(ma,/twig/.test(ma.name)),L.length);L.forEach((m,i)=>im.setMatrixAt(i,m));im.frustumCulled=false;ramas.add(im)}});s.add(ramas);
+// esferas
+const mat=(c,ro,me=1)=>new THREE.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,clearcoat:.8,clearcoatRoughness:.08,envMapIntensity:1.5});
+const mats=[mat(0xb01018,.12,.75),mat(0x8c0d16,.42,.6),mat(0xd9a441,.14),mat(0xc99a4a,.42),mat(0xd4681c,.18,.85)];const oro=mat(0xd8b061,.25);
+const fuera=(x,y,ra,esc=1.22)=>M.fotos.every(f=>{const w=(f.foto[0]+68)*esc/2,hh=(f.foto[1]+180)*esc/2;const dx=Math.max(0,Math.abs(x-f.x)-w),dy=Math.max(0,Math.abs(y-f.y)-hh);return Math.hypot(dx,dy)>ra*.25-20});
+const esferas=[];let guard=0;while(esferas.length<120&&guard++<20000){const y=rr(A.punta+500,A.base-60);const R1=radio(y)*U;const x=rr(-R1*.98,R1*.98);const ra=rr(70,138);if(!fuera(x,y,ra))continue;if(esferas.some(e=>Math.hypot(e.x-x,e.y-y)<(e.ra+ra)*1.35))continue;esferas.push({x,y,ra,m:Math.floor(R()*5)})}
+const sg=new THREE.SphereGeometry(1,64,48),cg=new THREE.CylinderGeometry(.2,.22,.2,24);
+for(const e of esferas){const Rr=radio(e.y);const z=Math.sqrt(Math.max(0,Rr*Rr-(e.x/U)**2))+.02;const m=new THREE.Mesh(sg,mats[e.m]);m.scale.setScalar(e.ra/U);m.position.set(e.x/U,-e.y/U,z);s.add(m);const c=new THREE.Mesh(cg,oro);c.scale.setScalar(e.ra/U);c.position.set(e.x/U,-e.y/U+e.ra*1.07/U,z);s.add(c)}
+// regalos
+const papel=(c,ro=.55)=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).multiplyScalar(.26),roughness:ro,metalness:.05,clearcoat:.25,envMapIntensity:.6});
+const cinta=(c)=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).multiplyScalar(.6),roughness:.3,metalness:.45,clearcoat:.5,envMapIntensity:1});
+const regalo=(x,yb,z,w,hh,d,c,cc,rot)=>{const G=new THREE.Group();G.add(new THREE.Mesh(new RoundedBoxGeometry(w,hh,d,4,.02),papel(c)));const m=cinta(cc);const a=new THREE.Mesh(new THREE.BoxGeometry(w*.15,hh+.012,d+.012),m),b=new THREE.Mesh(new THREE.BoxGeometry(w+.012,hh+.012,d*.15),m);G.add(a,b);for(const sg2 of [-1,1]){const l=new THREE.Mesh(new THREE.TorusGeometry(w*.15,w*.045,16,40),m);l.scale.set(1.25,.8,1.6);l.position.set(sg2*w*.17,hh/2+w*.1,d*.1);l.rotation.z=sg2*.45;l.rotation.y=sg2*.5;G.add(l)}const n=new THREE.Mesh(new THREE.SphereGeometry(w*.07,24,16),m);n.position.set(0,hh/2+w*.06,d*.12);G.add(n);G.position.set(x,-yb/U+hh/2,z);G.rotation.y=rot;s.add(G)};
+regalo(-1.95,6330,3.5,1.1,.5,.9,0x8c1018,0xd9b05c,.35);regalo(-.75,6370,3.9,.9,.62,.9,0xeadfc8,0x9c1119,-.3);regalo(.42,6350,3.8,1.2,.55,.9,0x123f2c,0xd9b05c,.2);regalo(1.62,6340,3.6,.95,.58,.85,0xc9581a,0xf0e4c8,-.45);regalo(2.65,6300,3.2,.85,.5,.8,0x8c1018,0xeadfc8,.5);regalo(-2.95,6300,3.1,.75,.48,.75,0x123f2c,0xc9581a,-.3);
+// luces
+const amb=new THREE.HemisphereLight(0xbfd4ff,0x2a1408,.5),k1=new THREE.DirectionalLight(0xffc98a,1.6),k2=new THREE.DirectionalLight(0xffb060,.8);k1.position.set(-3,5,7);k2.position.set(5,-1,6);s.add(amb,k1,k2);
+window.pase=n=>{if(n==='base'){s.environmentIntensity=.42;amb.intensity=.35;k1.intensity=.55;k2.intensity=.2;r.toneMappingExposure=.85}else{s.environmentIntensity=1.0;amb.intensity=.5;k1.intensity=3.2;k2.intensity=2.6;r.toneMappingExposure=1.25}};
+window.tile=(x0,y0,w,hh,W,H)=>{r.setSize(W,H);const c=new THREE.OrthographicCamera(x0/U,(x0+w)/U,-y0/U,-(y0+hh)/U,.01,60);c.position.set(0,0,30);c.updateProjectionMatrix();r.render(s,c);return r.domElement.toDataURL('image/png')};
+
+window.sprite=async(k,W,H)=>{const S=new THREE.Scene();S.environment=h;S.add(amb.clone(),k1.clone(),k2.clone());r.setSize(W,H);let c;
+ if(k.startsWith('rama')){const i=+k[4]%3,az=[.2,1.3,2.5,4.0][+k[4]];const G=new THREE.Group();for(const [ge,ma] of vars[i]){const m2=ma.clone();if(/twig/.test(ma.name)){m2.color.setRGB(.34,.80,.45);m2.side=THREE.DoubleSide;m2.envMapIntensity=.6}G.add(new THREE.Mesh(ge,m2))}G.rotation.y=az;const O=new THREE.Group();O.add(G);const alto=[1.3,.97,.76][i];O.scale.setScalar(1/alto);S.add(O);c=new THREE.OrthographicCamera(-.5*W/H,.5*W/H,1.01,-.01,.01,20);c.position.set(0,0,5)}
+ if(k.startsWith('esfera')){const m=mats[+k[6]].clone();const e=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),m);S.add(e);const c1=new THREE.Mesh(new THREE.CylinderGeometry(.19,.215,.2,48),oro);c1.position.y=1.06;S.add(c1);const t=new THREE.Mesh(new THREE.TorusGeometry(.1,.022,16,48),oro);t.position.y=1.24;S.add(t);c=new THREE.OrthographicCamera(-1.1*W/H,1.1*W/H,1.4,-1.1*2+1.3,.01,20);c.top=1.4;c.bottom=-1.1;c.left=-1.25*W/H;c.right=1.25*W/H;c.position.set(0,0,6)}
+ if(k==='estrella'){const v=[],P=(a,q)=>[Math.sin(a)*q,Math.cos(a)*q];for(let i=0;i<10;i++){const a=i*Math.PI/5,b=(i+1)*Math.PI/5,q=i%2?.42:1,w=i%2?1:.42;const [x1,y1]=P(a,q),[x2,y2]=P(b,w);v.push(0,0,.34,x2,y2,0,x1,y1,0)}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(v,3));G.computeVertexNormals();const m=new THREE.MeshPhysicalMaterial({color:0xf3cd78,roughness:.46,metalness:.9,envMapIntensity:3.2,side:THREE.DoubleSide,flatShading:true,clearcoat:.4});S.add(new THREE.Mesh(G,m));c=new THREE.OrthographicCamera(-1.06,1.06,1.06,-1.06,.01,20);c.position.set(0,0,5)}
+ c.updateProjectionMatrix();r.render(S,c);return r.domElement.toDataURL('image/png')};
+window.info={nInst,esferas:esferas.length};window.ready=1</script>

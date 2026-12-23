@@ -1,0 +1,9 @@
+node_modules/
+.remotion/
+out/frame*.png
+out/revision/
+
+# El repositorio es publico: las fotos del equipo y el video no se suben.
+public/fotos/
+out/*.mp4
+out/*.jpg

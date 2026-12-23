@@ -1,0 +1,20 @@
+{
+  "name": "mhorizon-navidad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MHORIZON · Video navideño con las fotos del año, 1920x1080, 30 fps (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Navidad out/mhorizon-navidad-2026.mp4",
+    "still": "remotion still Navidad out/frame.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/media": "^4.0.551",
+    "@types/react": "^18.3.33",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.551",
+    "typescript": "^5.9.3"
+  }
+}
