@@ -40,3 +40,5 @@ Si Remotion no puede descargar su navegador, añade `--browser-executable=/ruta/
 - **Logotipo:** reconstruido a partir de las tazas de las fotos (`Marca` en `src/Titulos.tsx`). Conviene sustituirlo por el archivo oficial.
 
 `herramientas/` guarda los scripts con los que se generaron los marcos, la sala, el árbol y la música.
+
+El MP4 que sale de Remotion pesa unos 150 MB. Las copias de entrega se generan con FFmpeg: 1080p para presentar y `-whatsapp.mp4` a 720p, por debajo de los 16 MB que admite WhatsApp como video.
