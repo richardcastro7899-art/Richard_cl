@@ -250,7 +250,10 @@ const pintarFoto = (x: CanvasRenderingContext2D, R: Recursos, f: Foto, i: number
   // ramas y esfera que abrazan la foto sin tapar rostros
   const viento = Math.sin(t * 0.8 + i) * 0.7;
   ramaSobre(x, R, i % 4, f.x + lado * (f.W / 2 + 165), f.y - f.H / 2 - 135, -lado * 83 + viento, 0.62, i % 3 === 0);
-  ramaSobre(x, R, (i + 2) % 4, f.x - lado * (f.W / 2 + ((i + 2) % 4 === 2 ? 310 : 205)), f.y - f.H / 2 - 60, -lado * 168 - viento, 0.6, i % 2 === 0);
+  // la rama interior de la 12 caeria sobre los globos de la 11, su vecina
+  // y la de la 10 se arrima a su foto para no tocar a nadie en la 8
+  const interior = f.id === 10 ? 95 : (i + 2) % 4 === 2 ? 310 : 205;
+  if (f.id !== 12) ramaSobre(x, R, (i + 2) % 4, f.x - lado * (f.W / 2 + interior), f.y - f.H / 2 - 60, -lado * 168 - viento, 0.6, i % 2 === 0);
   adornoEsfera(
     x,
     R,
