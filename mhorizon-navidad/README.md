@@ -1,6 +1,6 @@
 # MHORIZON · Navidad 2026
 
-Video navideño con las 13 fotos del año, hecho con [Remotion](https://www.remotion.dev). Las fotos cuelgan como adornos de un árbol gigante: la cámara lo recorre foto por foto y al final se aleja y muestra el árbol completo.
+Video navideño con las fotos del año: 13 colgadas del árbol y una en la estrella, hecho con [Remotion](https://www.remotion.dev). Las fotos cuelgan como adornos de un árbol gigante: la cámara lo recorre foto por foto y al final se aleja y muestra el árbol completo.
 
 | | |
 |---|---|
@@ -15,12 +15,13 @@ Video navideño con las 13 fotos del año, hecho con [Remotion](https://www.remo
 - **Posición y tamaño de cada foto en el árbol:** `src/mundo.json`.
 - **Reemplazar una foto:** guardar la nueva como `<número>.jpg` y volver a generar los marcos con
   `python3 herramientas/marcos.py <carpeta_fotos> src/mundo.json public/fotos`.
+- **Foto de la estrella:** `python3 herramientas/estrella_foto.py <foto.jpg> public/fotos/estrella.webp`. El centro, el radio y el contorno del gorro están medidos sobre la foto actual; con otra foto hay que ajustarlos en el script, igual que `LUCES_FOTO` en `src/escena.ts`.
 
 Cada llegada de cámara cae en un compás del villancico (`src/tiempos.json`), así que conviene mover los pulsos de `RECORRIDO` de 3 en 3.
 
 ## Fotos y video fuera del repositorio
 
-`public/fotos/` y `out/*.mp4` están en `.gitignore` porque este repositorio es público y las fotos muestran a personas del equipo. Para volver a generar el video desde un clon, hay que guardar las 13 fotos originales como `1.jpg` … `13.jpg` y ejecutar `herramientas/marcos.py` como se indica arriba.
+`public/fotos/` y `out/*.mp4` están en `.gitignore` porque este repositorio es público y las fotos muestran a personas del equipo. Para volver a generar el video desde un clon, hay que guardar las 13 fotos originales como `1.jpg` … `13.jpg` y la de la estrella aparte, y ejecutar `herramientas/marcos.py` y `herramientas/estrella_foto.py` como se indica arriba.
 
 ## Uso
 
@@ -34,7 +35,7 @@ Si Remotion no puede descargar su navegador, añade `--browser-executable=/ruta/
 
 ## Créditos y licencias
 
-- **Música:** «We Wish You a Merry Christmas», Kevin MacLeod ([incompetech.com](https://incompetech.com)), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La licencia obliga a mantener el crédito; ya aparece en el plano final. La pista fue recortada y se le añadió reverberación al final.
+- **Música:** «We Wish You a Merry Christmas», Kevin MacLeod ([incompetech.com](https://incompetech.com)), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La licencia pide dar crédito aunque el uso no sea comercial. El video no lo muestra, así que debe ir en el texto con el que se comparta. La pista fue recortada y se le añadió reverberación al final.
 - **Sala y abeto:** [Poly Haven](https://polyhaven.com) (Christmas Photo Studio 01, Fir Sapling), CC0.
 - **Tipografías:** Style Script, La Belle Aurore, Fraunces y Red Hat Display, SIL OFL 1.1.
 - **Logotipo:** reconstruido a partir de las tazas de las fotos (`Marca` en `src/Titulos.tsx`). Conviene sustituirlo por el archivo oficial.

@@ -53,6 +53,7 @@ export const cargarEscena = async (): Promise<Recursos> => {
     apagadoLejos: 'escena/arbol-apagado-lejos.webp',
     encendidoLejos: 'escena/arbol-encendido-lejos.webp',
     estrella: 'escena/estrella.webp',
+    medallon: 'fotos/estrella.webp',
   };
   for (let i = 0; i < 4; i++) n[`rama${i}`] = `escena/rama${i}.webp`;
   for (let i = 0; i < 5; i++) n[`esfera${i}`] = `escena/esfera${i}.webp`;
@@ -270,6 +271,9 @@ const pintarFoto = (x: CanvasRenderingContext2D, R: Recursos, f: Foto, i: number
 /* Estrella                                                          */
 /* ---------------------------------------------------------------- */
 
+/** Bombillas de la serie, en pixeles de la foto original (ver herramientas/estrella_foto.py). */
+const LUCES_FOTO = [[313, 379], [709, 419], [731, 660], [377, 638], [355, 684], [567, 834], [635, 815], [612, 905], [316, 884], [781, 984]];
+
 const pintarEstrella = (x: CanvasRenderingContext2D, R: Recursos, t: number) => {
   const on = tramo(t, T.estrella - 0.04, T.estrella + 0.22, Easing.out(Easing.quad));
   const golpe = t > T.estrella ? Math.exp(-(t - T.estrella) * 1.9) : 0;
@@ -311,6 +315,23 @@ const pintarEstrella = (x: CanvasRenderingContext2D, R: Recursos, t: number) => 
     x.globalCompositeOperation = 'lighter';
     x.globalAlpha = 0.34 * on + 0.35 * golpe;
     x.drawImage(R.haloGrande, -r * 0.9, -r * 0.9, r * 1.8, r * 1.8);
+  }
+  // foto en el centro: apagada hasta que la estrella se enciende
+  x.globalCompositeOperation = 'source-over';
+  x.globalAlpha = 1;
+  const m = r * 0.875 * (1 + 0.07 * golpe);
+  x.filter = `brightness(${on < 1 ? 0.34 + 0.68 * on : 1.02 + 0.22 * golpe})`;
+  x.drawImage(R.medallon, -m, -m, m * 2, m * 2);
+  x.filter = 'none';
+  if (on > 0) {
+    // titilan las luces que ya estan en la foto
+    x.globalCompositeOperation = 'lighter';
+    const k = ((r * 0.53) / 372) * (1 + 0.07 * golpe);
+    LUCES_FOTO.forEach(([lx, ly], i) => {
+      const b = r * 0.11 * (0.75 + 0.25 * Math.sin(t * 5.1 + i * 2.3));
+      x.globalAlpha = on * (0.32 + 0.3 * Math.sin(t * (2.4 + azar(i) * 2) + i * 1.9) + 0.35 * golpe);
+      x.drawImage(R.halo, (lx - 530) * k - b, (ly - 655) * k - b, b * 2, b * 2);
+    });
   }
   x.restore();
 };
@@ -555,7 +576,7 @@ export const pintar = (x: CanvasRenderingContext2D, R: Recursos, frame: number) 
     x.globalCompositeOperation = 'source-over';
   }
   destellos(x, R, t, T.encendido, ANCHO / 2, ALTO / 2, 90);
-  destellos(x, R, t, T.estrella, ANCHO / 2 - 420, ALTO / 2 - 60, 80);
+  destellos(x, R, t, T.estrella, ANCHO / 2 - ESTRELLA.dx, ALTO / 2 - 60, 80);
   destellos(x, R, t, T.cierre + 0.1, 520, 470, 60);
   nieve(x, R, t);
 

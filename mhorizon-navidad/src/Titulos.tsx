@@ -118,7 +118,7 @@ export const Titulos: React.FC = () => {
       {t > T.gracias - 0.4 && t < T.alejar + 0.6 ? (
         <AbsoluteFill style={{opacity: 1 - salG}}>
           <Sombra x={1330} y={520} w={1500} h={900} o={v(t, T.gracias - 0.4, T.gracias + 0.4) * 0.9} />
-          <div style={{position: 'absolute', left: 890, top: 330}}>
+          <div style={{position: 'absolute', left: 945, top: 330}}>
             <div>
               <Escrito t={t} desde={T.gracias} dura={0.85} tam={158}>
                 {TEXTOS.gracias[0]}
@@ -158,19 +158,6 @@ export const Titulos: React.FC = () => {
             <div style={{marginTop: 74, marginLeft: 8, opacity: v(t, T.marca, T.marca + 0.8)}}>
               <Marca alto={44} />
             </div>
-          </div>
-          <div
-            style={{
-              position: 'absolute',
-              left: 112,
-              bottom: 44,
-              fontFamily: TEXTO,
-              fontSize: 19,
-              color: 'rgba(255,240,215,.72)',
-              opacity: v(t, T.credito, T.credito + 0.8),
-            }}
-          >
-            {TEXTOS.credito}
           </div>
         </AbsoluteFill>
       ) : null}

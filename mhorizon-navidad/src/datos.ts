@@ -20,7 +20,6 @@ export const TEXTOS = {
   gracias: ['Gracias por hacer', 'brillar este año'],
   cierre: 'Feliz Navidad',
   deseo: 'y un 2027 lleno de momentos juntos',
-  credito: 'Música: «We Wish You a Merry Christmas», Kevin MacLeod (incompetech.com) · CC BY 4.0',
 };
 
 /** Orden de recorrido, frase manuscrita y pulso musical en que la camara llega a cada foto. */
@@ -34,7 +33,7 @@ export const RECORRIDO: Array<{id: number; frase: string; pulso: number}> = [
   {id: 5, pulso: 115, frase: 'Con globos, girasoles y pastel'},
   {id: 3, pulso: 124, frase: 'Primero, la foto formal'},
   {id: 7, pulso: 133, frase: 'y después, la de verdad'},
-  {id: 11, pulso: 142, frase: 'Un atardecer y un deseo'},
+  {id: 11, pulso: 142, frase: 'El cumpleaños de nuestro jefe'},
   {id: 12, pulso: 151, frase: 'y todos cerca para celebrarlo'},
   {id: 4, pulso: 160, frase: 'La fiesta también salió de la oficina'},
   {id: 2, pulso: 241, frase: 'Mostramos lo que hicimos'},
@@ -57,7 +56,6 @@ export const T = {
   cierre: pulso(289),
   deseo: pulso(295),
   marca: pulso(301),
-  credito: pulso(301) + 1.2,
 };
 
 export type Foto = {id: number; x: number; y: number; w: number; h: number; W: number; H: number; giro: number; frase: string; llega: number; zoom: number};
@@ -72,4 +70,5 @@ export const FOTOS: Foto[] = RECORRIDO.map((r) => {
 });
 export const MARCO = m;
 export const ARBOL = mundo.arbol;
-export const ESTRELLA = mundo.estrella;
+/** El radio crece respecto al del arbol para que la foto del centro se vea bien. */
+export const ESTRELLA = {...mundo.estrella, r: mundo.estrella.r * 1.27, dx: 470};

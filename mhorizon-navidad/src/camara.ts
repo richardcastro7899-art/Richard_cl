@@ -15,7 +15,7 @@ type Parada = {t: number; x: number; y: number; z: number; d: number; r: number}
 const paradas: Parada[] = [
   {t: T.zambullida + 0.4, x: -1500, y: 4150, z: 0.62, d: 0.1, r: 0},
   ...FOTOS.map((f, i) => ({t: f.llega, x: f.x, y: f.y, z: f.zoom, d: f.llega < T.encendido - 0.1 ? 1.5 : 1.02, r: (i % 2 ? 1 : -1) * 0.35})),
-  {t: T.estrella, x: ESTRELLA.x + 420, y: ESTRELLA.y + 60, z: 1, d: 1.5, r: 0},
+  {t: T.estrella, x: ESTRELLA.x + ESTRELLA.dx, y: ESTRELLA.y + 60, z: 1, d: 1.5, r: 0},
 ];
 
 // Encuadre final: el arbol completo a la derecha y el saludo a la izquierda.
