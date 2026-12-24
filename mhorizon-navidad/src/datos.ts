@@ -33,7 +33,7 @@ export const RECORRIDO: Array<{id: number; frase: string; pulso: number}> = [
   {id: 5, pulso: 115, frase: 'Con globos, girasoles y pastel'},
   {id: 3, pulso: 124, frase: 'Primero, la foto formal'},
   {id: 7, pulso: 133, frase: 'y después, la de verdad'},
-  {id: 11, pulso: 142, frase: 'El cumpleaños de nuestro jefe'},
+  {id: 11, pulso: 142, frase: 'Y sumamos más y más cumpleaños'},
   {id: 12, pulso: 151, frase: 'y todos cerca para celebrarlo'},
   {id: 4, pulso: 160, frase: 'La fiesta también salió de la oficina'},
   {id: 2, pulso: 241, frase: 'Mostramos lo que hicimos'},
