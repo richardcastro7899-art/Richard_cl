@@ -108,7 +108,7 @@ function initMotion(){
   /* ---- noticias: los periódicos se reparten desde la portada principal ---- */
   var pz=$$('#npA .np-i');
   gsap.set(pz,{autoAlpha:0,x:wide?-90:70,y:wide?46:0,rotation:function(i){return wide?(i%2?5:-4):3}});
-  onView($('#np'),function(){gsap.to(pz,{autoAlpha:1,x:0,y:0,rotation:0,duration:1,stagger:.08,ease:'power3.out',clearProps:'all'})});
+  onView($('#npA'),function(){gsap.to(pz,{autoAlpha:1,x:0,y:0,rotation:0,duration:1,stagger:.08,ease:'power3.out',clearProps:'all'})});
 
   /* ---- conócelos: las filas entran por los lados; la lista aparece en orden ---- */
   scrubIn($('#row1'),{x:-120,autoAlpha:0},{x:0,autoAlpha:1},{trigger:'#rows',start:'top 100%',end:'top 78%'});

@@ -5,14 +5,13 @@
 .vp [aria-pressed="true"],.vp [aria-pressed="true"]:hover{background:var(--zarena);color:var(--zink)}
 .vp button:focus-visible{outline:3px solid var(--zarena);outline-offset:2px}
 .vp small{padding:0 14px 0 8px;font-size:15px;color:#C9D6CE;white-space:nowrap}
-.ck:not([hidden])~.vp{right:450px}.ed-on .vp{right:460px}.vp.is-hoja{right:auto!important;left:20px}
+.ck:not([hidden])~.vp{right:450px}.vp.is-hoja{right:auto!important;left:20px}
 .vp-hoja{position:fixed;inset:0;z-index:98;overflow-y:auto;overscroll-behavior:contain;background:#fff}
 .vp-hoja[hidden]{display:none}
-.vp-web .ed-p{display:none}
 @media (max-width:899px){
-  .vp,.vp.is-hoja,.ed-on .vp,.ck:not([hidden])~.vp{right:auto!important;left:50%}.vp small{display:none}
+  .vp,.vp.is-hoja,.ck:not([hidden])~.vp{right:auto!important;left:50%}.vp small{display:none}
   .vp{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:84}
   .vp.is-lejos{translate:-50% -170px}
-  .vp.is-hoja{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:99}
+  .vp.is-hoja{top:calc(14px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:99}
   .vp button{font-size:15.5px;padding:0 18px;white-space:nowrap}
 }

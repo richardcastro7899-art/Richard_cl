@@ -1,7 +1,7 @@
 /* ======================  LO QUE GUARDÓ EL EQUIPO DE SACHA  ======================
-   Esta página no trae el editor: ni botones ni código. El editor (panel/editor.js) se añade solo dentro del panel:
-   · en la web publicada, panel.php lo agrega después de comprobar el usuario y la contraseña;
-   · en Claude, la intranet (panel/intranet.js) lo carga solo si la cuenta puede editar la página. */
+   Esta página no trae el editor: ni botones ni código. La intranet (panel/editor.js) se añade solo para el equipo:
+   · en la web publicada, intranet.php la agrega después de comprobar el usuario y la contraseña;
+   · en Claude, panel/intranet.js la carga solo si la cuenta puede editar la página. */
 CT.aplica=function(c){CT.g=c||{};try{localStorage.setItem('sacha-contenido',JSON.stringify(CT.g))}catch(e){}SECS.forEach(function(k){CT.set(k,CT.g[k]||null)})};
 CT.ya=new Promise(function(ok){
   if(CT.IA)claude.use('db').then(function(db){
@@ -13,7 +13,7 @@ CT.ya=new Promise(function(ok){
   }).catch(function(){});
   else if(/^http/.test(location.protocol))fetch('contenido.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(c){CT.listo=true;CT.aplica(c);ok()});
 });
-window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,prMedio:prMedio,prFecha:prFecha,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
+window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,ytHtml:ytHtml,rCard:rCard,ptCard:ptCard,fxHTML:fxHTML,prCard:prCard,prMedio:prMedio,prFecha:prFecha,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
 /*<claude>*/
 if(CT.IA)(function(){   /* a quien puede editar el artifact se le ofrece ver también la intranet (panel/intranet.js) */
   function pide(){return /^#(panel|intranet)\b/.test(location.hash)}

@@ -1,1 +1,1 @@
-<?php header('Location: ../panel.php', true, 302);
+<?php header('Location: ../intranet.php', true, 302);

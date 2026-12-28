@@ -1,5 +1,6 @@
 <?php
-/* ======================  PANEL DE SACHA  ======================
+/* ======================  INTRANET DE SACHA  ======================
+   Se entra por https://<la web>/intranet
    Solo el equipo de Sacha puede cambiar la web. Aquí se comprueba el usuario y la contraseña; la página pública
    no tiene botones ni código de edición. Funciona en cualquier hosting con PHP 7.4 o superior, sin base de datos.
    Los usuarios quedan en panel/datos/, los cambios en contenido.json y las fotos y videos en assets/editor/. */
@@ -59,10 +60,10 @@ function va(string $a = ''): void { header('Location: ' . basename($_SERVER['SCR
 function campo(string $n, string $l, string $tipo = 'text', string $auto = 'off', string $v = '', string $ayuda = ''): string {
     return "<label for=\"$n\">" . e($l) . "</label><input id=\"$n\" name=\"$n\" type=\"$tipo\" autocomplete=\"$auto\" value=\"" . e($v) . '" required' . ($ayuda ? " aria-describedby=\"$n-a\"" : '') . '>' . ($ayuda ? "<small id=\"$n-a\">" . e($ayuda) . '</small>' : '');
 }
-function hoja(string $titulo, string $cuerpo, string $error = '', bool $ancha = false): void {
+function hoja(string $titulo, string $cuerpo, string $error = ''): void {
     $v = @filemtime(RAIZ . '/panel/acceso.css');
     header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . e($titulo) . ' · Panel de Sacha</title><link rel="stylesheet" href="panel/acceso.css?v=' . $v . '"></head><body' . ($ancha ? ' class="is-ancha"' : '') . '><main><img class="logo" src="assets/logo/sacha-logo.svg" alt="Proyecto Sacha" width="150" height="56"><h1>' . e($titulo) . '</h1>'
+    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . e($titulo) . ' · Proyecto Sacha</title><link rel="stylesheet" href="panel/acceso.css?v=' . $v . '"></head><body><main><img class="logo" src="assets/logo/sacha-logo-oro.svg" alt="Proyecto Sacha" width="150" height="56"><h1>' . e($titulo) . '</h1>'
         . (!https() && !esLocal() ? '<p class="mal">Esta dirección no es segura. Entra con https:// para proteger tu contraseña.</p>' : '') . ($error ? '<p class="mal" role="alert">' . e($error) . '</p>' : '') . $cuerpo . '</main><script src="panel/acceso.js?v=' . $v . '"></script></body></html>';
     exit;
 }
@@ -98,7 +99,8 @@ function nota(string $u): array {
 }
 function deInstagram(string $u): bool { return (bool)preg_match('~^https://[\w.-]+\.(cdninstagram\.com|fbcdn\.net)/~', $u); }
 function reel(string $id): array {
-    $h = baja("https://www.instagram.com/p/$id/embed/captioned/", 4000000, 20); $m = [];
+    $m = []; $u = "https://www.instagram.com/p/$id/embed/captioned/";
+    try { $h = baja($u, 4000000, 15); } catch (RuntimeException $x) { sleep(2); $h = baja($u, 4000000, 20); }   // a veces Instagram no contesta a la primera
     $x = preg_match('/"contextJSON"\s*:\s*"((?:[^"\\\\]++|\\\\.)*+)"/', $h, $m) ? json_decode((string)json_decode('"' . $m[1] . '"'), true) : null;
     $p = $x['gql_data']['shortcode_media'] ?? []; $foto = preg_match('/class="EmbeddedMediaImage"[^>]*src="(https:[^"]+)"/', $h, $m) ? html_entity_decode($m[1]) : ($p['display_url'] ?? '');
     $t = (string)($p['edge_media_to_caption']['edges'][0]['node']['text'] ?? '');
@@ -131,7 +133,7 @@ $gente = lee('usuarios');
 /* primera vez: solo quien tiene acceso al hosting puede leer el código y crear la primera cuenta */
 if (!$gente) {
     $f = DATOS . '/codigo.php'; $m = [];
-    if (!is_file($f)) escribe($f, "<?php exit; /*\n\n   Código para crear la primera cuenta del panel:\n\n   " . strtoupper(bin2hex(random_bytes(4))) . '-' . strtoupper(bin2hex(random_bytes(4))) . "\n\n*/\n");
+    if (!is_file($f)) escribe($f, "<?php exit; /*\n\n   Código para crear la primera cuenta de la intranet:\n\n   " . strtoupper(bin2hex(random_bytes(4))) . '-' . strtoupper(bin2hex(random_bytes(4))) . "\n\n*/\n");
     preg_match('/[0-9A-F]{8}-[0-9A-F]{8}/', (string)file_get_contents($f), $m); $error = '';
     if ($post) {
         try {
@@ -146,7 +148,7 @@ if (!$gente) {
 
 $yo = yo();
 if (!$yo) {
-    if (in_array($a, ['guardar', 'subir', 'info', 'hola', 'salir'], true)) json(['error' => 'Tu sesión terminó. Vuelve a entrar: tus cambios sin guardar te esperan.'], 401);
+    if (in_array($a, ['guardar', 'subir', 'info', 'hola', 'salir', 'equipo'], true)) json(['error' => 'Tu sesión terminó. Vuelve a entrar: tus cambios sin guardar te esperan.'], 401);
     $error = '';
     if ($post) {
         $u = strtolower(txt($_POST['usuario'] ?? '', 80)); $p = null;
@@ -159,11 +161,11 @@ if (!$yo) {
             fallo($u); $error = 'El usuario o la contraseña no coinciden.';
         }
     }
-    hoja('Panel de Sacha', '<p>Entra para cambiar las fotos, los pacientes, los videos, los reels y las noticias de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">El panel usa una cookie solo para mantener tu sesión abierta.</p>', $error);
+    hoja('Intranet de Sacha', '<p>Entra para cambiar los animales, los pacientes, los videos, los reels y las noticias de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">La intranet usa una cookie solo para mantener tu sesión abierta.</p><p class="nota"><a href="./">Volver a la web</a></p>', $error);
 }
 
 /* desde aquí, todo es del equipo de Sacha */
-if ($post && !tokenBien()) { if ($a === 'equipo') va('equipo'); json(['error' => 'La página caducó. Recárgala.'], 403); }
+if ($post && !tokenBien()) { json(['error' => 'La página caducó. Recárgala.'], 403); }
 try {
     switch ($a) {
         case 'hola': $_SESSION['h'] = time(); json(['ok' => 1]);
@@ -204,27 +206,22 @@ try {
             if (($_GET['parte'] ?? '') === 'video') json(deInstagram($r['video']) ? ['vid' => publica(temporal(baja($r['video'], MAX_ARCHIVO, 120)))] : []);
             json(['t' => $r['t'], 'foto' => deInstagram($r['foto']) ? publica(temporal(baja($r['foto'], 8000000, 20))) : '', 'video' => $r['video'] !== '', 'solo' => $r['video'] === '']);
         case 'equipo':
-            $error = ''; $p = (string)($_POST['que'] ?? '');
-            if ($post) {
-                try {
-                    turno(function () use ($p, &$yo) {
-                        $l = lee('usuarios'); $u = strtolower(txt($_POST['usuario'] ?? '', 80));
-                        if ($p === 'nueva') { $n = personaNueva($_POST); foreach ($l as $x) if ($x['u'] === $n['u']) throw new DomainException('Ese usuario ya existe.'); $l[] = $n; }
-                        elseif ($p === 'quita') { if ($u === $yo['u']) throw new DomainException('No puedes quitarte a ti. Pídeselo a otra persona del equipo.'); $l = array_values(array_filter($l, fn($x) => $x['u'] !== $u)); }
-                        elseif ($p === 'clave') { foreach ($l as &$x) if ($x['u'] === $u) { $x['c'] = cifra((string)($_POST['clave'] ?? '')); if ($u === $yo['u']) $_SESSION['s'] = sello($x); } unset($x); }
-                        anota('usuarios', $l);
-                    });
-                    $_SESSION['dicho'] = ['nueva' => 'Persona añadida. Pásale su usuario y su contraseña.', 'quita' => 'Acceso quitado.', 'clave' => 'Contraseña cambiada.'][$p] ?? ''; va('equipo');
-                } catch (DomainException $x) { $error = $x->getMessage(); }
-            }
-            $h = ''; foreach (lee('usuarios') as $u) $h .= '<li><div><b>' . e($u['n']) . ($u['u'] === $yo['u'] ? ' (tú)' : '') . '</b><span>' . e($u['u']) . '</span></div><details><summary>' . ($u['u'] === $yo['u'] ? 'Cambiar mi contraseña' : 'Cambiar acceso') . '</summary><form method="post">' . oculto() . '<input type="hidden" name="que" value="clave"><input type="hidden" name="usuario" value="' . e($u['u']) . '"><label>Nueva contraseña<input name="clave" type="password" autocomplete="new-password" minlength="10" required></label><button>Guardar contraseña</button></form>' . ($u['u'] === $yo['u'] ? '' : '<form method="post" data-confirma="¿Seguro? Toca otra vez">' . oculto() . '<input type="hidden" name="que" value="quita"><input type="hidden" name="usuario" value="' . e($u['u']) . '"><button class="suave">Quitar acceso</button></form>') . '</details></li>';
-            $dicho = $_SESSION['dicho'] ?? ''; unset($_SESSION['dicho']); $n = $p === 'nueva' && $error;
-            hoja('Equipo', ($dicho ? '<p class="bien" role="status">' . e($dicho) . '</p>' : '') . '<p>Solo estas personas pueden cambiar la web.</p><ul>' . $h . '</ul><h2>Añadir a alguien del equipo</h2><form method="post">' . oculto() . '<input type="hidden" name="que" value="nueva">' . campo('nombre', 'Nombre', 'text', 'off', $n ? (string)$_POST['nombre'] : '') . campo('usuario', 'Usuario o correo', 'text', 'off', $n ? (string)$_POST['usuario'] : '') . campo('clave', 'Contraseña para empezar', 'password', 'new-password', '', 'Al menos 10 caracteres. Podrá cambiarla después.') . '<button>Añadir</button></form><p class="nota"><a href="' . e(basename($_SERVER['SCRIPT_NAME'])) . '">Volver al panel</a></p>', $error, true);
+            $p = (string)($_POST['que'] ?? '');
+            if ($post) turno(function () use ($p, $yo) {
+                $l = lee('usuarios'); $u = strtolower(txt($_POST['usuario'] ?? '', 80));
+                if ($p === 'nueva') { $n = personaNueva($_POST); foreach ($l as $x) if ($x['u'] === $n['u']) throw new DomainException('Ese usuario ya existe.'); $l[] = $n; }
+                elseif ($p === 'quita') { if ($u === $yo['u']) throw new DomainException('No puedes quitarte a ti. Pídeselo a otra persona del equipo.'); $l = array_values(array_filter($l, fn($x) => $x['u'] !== $u)); }
+                elseif ($p === 'clave') { foreach ($l as &$x) if ($x['u'] === $u) { $x['c'] = cifra((string)($_POST['clave'] ?? '')); if ($u === $yo['u']) $_SESSION['s'] = sello($x); } unset($x); }
+                else throw new DomainException('Petición no válida.');
+                anota('usuarios', $l);
+            });
+            json(['dicho' => ['nueva' => 'Persona añadida. Pásale su usuario y su contraseña.', 'quita' => 'Acceso quitado.', 'clave' => 'Contraseña cambiada.'][$p] ?? '',
+                'gente' => array_map(fn($u) => ['u' => $u['u'], 'n' => $u['n'], 'yo' => $u['u'] === $yo['u']], lee('usuarios'))]);
         default:
-            /* la misma página que ve el público, con el editor añadido */
+            /* la misma página que ve el público, con la intranet encima */
             $f = is_file(RAIZ . '/sacha-zaizoo-3.html') ? 'sacha-zaizoo-3.html' : 'index.html'; $h = (string)file_get_contents(RAIZ . "/$f"); $v = @filemtime(RAIZ . '/panel/editor.js');
             $d = json_encode(['url' => basename($_SERVER['SCRIPT_NAME']), 'token' => $_SESSION['token'], 'nombre' => $yo['n']], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-            $i = stripos($h, '<head>') + 6; $h = substr($h, 0, $i) . "<meta name=\"robots\" content=\"noindex\"><script>window.SACHA_PANEL=$d</script>" . substr($h, $i);
+            $i = stripos($h, '<head>') + 6; $h = substr($h, 0, $i) . "<meta name=\"robots\" content=\"noindex\"><style>.ed-on body>*:not(.ed){visibility:hidden}</style><script>window.SACHA_PANEL=$d;document.documentElement.classList.add('ed-on')</script>" . substr($h, $i);
             $i = strrpos($h, '</body>'); echo substr($h, 0, $i) . "<link rel=\"stylesheet\" href=\"panel/editor.css?v=$v\"><script src=\"panel/editor.js?v=$v\"></script>" . substr($h, $i);
     }
 } catch (Throwable $x) { json(['error' => $x instanceof DomainException || $x instanceof RuntimeException ? $x->getMessage() : 'Algo falló en el servidor. Vuelve a intentarlo.'], $x instanceof DomainException ? 422 : 500); }
