@@ -3,30 +3,14 @@
    Se entra por https://<la web>/intranet
    Solo el equipo de Sacha puede cambiar la web. Aquí se comprueba el usuario y la contraseña; la página pública
    no tiene botones ni código de edición. Funciona en cualquier hosting con PHP 7.4 o superior, sin base de datos.
-   Los usuarios quedan en panel/datos/, los cambios en contenido.json y las fotos y videos en assets/editor/. */
+   Los usuarios y los mensajes quedan en panel/datos/, los cambios en contenido.json y las fotos y videos en assets/editor/.
+   La primera cuenta es la de la administradora: nadie puede quitarla ni cambiarle la contraseña. Las demás personas
+   pueden hacer todo lo demás, también dar o quitar accesos. */
 declare(strict_types=1);
-const RAIZ = __DIR__, DATOS = RAIZ . '/panel/datos', SUBIDAS = 'assets/editor';
+require __DIR__ . '/panel/base.php';
 const SECCIONES = ['animales', 'pacientes', 'videos', 'reels', 'prensa'];
 const MEDIOS = ['expreso.ec', 'extra.ec', 'eluniverso.com', 'elcomercio.com', 'primicias.ec', 'vistazo.com', 'eltelegrafo.com.ec', 'ecuavisa.com', 'teleamazonas.com', 'mongabay.com', 'gk.city', 'metroecuador.com.ec', 'lahora.com.ec', 'elmercurio.com.ec', 'larepublica.ec', 'kchcomunicacion.com', 'orato.world'];   // solo de estos sitios se lee el titular
-const MAX_ARCHIVO = 31457280, MAX_SECCION = 262144, HORAS = 12;
-const TAPA = "<?php http_response_code(404); exit; ?>\n";   // así, un archivo de datos nunca muestra su contenido
-ini_set('display_errors', '0');
-
-/* ---------- datos ---------- */
-function escribe(string $f, string $txt): void {
-    $t = dirname($f) . '/t' . bin2hex(random_bytes(6)) . '.php';
-    if (@file_put_contents($t, $txt) === false || !@rename($t, $f)) { @unlink($t); throw new RuntimeException('El hosting no deja escribir en la carpeta de la web. Revisa sus permisos.'); }
-}
-function lee(string $n): array { $x = @file_get_contents(DATOS . "/$n.php"); $d = $x ? json_decode(substr($x, strlen(TAPA)), true) : null; return is_array($d) ? $d : []; }
-function anota(string $n, array $d): void { escribe(DATOS . "/$n.php", TAPA . json_encode($d, JSON_UNESCAPED_UNICODE)); }
-function turno(callable $f) { $c = fopen(DATOS . '/cerrojo', 'c'); if (!$c) throw new RuntimeException('El hosting no deja escribir en panel/datos.'); flock($c, LOCK_EX); try { return $f(); } finally { flock($c, LOCK_UN); fclose($c); } }
-function prepara(): bool {
-    if (!is_dir(DATOS) && !@mkdir(DATOS, 0755, true)) return false;
-    if (!is_file(DATOS . '/.htaccess')) @file_put_contents(DATOS . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
-    if (!is_file(DATOS . '/index.php')) @file_put_contents(DATOS . '/index.php', TAPA);
-    if (!is_file(RAIZ . '/contenido.json')) @file_put_contents(RAIZ . '/contenido.json', '{}');
-    return is_writable(DATOS) && is_writable(RAIZ);
-}
+const MAX_ARCHIVO = 31457280, MAX_SECCION = 262144, HORAS = 12, COPIAS = 30, JEFA = 'Eliana Molineros';
 
 /* ---------- sesión ---------- */
 function https(): bool { return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'; }
@@ -53,9 +37,6 @@ function frenado(string $u): bool { $d = lee('intentos'); foreach (frenos($u) as
 function fallo(string $u): void { turno(function () use ($u) { $d = []; foreach (lee('intentos') as $k => $l) { $l = array_values(array_filter($l, fn($t) => $t > time() - 900)); if ($l) $d[$k] = $l; } foreach (frenos($u) as $k => $_) $d[$k][] = time(); anota('intentos', $d); }); }
 
 /* ---------- respuestas ---------- */
-function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
-function txt($v, int $n): string { $v = is_string($v) ? trim(preg_replace('/\s+/u', ' ', $v) ?? '') : ''; preg_match('/^.{0,' . $n . '}/us', $v, $m); return $m[0] ?? ''; }
-function json($d, int $c = 200): void { http_response_code($c); header('Content-Type: application/json; charset=utf-8'); echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 function va(string $a = ''): void { header('Location: ' . basename($_SERVER['SCRIPT_NAME']) . ($a ? "?a=$a" : ''), true, 303); exit; }
 function campo(string $n, string $l, string $tipo = 'text', string $auto = 'off', string $v = '', string $ayuda = ''): string {
     return "<label for=\"$n\">" . e($l) . "</label><input id=\"$n\" name=\"$n\" type=\"$tipo\" autocomplete=\"$auto\" value=\"" . e($v) . '" required' . ($ayuda ? " aria-describedby=\"$n-a\"" : '') . '>' . ($ayuda ? "<small id=\"$n-a\">" . e($ayuda) . '</small>' : '');
@@ -70,13 +51,15 @@ function hoja(string $titulo, string $cuerpo, string $error = ''): void {
 function oculto(): string { return '<input type="hidden" name="token" value="' . e($_SESSION['token']) . '">'; }
 
 /* ---------- personas ---------- */
+/* la primera cuenta es la administradora: está siempre al principio de la lista porque nadie puede quitarla */
+function esJefa(array $l, string $u): bool { return ($l[0]['u'] ?? '') === $u; }
 function personaNueva(array $p): array {
     $u = strtolower(txt($p['usuario'] ?? '', 80)); $n = txt($p['nombre'] ?? '', 40); $c = (string)($p['clave'] ?? '');
     if ($n === '') throw new DomainException('Escribe el nombre.');
     if (!preg_match('/^[a-z0-9._@+-]{3,80}$/', $u)) throw new DomainException('El usuario puede ser un correo o un nombre corto, sin espacios ni tildes.');
     return ['u' => $u, 'n' => $n, 'c' => cifra($c)];
 }
-function cifra(string $c): string { if (strlen($c) < 10) throw new DomainException('La contraseña debe tener al menos 10 caracteres.'); if (strlen($c) > 72) throw new DomainException('La contraseña es demasiado larga.'); return password_hash($c, PASSWORD_DEFAULT); }
+function cifra(string $c): string { if (strlen($c) < 10) throw new DomainException('La contraseña debe tener al menos 10 caracteres.'); if (strlen($c) > 72) throw new DomainException('La contraseña es demasiado larga.'); if (strlen(count_chars($c, 3)) < 5) throw new DomainException('Esa contraseña es muy fácil de adivinar. Combina varias palabras o números.'); return password_hash($c, PASSWORD_DEFAULT); }
 
 /* ---------- traer datos de un enlace de YouTube o Instagram ---------- */
 function baja(string $url, int $max, int $seg): string {
@@ -109,46 +92,61 @@ function reel(string $id): array {
     return ['t' => txt(rtrim($t, '.'), 90), 'foto' => $foto, 'video' => $p['video_url'] ?? ''];
 }
 
-/* ---------- archivos: se aceptan por su contenido, nunca por su nombre ---------- */
-function tipo(string $f): string {
-    $b = (string)file_get_contents($f, false, null, 0, 16);
-    if (substr($b, 0, 4) === 'RIFF' && substr($b, 8, 4) === 'WEBP') $x = 'webp'; elseif (substr($b, 0, 3) === "\xFF\xD8\xFF") $x = 'jpg'; elseif (substr($b, 0, 8) === "\x89PNG\r\n\x1A\n") $x = 'png';
-    elseif (substr($b, 4, 4) === 'ftyp') return 'mp4'; elseif (substr($b, 0, 4) === "\x1A\x45\xDF\xA3") return 'webm'; else return '';
-    return @getimagesize($f) ? $x : '';
+function porVer(): int { return count(array_filter(lee('mensajes'), fn($x) => !$x['ok'])); }   // mensajes sin atender
+
+/* ---------- versiones anteriores: antes de cada cambio se guarda cómo estaba la web ---------- */
+function copias(): array { $l = array_map(fn($f) => 'copias/' . basename($f, '.php'), glob(DATOS . '/copias/[0-9]*.php') ?: []); rsort($l); return $l; }
+function guardaCopia(array $d, string $k, string $n, bool $sola = false): void {
+    if (!is_dir(DATOS . '/copias')) @mkdir(DATOS . '/copias', 0755); $l = copias(); $u = $l ? lee($l[0]) : [];
+    if (!$sola && $u && $u['n'] === $n && $u['k'] !== ['todo'] && $u['f'] > time() - 15) { $u['k'] = array_values(array_unique(array_merge($u['k'], [$k]))); $u['f'] = time(); anota($l[0], $u); return; }   // varias secciones guardadas de una vez
+    anota('copias/' . sprintf('%.4F', microtime(true)), ['f' => time(), 'n' => $n, 'k' => [$k], 'd' => $d]);
+    foreach (array_slice(copias(), COPIAS) as $x) @unlink(DATOS . "/$x.php");
 }
-function publica(string $f): string {
-    $x = tipo($f); if (!$x) { @unlink($f); throw new DomainException('Ese archivo no es una foto ni un video MP4.'); }
-    if (!is_dir(RAIZ . '/' . SUBIDAS)) @mkdir(RAIZ . '/' . SUBIDAS, 0755, true);
-    $n = SUBIDAS . '/' . date('ymd') . '-' . bin2hex(random_bytes(6)) . ".$x";
-    if (!@rename($f, RAIZ . "/$n")) throw new RuntimeException('El hosting no deja escribir en assets/editor.');
-    @chmod(RAIZ . "/$n", 0644); return $n;
-}
-function temporal(string $txt): string { $f = DATOS . '/baja-' . bin2hex(random_bytes(8)); if (file_put_contents($f, $txt) === false) throw new RuntimeException('El hosting no deja escribir en panel/datos.'); return $f; }
 
 /* ====================== acciones ====================== */
 $a = (string)($_GET['a'] ?? ''); $post = $_SERVER['REQUEST_METHOD'] === 'POST';
 if (!prepara()) hoja('Falta un permiso', '<p>El hosting no deja escribir en la carpeta de la web. En el administrador de archivos, da permiso de escritura (755) a la carpeta del sitio y a <b>panel/</b>, y recarga esta página.</p>');
 $gente = lee('usuarios');
 
-/* primera vez: solo quien tiene acceso al hosting puede leer el código y crear la primera cuenta */
-if (!$gente) {
+/* un código que solo puede leer quien tiene acceso al hosting: sirve para crear la primera cuenta y para recuperarla */
+function codigo(): string {
     $f = DATOS . '/codigo.php'; $m = [];
-    if (!is_file($f)) escribe($f, "<?php exit; /*\n\n   Código para crear la primera cuenta de la intranet:\n\n   " . strtoupper(bin2hex(random_bytes(4))) . '-' . strtoupper(bin2hex(random_bytes(4))) . "\n\n*/\n");
-    preg_match('/[0-9A-F]{8}-[0-9A-F]{8}/', (string)file_get_contents($f), $m); $error = '';
+    if (!is_file($f)) escribe($f, "<?php exit; /*\n\n   Código para la cuenta de la administradora de la intranet:\n\n   " . strtoupper(bin2hex(random_bytes(4))) . '-' . strtoupper(bin2hex(random_bytes(4))) . "\n\n*/\n");
+    preg_match('/[0-9A-F]{8}-[0-9A-F]{8}/', (string)file_get_contents($f), $m); return $m[0] ?? bin2hex(random_bytes(8));
+}
+function conCodigo(string $c): void {
+    if (!tokenBien()) throw new DomainException('La página caducó. Vuelve a intentarlo.');
+    if (frenado('primera')) throw new DomainException('Demasiados intentos. Espera 15 minutos.');
+    if (!hash_equals($c, strtoupper(txt($_POST['codigo'] ?? '', 40)))) { fallo('primera'); throw new DomainException('El código no coincide con el del archivo.'); }
+}
+
+/* primera vez: se crea la cuenta de la administradora */
+if (!$gente) {
+    $c = codigo(); $f = DATOS . '/codigo.php'; $error = '';
     if ($post) {
         try {
-            if (!tokenBien()) throw new DomainException('La página caducó. Vuelve a intentarlo.');
-            if (frenado('primera')) throw new DomainException('Demasiados intentos. Espera 15 minutos.');
-            if (!hash_equals($m[0] ?? random_bytes(8), strtoupper(txt($_POST['codigo'] ?? '', 40)))) { fallo('primera'); throw new DomainException('El código no coincide con el del archivo.'); }
-            $u = personaNueva($_POST); turno(function () use ($u) { if (lee('usuarios')) throw new DomainException('Ya existe una cuenta.'); anota('usuarios', [$u]); }); @unlink($f); abreSesion($u); va();
+            conCodigo($c); $u = personaNueva($_POST); turno(function () use ($u) { if (lee('usuarios')) throw new DomainException('Ya existe una cuenta.'); anota('usuarios', [$u]); }); @unlink($f); abreSesion($u); va();
         } catch (Exception $x) { $error = $x->getMessage(); }
     }
-    hoja('Crea la primera cuenta', '<p>En el administrador de archivos del hosting, abre <b>panel/datos/codigo.php</b> y copia el código. Así confirmamos que la web es tuya.</p><form method="post">' . oculto() . campo('codigo', 'Código del archivo', 'text', 'off', (string)($_POST['codigo'] ?? '')) . campo('nombre', 'Tu nombre', 'text', 'name', (string)($_POST['nombre'] ?? '')) . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'new-password', '', 'Al menos 10 caracteres. Una frase larga es fácil de recordar.') . '<button>Crear la cuenta</button></form>', $error);
+    hoja('Crea la cuenta de la administradora', '<p>Es la cuenta principal: puede cambiar la web y dar acceso a otras personas, y nadie más puede quitarla.</p><p>En el administrador de archivos del hosting, abre <b>panel/datos/codigo.php</b> y copia el código. Así confirmamos que la web es tuya.</p><form method="post">' . oculto() . campo('codigo', 'Código del archivo', 'text', 'off', (string)($_POST['codigo'] ?? '')) . campo('nombre', 'Nombre de la administradora', 'text', 'name', (string)($_POST['nombre'] ?? JEFA)) . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'new-password', '', 'Al menos 10 caracteres. Una frase larga es fácil de recordar.') . '<button>Crear la cuenta</button></form>', $error);
+}
+
+/* la administradora olvidó su contraseña: alguien con acceso al hosting crea panel/datos/recuperar.txt y aparece este formulario */
+$rec = glob(DATOS . '/recuperar*') ?: [];
+if ($rec && $a === '') {
+    $c = codigo(); $error = '';
+    if ($post) {
+        try {
+            conCodigo($c); $n = cifra((string)($_POST['clave'] ?? ''));
+            turno(function () use ($n) { $l = lee('usuarios'); $l[0]['c'] = $n; anota('usuarios', $l); }); foreach ($rec as $x) @unlink($x); @unlink(DATOS . '/codigo.php'); abreSesion(lee('usuarios')[0]); va();
+        } catch (Exception $x) { $error = $x->getMessage(); }
+    }
+    hoja('Nueva contraseña', '<p>Es para la cuenta de la administradora, <b>' . e($gente[0]['n']) . '</b> (usuario: ' . e($gente[0]['u']) . ').</p><p>En el administrador de archivos del hosting, abre <b>panel/datos/codigo.php</b> y copia el código.</p><form method="post">' . oculto() . campo('codigo', 'Código del archivo', 'text', 'off', (string)($_POST['codigo'] ?? '')) . campo('clave', 'Nueva contraseña', 'password', 'new-password', '', 'Al menos 10 caracteres.') . '<button>Guardar y entrar</button></form>', $error);
 }
 
 $yo = yo();
 if (!$yo) {
-    if (in_array($a, ['guardar', 'subir', 'info', 'hola', 'salir', 'equipo'], true)) json(['error' => 'Tu sesión terminó. Vuelve a entrar: tus cambios sin guardar te esperan.'], 401);
+    if (in_array($a, ['guardar', 'subir', 'info', 'hola', 'salir', 'equipo', 'mensajes', 'foto', 'copias'], true)) json(['error' => 'Tu sesión terminó. Vuelve a entrar: tus cambios sin guardar te esperan.'], 401);
     $error = '';
     if ($post) {
         $u = strtolower(txt($_POST['usuario'] ?? '', 80)); $p = null;
@@ -161,27 +159,27 @@ if (!$yo) {
             fallo($u); $error = 'El usuario o la contraseña no coinciden.';
         }
     }
-    hoja('Intranet de Sacha', '<p>Entra para cambiar los animales, los pacientes, los videos, los reels y las noticias de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">La intranet usa una cookie solo para mantener tu sesión abierta.</p><p class="nota"><a href="./">Volver a la web</a></p>', $error);
+    hoja('Intranet de Sacha', '<p>Entra para leer los mensajes de la gente y cambiar los animales, los pacientes, los videos y las noticias de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva. Si eres la administradora, sigue los pasos del archivo LEEME de la web.</p><p class="nota">La intranet usa una cookie solo para mantener tu sesión abierta.</p><p class="nota"><a href="./">Volver a la web</a></p>', $error);
 }
 
 /* desde aquí, todo es del equipo de Sacha */
 if ($post && !tokenBien()) { json(['error' => 'La página caducó. Recárgala.'], 403); }
 try {
     switch ($a) {
-        case 'hola': $_SESSION['h'] = time(); json(['ok' => 1]);
+        case 'hola': $_SESSION['h'] = time(); json(['ok' => 1, 'n' => porVer()]);
         case 'salir': if (!$post) va(); $_SESSION = []; session_destroy(); json(['ok' => 1]);
         case 'guardar':
             if (!$post) json(['error' => 'Petición no válida.'], 400);
             $b = (string)file_get_contents('php://input'); $j = strlen($b) > 2 * MAX_SECCION ? null : json_decode($b, true, 24); $k = $j['k'] ?? ''; $c = $j['c'] ?? null;
             if (!is_array($j) || !in_array($k, SECCIONES, true) || !($c === null || is_array($c)) || strlen((string)json_encode($c)) > MAX_SECCION) json(['error' => 'No se pudo leer el cambio.'], 400);
             $l = $c === null ? [] : ($c[$k === 'videos' ? 'grupos' : 'lista'] ?? null); if (!is_array($l) || $l !== array_values($l)) json(['error' => 'El cambio llegó incompleto. Vuelve a guardarlo.'], 400);
-            turno(function () use ($k, $c, $j) {
+            turno(function () use ($k, $c, $j, $yo) {
                 $f = RAIZ . '/contenido.json'; $d = json_decode((string)@file_get_contents($f), true); if (!is_array($d)) $d = [];
                 if (json_encode($d[$k] ?? null) !== json_encode($j['antes'] ?? null)) json(['error' => 'Otra persona del equipo cambió esta sección mientras editabas. Copia tus textos, descarta y recarga para ver los suyos.'], 409);
-                if ($c === null) unset($d[$k]); else $d[$k] = $c;
+                guardaCopia($d, $k, $yo['n']); if ($c === null) unset($d[$k]); else $d[$k] = $c;
                 escribe($f, (string)json_encode($d ?: new stdClass(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); @chmod($f, 0644);
                 /* borra subidas que ya no usa la web, después de dos días */
-                $t = (string)file_get_contents($f); foreach (glob(RAIZ . '/' . SUBIDAS . '/[0-9]*-*.*') ?: [] as $x) if (strpos($t, SUBIDAS . '/' . basename($x)) === false && filemtime($x) < time() - 172800) @unlink($x);
+                $t = (string)file_get_contents($f); foreach (copias() as $x) $t .= json_encode(lee($x), JSON_UNESCAPED_SLASHES); foreach (glob(RAIZ . '/' . SUBIDAS . '/[0-9]*-*.*') ?: [] as $x) if (strpos($t, SUBIDAS . '/' . basename($x)) === false && filemtime($x) < time() - 172800) @unlink($x);
             });
             json(['ok' => 1]);
         case 'subir':
@@ -210,18 +208,38 @@ try {
             if ($post) turno(function () use ($p, $yo) {
                 $l = lee('usuarios'); $u = strtolower(txt($_POST['usuario'] ?? '', 80));
                 if ($p === 'nueva') { $n = personaNueva($_POST); foreach ($l as $x) if ($x['u'] === $n['u']) throw new DomainException('Ese usuario ya existe.'); $l[] = $n; }
-                elseif ($p === 'quita') { if ($u === $yo['u']) throw new DomainException('No puedes quitarte a ti. Pídeselo a otra persona del equipo.'); $l = array_values(array_filter($l, fn($x) => $x['u'] !== $u)); }
-                elseif ($p === 'clave') { foreach ($l as &$x) if ($x['u'] === $u) { $x['c'] = cifra((string)($_POST['clave'] ?? '')); if ($u === $yo['u']) $_SESSION['s'] = sello($x); } unset($x); }
+                elseif ($p === 'quita') { if ($u === $yo['u']) throw new DomainException(esJefa($l, $u) ? 'La cuenta de la administradora no se puede quitar.' : 'No puedes quitarte a ti. Pídeselo a otra persona del equipo.'); if (esJefa($l, $u)) throw new DomainException('Nadie puede quitar a la administradora.'); $l = array_values(array_filter($l, fn($x) => $x['u'] !== $u)); }
+                elseif ($p === 'clave') { if (esJefa($l, $u) && $u !== $yo['u']) throw new DomainException('Solo la administradora puede cambiar su contraseña.'); foreach ($l as &$x) if ($x['u'] === $u) { $x['c'] = cifra((string)($_POST['clave'] ?? '')); if ($u === $yo['u']) $_SESSION['s'] = sello($x); } unset($x); }
                 else throw new DomainException('Petición no válida.');
                 anota('usuarios', $l);
             });
             json(['dicho' => ['nueva' => 'Persona añadida. Pásale su usuario y su contraseña.', 'quita' => 'Acceso quitado.', 'clave' => 'Contraseña cambiada.'][$p] ?? '',
-                'gente' => array_map(fn($u) => ['u' => $u['u'], 'n' => $u['n'], 'yo' => $u['u'] === $yo['u']], lee('usuarios'))]);
+                'gente' => array_map(fn($u, $i) => ['u' => $u['u'], 'n' => $u['n'], 'yo' => $u['u'] === $yo['u'], 'adm' => $i === 0], $l = lee('usuarios'), array_keys($l))]);
+        /* lo que envía la gente desde la web (enviar.php) */
+        case 'mensajes':
+            if ($post) turno(function () {
+                $l = lee('mensajes'); $id = (string)($_POST['id'] ?? ''); $q = (string)($_POST['que'] ?? '');
+                foreach ($l as $i => $x) if ($x['id'] === $id) { if ($q === 'borra') { @unlink(DATOS . '/foto-' . $x['id']); array_splice($l, $i, 1); } else $l[$i]['ok'] = $q === 'listo'; anota('mensajes', $l); break; }
+            });
+            json(['mensajes' => lee('mensajes')]);
+        case 'foto':
+            $f = DATOS . '/foto-' . $id = (string)($_GET['id'] ?? ''); if (!preg_match('/^[0-9a-f]{24}$/', $id) || !is_file($f)) json(['error' => 'Esa foto ya no está.'], 404);
+            header('Content-Type: image/' . (['jpg' => 'jpeg', 'png' => 'png', 'webp' => 'webp'][tipo($f)] ?? 'jpeg')); header("Content-Security-Policy: default-src 'none'"); header('Cache-Control: private, max-age=3600'); header('Content-Length: ' . filesize($f)); readfile($f); exit;
+        /* volver la web a como estaba antes de un cambio; el estado actual también queda guardado, así que se puede deshacer */
+        case 'copias':
+            if ($post) turno(function () use ($yo) {
+                $x = (string)($_POST['id'] ?? ''); if (!in_array("copias/$x", copias(), true)) throw new DomainException('Esa versión ya no está.');
+                $f = RAIZ . '/contenido.json'; $d = lee("copias/$x")['d'] ?? []; $antes = json_decode((string)@file_get_contents($f), true); guardaCopia(is_array($antes) ? $antes : [], 'todo', $yo['n'], true);
+                escribe($f, (string)json_encode($d ?: new stdClass(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); @chmod($f, 0644);
+            });
+            json(['copias' => array_map(function ($n) { $x = lee($n); return ['id' => basename($n), 'f' => $x['f'] ?? 0, 'n' => $x['n'] ?? '', 'k' => $x['k'] ?? []]; }, copias())]);
         default:
             /* la misma página que ve el público, con la intranet encima */
             $f = is_file(RAIZ . '/sacha-zaizoo-3.html') ? 'sacha-zaizoo-3.html' : 'index.html'; $h = (string)file_get_contents(RAIZ . "/$f"); $v = @filemtime(RAIZ . '/panel/editor.js');
-            $d = json_encode(['url' => basename($_SERVER['SCRIPT_NAME']), 'token' => $_SESSION['token'], 'nombre' => $yo['n']], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-            $i = stripos($h, '<head>') + 6; $h = substr($h, 0, $i) . "<meta name=\"robots\" content=\"noindex\"><style>.ed-on body>*:not(.ed){visibility:hidden}</style><script>window.SACHA_PANEL=$d;document.documentElement.classList.add('ed-on')</script>" . substr($h, $i);
-            $i = strrpos($h, '</body>'); echo substr($h, 0, $i) . "<link rel=\"stylesheet\" href=\"panel/editor.css?v=$v\"><script src=\"panel/editor.js?v=$v\"></script>" . substr($h, $i);
+            $d = json_encode(['url' => basename($_SERVER['SCRIPT_NAME']), 'token' => $_SESSION['token'], 'nombre' => $yo['n'], 'adm' => esJefa($gente, $yo['u']), 'n' => porVer()], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+            $h = (string)preg_replace('/<meta http-equiv="Content-Security-Policy" content="([^"]+)">\s*/', '', $h, 1, $csp); $no = base64_encode(random_bytes(16));
+            if ($csp) header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$no'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+            $i = stripos($h, '<head>') + 6; $h = substr($h, 0, $i) . "<meta name=\"robots\" content=\"noindex\"><style>.ed-on body>*:not(.ed){visibility:hidden}</style><script nonce=\"$no\">window.SACHA_PANEL=$d;document.documentElement.classList.add('ed-on')</script>" . substr($h, $i);
+            $i = strrpos($h, '</body>'); echo substr($h, 0, $i) . "<link rel=\"stylesheet\" href=\"panel/editor.css?v=$v\"><script src=\"panel/editor.js?v=$v\" defer></script>" . substr($h, $i);
     }
 } catch (Throwable $x) { json(['error' => $x instanceof DomainException || $x instanceof RuntimeException ? $x->getMessage() : 'Algo falló en el servidor. Vuelve a intentarlo.'], $x instanceof DomainException ? 422 : 500); }

@@ -5,10 +5,11 @@
    identidad la da la cuenta de Claude, así que no se piden ni se guardan contraseñas. */
 (function(){
   var S=window.__sacha;if(!S||S.intranet)return;
-  var CSS='',dentro=false,hoja,raiz,sel,yo='Administración',gente=[{n:yo,u:'administracion',yo:true}];
+  var CSS='',dentro=false,hoja,raiz,sel,yo='Eliana Molineros',gente=[{n:yo,u:'eliana',yo:true,adm:true}];
+  var t0=Math.round(Date.now()/1000),N=2,msj=[{id:'e1',tipo:'reporte',f:t0-5400,ok:false,situacion:'Está herido o en peligro',animal:'Ave',lugar:'Ejemplo: parque de Urdesa',gps:'',detalle:'Este es un mensaje de ejemplo.',nombre:'Persona de ejemplo',tel:'099 000 0000'},{id:'e2',tipo:'apadrina',f:t0-93600,ok:false,paciente:'Meg',especie:'Ocelote',monto:20,nombre:'Persona de ejemplo',correo:'ejemplo@correo.com'}],cop=[];
   function campo(n,l,t,v){return '<label for="'+n+'">'+l+'</label><input id="'+n+'" name="'+n+'" type="'+t+'" autocomplete="off" value="'+v+'" readonly>'}
   function entrada(mal){
-    raiz.innerHTML='<style>'+CSS+'</style><div class="cuerpo"><main><img class="logo" src="assets/logo/sacha-logo-oro.svg" alt="Proyecto Sacha" width="150" height="56"><h1 tabindex="-1">Intranet de Sacha</h1>'+(mal?'<p class="mal" role="alert">'+mal+'</p>':'')+'<p>Entra para cambiar los animales, los pacientes, los videos, los reels y las noticias de la web.</p><form>'+campo('usuario','Usuario o correo','text','administracion')+campo('clave','Contraseña','password','vista previa')+'<button>Entrar</button></form><p class="nota">Esta es una vista previa: solo toca «Entrar». En la web de la fundación, cada persona del equipo escribe aquí su propio usuario y contraseña.</p></main></div>';
+    raiz.innerHTML='<style>'+CSS+'</style><div class="cuerpo"><main><img class="logo" src="assets/logo/sacha-logo-oro.svg" alt="Proyecto Sacha" width="150" height="56"><h1 tabindex="-1">Intranet de Sacha</h1>'+(mal?'<p class="mal" role="alert">'+mal+'</p>':'')+'<p>Entra para leer los mensajes de la gente y cambiar los animales, los pacientes, los videos y las noticias de la web.</p><form>'+campo('usuario','Usuario o correo','text','eliana')+campo('clave','Contraseña','password','vista previa')+'<button>Entrar</button></form><p class="nota">Esta es una vista previa: solo toca «Entrar». En la web de la fundación, cada persona del equipo escribe aquí su propio usuario y contraseña.</p></main></div>';
     window.sachaAcceso(raiz);if(hoja.hidden){hoja.hidden=false;[].forEach.call(document.body.children,function(x){if(x!==hoja&&x!==sel&&!x.inert){x.inert=true;x._vp=1}});if(window.__lenis)__lenis.stop()}
     hoja.scrollTop=0;sel.classList.add('is-hoja');raiz.querySelector('h1').focus({preventScroll:true})}
   function quita(){if(hoja.hidden)return;hoja.hidden=true;raiz.innerHTML='';sel.classList.remove('is-hoja');[].forEach.call(document.body.children,function(x){if(x._vp){x.inert=false;x._vp=0}});if(window.__lenis)__lenis.start()}
@@ -37,7 +38,14 @@
     if(d&&d.que==='quita')gente=gente.filter(function(p){return p.yo||p.u!==d.usuario});
     return {gente:gente,dicho:d?{nueva:'Persona añadida. Pásale su usuario y su contraseña.',quita:'Acceso quitado.',clave:'Contraseña cambiada.'}[d.que]:''}}
 
-  S.intranet={nombre:yo,equipo:equipo,dentro:function(){return dentro},salir:function(){dentro=false;ir('intranet')},ir:ir};
+  /* mensajes de muestra: los de ejemplo y los que se envíen desde la web pública en esta misma visita */
+  function recibe(d){msj.unshift({id:'m'+(++N),tipo:d.tipo,f:Math.round(Date.now()/1000),ok:false,situacion:d.situacion,animal:d.animal,lugar:d.lugar,gps:d.gps,detalle:d.detalle,nombre:d.nombre,tel:d.tel,foto:d.foto?URL.createObjectURL(d.foto):'',paciente:d.paciente,especie:d.especie,monto:d.monto,correo:d.correo});if(S.intranet.avisa)S.intranet.avisa()}
+  function mensajes(d){if(d){if(d.que==='borra')msj=msj.filter(function(m){return m.id!==d.id});else msj.forEach(function(m){if(m.id===d.id)m.ok=d.que==='listo'})}return {mensajes:msj.slice()}}
+  /* versiones anteriores de esta visita */
+  function copia(d,k){cop.unshift({id:'c'+(++N),f:Math.round(Date.now()/1000),n:yo,k:k,d:JSON.parse(JSON.stringify(d))})}
+  function copias(id){var c=id&&cop.filter(function(x){return x.id===id})[0];if(id&&!c)throw {t:'Esa versión ya no está.'};if(c)copia(S.CT.g,['todo']);return {copias:cop.slice(0,30),d:c&&JSON.parse(JSON.stringify(c.d))}}
+
+  S.intranet={nombre:yo,equipo:equipo,recibe:recibe,mensajes:mensajes,copia:copia,copias:copias,dentro:function(){return dentro},salir:function(){dentro=false;ir('intranet')},ir:ir};
   sel=document.createElement('div');sel.className='vp';sel.setAttribute('role','group');sel.setAttribute('aria-label','Vista previa: elige qué ver. Los visitantes no ven este selector');
   sel.innerHTML='<button type="button" data-vp="web" aria-pressed="true">Web pública</button><button type="button" data-vp="intranet" aria-pressed="false">Intranet</button><small>Solo tú lo ves</small>';
   sel.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ir(b.dataset.vp)});

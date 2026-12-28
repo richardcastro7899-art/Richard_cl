@@ -31,7 +31,9 @@ def includes(txt):
 for srcpath, dest in PAGES:
     src = includes(rd(srcpath))
     src = src.replace("<!--MAPSVG-->", rd("assets/map/sedes-map.svg")).replace("<!--INSETSVG-->", rd("assets/map/ecuador-inset.svg"))
-    out = src.replace("/*FONTS*/", fonts).replace("/*TOKENS*/", rd("css/tokens.css")).replace("<!--SYMBOLS-->", sprite)
+    # la versión III usa la tipografía reparada y más liviana (tools/fuente_web.py)
+    f = fonts.replace(b64("assets/fonts/OktahRound-var.woff2"), b64("assets/fonts/OktahRound-web.woff2")) if "zaizoo-3" in srcpath else fonts
+    out = src.replace("/*FONTS*/", f).replace("/*TOKENS*/", rd("css/tokens.css")).replace("<!--SYMBOLS-->", sprite)
     if len(sys.argv) > 1:
         open(os.path.join(sys.argv[1], dest.replace(".html", ".artifact.html")), "w", encoding="utf-8").write(out)
     head, body = out.split("</style>", 1)

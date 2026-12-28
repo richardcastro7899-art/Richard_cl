@@ -449,3 +449,54 @@ button.reel{font:inherit}
 .zfoot-bot a:hover,.zfoot-bot .lnk:hover{color:var(--zarena)}
 @media (max-width:700px){.npv-b{padding-top:calc(74px + env(safe-area-inset-top,0px))}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- formularios que envían: reportar y apadrinar ---------- */
+.t-web{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.t-tel{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:6px 8px 6px 16px;border-radius:14px;background:var(--zsmoke);color:var(--zink)}
+.t-tel>.ic{flex:none;font-size:20px;color:var(--zgold-t)}.t-tel span{flex:1;padding:8px 0;line-height:1.4}
+.t-tel a::after{content:"";position:absolute;inset:-11px -8px}
+.t-tel a{position:relative;font-family:var(--font-display);font-weight:600;color:var(--zink);text-underline-offset:3px;white-space:nowrap}
+.safety a{font-weight:700;color:inherit;padding:10px 4px;margin:-10px 0}
+.t-ok{margin:0;font-size:17.5px;color:var(--zpar)}
+.t-gps{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:10px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;cursor:pointer;transition:background-color .25s,color .25s}
+.t-gps:hover{background:var(--zink);color:#fff}.t-gps.is-on{background:var(--zgreen);box-shadow:none;color:#fff}
+.t-err{margin-top:16px;padding:14px 18px;border-radius:14px;background:#F8E9E1;color:#7E3417}.t-err p{margin:0;color:inherit}
+#repForm .consent{margin-top:16px}#repForm .ract{margin-top:18px}
+#tmain [disabled]{cursor:default}.btn[disabled],.zbtn[disabled]{opacity:.65;pointer-events:none}
+.ap-ok h3:focus{outline:none}.ap-ok .bank{display:block;width:100%;border:0}.ap-ok p{font-size:17px}
+.ap-ok .bank dl{margin:0 0 14px}
+.ap-ok .bank dl div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;padding:7px 0;border-bottom:1px solid var(--zline);font-size:16.5px}
+.ap-ok .bank dt{color:var(--zpar)}.ap-ok .bank dd{display:flex;align-items:center;gap:10px;margin:0 0 0 auto;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.ap-ok .bank .cpy{flex:none;width:44px;height:44px;padding:0;border:0;color:var(--zpar);font-size:17px}
+.ap-ok .bank .bank-all{padding:0 20px;border:0;background:var(--zgreen);color:#fff;font-size:16px}.ap-ok .bank .bank-all:hover{background:var(--zarena);color:var(--zink)}
+.t-up{position:relative;display:inline-block}
+.t-up input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:0;cursor:pointer}
+.t-up>span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;transition:background-color .25s,color .25s}
+.t-up:hover>span{background:var(--zink);color:#fff}.t-up input:focus-visible+span{outline:3px solid var(--zgold);outline-offset:2px}
+.tq small{display:block;margin-top:2px;font-family:var(--font-text);font-weight:400;font-size:17px;letter-spacing:0;color:var(--zpar)}
+
+/* ---------- contraste sobre la trama y botones de texto dentro de un párrafo ---------- */
+.mcard-don .mcard-pat::after{background:linear-gradient(180deg,rgba(20,33,27,.94) 0%,rgba(20,33,27,.86) 52%,rgba(20,33,27,.3) 100%)}
+a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.mats a.lnk,.loc-dl a.lnk{font-weight:600;overflow-wrap:anywhere}
+
+/* ---------- celulares angostos (hasta 374 px) ---------- */
+@media (max-width:374px){
+  .hx .hx-t{font-size:clamp(33px,11.6vw,40px)}
+  .zbtn .zbtn-t{padding:0 16px;font-size:15px;white-space:nowrap}
+  .who-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who-b{min-width:0;gap:7px;padding-right:6px;font-size:15px}.who-b img,.who-b>i{width:38px;height:38px}
+  .ptabs{display:flex}.ptabs button{flex:1 1 auto;padding:0 8px;font-size:14.5px}
+  .zfoot-cols{gap:26px 18px}.zfoot .zsoc{display:grid;grid-template-columns:44px 44px;gap:8px}.zsoc a{width:44px;height:44px}
+}
+.zfoot ul .lnk{text-align:left}
+
+/* el texto de la portada empieza en la misma línea que el logo y las demás secciones */
+.hx .hx-in .hx-copy,.hx .hx-in>*{margin-left:0}
+
+/* los botones de los paneles también cambian solo de color: si además se mueven, tiemblan bajo el dedo o el cursor */
+.btn,.btn:hover,.btn:active,.zsoc a:hover{transform:none}
+.btn.urg:hover{background:var(--zink);border-color:var(--zink);color:#fff}
+/* avisos y errores: el naranja de la marca, más oscuro para que se lea bien sobre blanco */
+.fld .err,.urgtag,.consent.bad,.consent.bad label,.consent.bad span{color:#9C4327}
+.fld .err{margin-top:6px;font-size:15px;line-height:1.35;font-weight:600}

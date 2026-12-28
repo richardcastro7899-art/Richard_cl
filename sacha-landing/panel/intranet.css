@@ -6,6 +6,8 @@
 .vp button:focus-visible{outline:3px solid var(--zarena);outline-offset:2px}
 .vp small{padding:0 14px 0 8px;font-size:15px;color:#C9D6CE;white-space:nowrap}
 .ck:not([hidden])~.vp{right:450px}.vp.is-hoja{right:auto!important;left:20px}
+/* con un panel abierto encima, el selector se aparta para no taparlo */
+body.lock .vp:not(.is-hoja){visibility:hidden}
 .vp-hoja{position:fixed;inset:0;z-index:98;overflow-y:auto;overscroll-behavior:contain;background:#fff}
 .vp-hoja[hidden]{display:none}
 @media (max-width:899px){

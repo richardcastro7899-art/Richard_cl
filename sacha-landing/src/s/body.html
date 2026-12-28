@@ -8,6 +8,7 @@
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3M14 4h6v6M20 4l-9 9"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 7.5h3l1.6-2.5h5.8l1.6 2.5h3A1.5 1.5 0 0121 9v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V9a1.5 1.5 0 011.5-1.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
@@ -130,11 +131,11 @@
           <li><i aria-hidden="true"><svg class="ic"><use href="#i-nofood"/></svg></i><div><b>No le des comida ni agua</b><p>Tampoco leche ni pan: puede ahogarse o enfermar.</p></div></li>
           <li><i aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></i><div><b>Avísanos</b><p>Envíanos una foto tomada desde lejos y la ubicación. Si hay riesgo para personas, llama al 911.</p></div></li>
         </ol>
-        <div class="enc-act"><a class="zbtn" href="#" data-open-tool><span class="zbtn-t">Reportar un animal</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a><span class="enc-ph"><a href="tel:+593990236203"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>(593-9) 9023 6203</a><button class="cpy" type="button" data-copy-num="(593-9) 9023 6203" aria-label="Copiar el número"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+        <div class="enc-act"><a class="zbtn" href="#" data-open-tool><span class="zbtn-t">Reportar un animal</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a><span class="enc-ph"><a href="tel:+593990236203"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>099 023 6203</a><button class="cpy" type="button" data-copy-num="099 023 6203" aria-label="Copiar el número"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
       </div>
       <figure class="mcard mcard-enc" id="encR">
         <div class="mcard-pat" aria-hidden="true"></div>
-        <img src="assets/mascot/sacha-rescate-web.webp" alt="Sacha sostiene con cuidado a una cría rescatada" width="700" height="966" decoding="async">
+        <img src="assets/mascot/sacha-rescate-web.webp" alt="Sacha sostiene con cuidado a una cría rescatada" width="700" height="966" loading="lazy" decoding="async">
       </figure>
     </div>
   </div>
@@ -158,7 +159,7 @@
         <h2 class="zt" id="nosT">Todo empezó con un ocelote llamado Sacha</h2>
         <figure class="mcard mcard-hist" id="histCard">
           <div class="mcard-pat" aria-hidden="true"></div>
-          <img src="assets/mascot/sacha-saluda-web.webp" alt="Sacha, la mascota de la fundación, saluda" width="700" height="1126" decoding="async">
+          <img src="assets/mascot/sacha-saluda-web.webp" alt="Sacha, la mascota de la fundación, saluda" width="700" height="1126" loading="lazy" decoding="async">
           <figcaption><b>Sacha</b><span>Ocelote · <em>Leopardus pardalis</em></span></figcaption>
         </figure>
       </div>
@@ -224,7 +225,7 @@
         <figure class="mcard mcard-don" id="donCard">
           <div class="mcard-pat" aria-hidden="true"></div>
           <div class="mcard-txt"><p class="mcard-k">Donar</p><h3>Sostén el día a día del centro</h3><p>Nos mantenemos sobre todo con donaciones. Con ellas pagamos alimento, medicinas, traslados a Santa Elena y encierros de rehabilitación.</p></div>
-          <img src="assets/mascot/sacha-donar-web.webp" alt="" aria-hidden="true" width="700" height="794" decoding="async">
+          <img src="assets/mascot/sacha-donar-web.webp" alt="" aria-hidden="true" width="700" height="794" loading="lazy" decoding="async">
         </figure>
         <div class="don-form">
           <p class="don-q">¿A qué quieres destinar tu donación?</p>
@@ -235,7 +236,7 @@
           <p class="don-sum" id="donSum"></p>
           <button class="zbtn don-go" id="donGo" type="button"><span class="zbtn-t" id="donGoT">Ver cómo donar</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></button>
           <div class="don-bank" id="donBank" hidden></div>
-          <p class="mats">¿Prefieres donar materiales? Para los encierros del refugio de Santa Elena usamos mallas, alambre, tablones y herramientas. Escríbenos a <button class="lnk" data-copy-num="donaciones.tc@proyectosacha.org">donaciones.tc@proyectosacha.org</button></p>
+          <p class="mats">¿Prefieres donar materiales? Para los encierros del refugio de Santa Elena usamos mallas, alambre, tablones y herramientas. Escríbenos a <a class="lnk" href="mailto:donaciones.tc@proyectosacha.org">donaciones.tc@proyectosacha.org</a></p>
         </div>
       </div>
     </div>
@@ -257,7 +258,7 @@
         <dl class="loc-dl">
           <div><dt>Punto de recepción en Guayaquil</dt><dd>Consultorio veterinario Mansión Mascota<br>Bálsamos Sur 418 y Ébanos, Urdesa Central<button class="loc-see" type="button" data-loc="gye"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Ver en el mapa</button></dd></div>
           <div><dt>Refugio en Santa Elena</dt><dd>Sector Chanduy. Aquí los animales se recuperan hasta que pueden volver a su hábitat.<button class="loc-see" type="button" data-loc="se"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Ver en el mapa</button></dd></div>
-          <div><dt>Antes de venir</dt><dd>Llámanos al <button class="lnk" data-copy-num="(593-9) 9023 6203">(593-9) 9023 6203</button>. Te diremos si hace falta mover al animal.</dd></div>
+          <div><dt>Antes de venir</dt><dd>Llámanos al <a class="lnk" href="tel:+593990236203">099 023 6203</a>. Te diremos si hace falta mover al animal.</dd></div>
         </dl>
         <p class="loc-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Por la seguridad de los animales, el refugio no recibe visitas.</p>
         <a class="zbtn" href="https://www.google.com/maps/search/?api=1&amp;query=-2.1719423%2C-79.9090026" target="_blank" rel="noopener"><span class="zbtn-t">Cómo llegar a la recepción</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
@@ -293,7 +294,7 @@
     <div class="zfoot-cols">
       <div><h3>Fundación</h3><ul><li><a href="#nosotros" data-go="nosotros">Nuestra historia</a></li><li><a href="#video" data-go="video">Video institucional</a></li><li><a href="#galeria" data-go="galeria">Conócelos</a></li><li><a href="#prensa" data-go="prensa">Noticias</a></li><li><a href="#ubicacion" data-go="ubicacion">Dónde estamos</a></li></ul></div>
       <div><h3>Ayuda</h3><ul><li><a href="#ayuda" data-go="ayuda">Donar</a></li><li><a href="#ayuda" data-go="ayuda" data-at-go="pad">Apadrinar</a></li><li><button class="lnk" data-open-tool>Reportar un animal</button></li></ul></div>
-      <div><h3>Contacto</h3><ul><li><a href="tel:+593990236203">(593-9) 9023 6203</a></li><li><button class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
+      <div><h3>Contacto</h3><ul><li><a href="tel:+593990236203">099 023 6203</a></li><li><a class="lnk" href="mailto:info@proyectosacha.org">info@proyectosacha.org</a></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
       <div><h3>Síguenos</h3><div class="zsoc" id="zSoc"></div></div>
     </div>
     <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p><button type="button" class="lnk" data-ck-mas>Privacidad y cookies</button><p>Diseño web: <a href="https://amurek.com" target="_blank" rel="noopener">amurek.com</a></p></div>
@@ -370,9 +371,9 @@
     <p>El reproductor de YouTube puede guardar cookies y otros datos en tu equipo. Si no lo permites, te preguntamos antes de abrir cada video. Los reels se ven desde nuestra web, sin cookies; si alguno solo está en Instagram, se aplica esta misma elección.</p>
     <p>Sus políticas: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">YouTube</a> e <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram</a>. Para borrar lo que ya guardaron, usa la configuración de tu navegador.</p>
     <h4>Los datos que escribes</h4>
-    <p>Te pedimos tu nombre y un contacto solo para atender tu reporte o tu apadrinamiento. Por ahora los formularios son de prueba y no envían nada.</p>
+    <p>Te pedimos tu nombre y un contacto solo para atender tu reporte o tu apadrinamiento. Los recibe el equipo de Sacha en una bandeja privada. Si el caso es de tráfico de fauna, la fundación puede informarlo a las autoridades. Para ver, corregir o borrar tus datos, escríbenos.</p>
     <h4>¿Tienes una duda?</h4>
-    <p>Escríbenos a <button type="button" class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button>.</p>
+    <p>Escríbenos a <a class="lnk" href="mailto:info@proyectosacha.org">info@proyectosacha.org</a>.</p>
     <h4>Fotografías</h4>
     <p>La foto del pie de página es de <a href="https://www.inaturalist.org/observations/40709335" target="_blank" rel="noopener">Frank Dietze</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY</a>), adaptada.</p>
   </div>

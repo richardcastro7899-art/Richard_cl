@@ -1,5 +1,5 @@
 /* entrada a la intranet: la misma foto del inicio de la web */
-@font-face{font-family:"Oktah Round";src:url(../assets/fonts/OktahRound-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Oktah Round";src:url(../assets/fonts/OktahRound-web.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Myriad Pro";src:url(../assets/fonts/MyriadPro-Regular.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,38vw,600px);background:#fff;color:#1F3228;font:400 18px/1.5 "Myriad Pro","Segoe UI",Arial,sans-serif}
