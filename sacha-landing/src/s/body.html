@@ -2,7 +2,7 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3M14 4h6v6M20 4l-9 9"/></symbol>
@@ -108,7 +108,7 @@
 
 <!-- GALERÍA: dos filas de fotos que se deslizan solas en sentidos opuestos -->
 <section class="zsec zsec-alt gal" id="galeria" aria-labelledby="galT">
-  <div class="zwrap"><div class="sh"><div><p class="lbl">Galería</p><h2 class="zt" id="galT">Conócelos de cerca</h2></div><p class="sh-p">Son nuestros vecinos en la ciudad y en el campo. Toca un animal para conocerlo y saber qué hacer si lo encuentras.</p></div></div>
+  <div class="zwrap"><div class="sh"><div><p class="lbl">Galería</p><h2 class="zt" id="galT">Conócelos de cerca</h2></div><p class="sh-p" id="galP">Son nuestros vecinos en la ciudad y en el campo. Toca un animal para conocerlo y saber qué hacer si lo encuentras.</p></div></div>
   <div class="rows" id="rows">
     <div class="loop row" id="row1" aria-roledescription="carrusel" aria-label="Fotos, fila 1"><div class="loop-t" id="rowT1"></div></div>
     <div class="loop row" id="row2" aria-roledescription="carrusel" aria-label="Fotos, fila 2"><div class="loop-t" id="rowT2"></div></div>
@@ -143,7 +143,7 @@
 <!-- REELS -->
 <section class="zsec zsec-dark" id="reels" aria-labelledby="reelsT">
   <div class="zwrap">
-    <div class="sh"><div><p class="lbl light">Reels</p><h2 class="zt light" id="reelsT">Un minuto para conocerlos</h2></div><p class="sh-p">Escenas reales de nuestro centro y de los rescates. Toca un video para verlo completo en Instagram.</p></div>
+    <div class="sh"><div><p class="lbl light">Reels</p><h2 class="zt light" id="reelsT">Un minuto para conocerlos</h2></div><p class="sh-p" id="reelsP">Escenas reales de nuestro centro y de los rescates. Toca un video para verlo completo aquí mismo.</p></div>
   </div>
   <div class="krl" id="krl" aria-roledescription="carrusel" aria-label="Reels en video"><div class="krl-t" id="reelsT2"></div></div>
   <div class="krl-f"><a class="zbtn zbtn-light" href="https://www.instagram.com/proyectosacha/" target="_blank" rel="noopener" data-follow="instagram"><span class="zbtn-t">Ver más en Instagram</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a></div>
@@ -195,8 +195,8 @@
     <div class="podx">
       <div class="podx-pat" aria-hidden="true"></div>
       <div class="podx-h">
-        <div><p class="lbl light">Videos de Proyecto Sacha</p><h2 class="zt light" id="podT">Protegiendo a la fauna silvestre</h2><p class="podx-sub">Casos reales para entender qué pasa con un animal desde que lo rescatamos.</p></div>
-        <div class="podx-h-r"><div class="ptabs" id="ptabs" role="tablist" aria-label="Tipo de video"><button role="tab" aria-selected="true" data-pt="Casos en video">Casos en video</button><button role="tab" aria-selected="false" data-pt="Nuestro trabajo">Nuestro trabajo</button><i class="ptabs-i" aria-hidden="true"></i></div></div>
+        <div><p class="lbl light">Videos de Proyecto Sacha</p><h2 class="zt light" id="podT">Protegiendo a la fauna silvestre</h2><p class="podx-sub" id="podP">Casos reales para entender qué pasa con un animal desde que lo rescatamos.</p></div>
+        <div class="podx-h-r"><div class="ptabs" id="ptabs" role="tablist" aria-label="Tipo de video"></div></div>
       </div>
       <div class="ytp" id="ytp">
         <div class="ytp-m"><div class="ytp-v" id="ytpV"></div><p class="ytp-now" id="ytpNow" aria-live="polite"></p></div>
@@ -301,6 +301,16 @@
     </div>
     <button class="fx-x" type="button" id="fxX" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
+</div>
+
+<!-- VISOR DE REELS: reproductor de Instagram dentro de la página -->
+<div class="igv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvT" hidden>
+  <div class="igv-box">
+    <div class="igv-v" id="rvV"></div>
+    <h2 id="rvT"></h2>
+    <div class="igv-f"><a class="zbtn zbtn-light" id="rvIg" href="https://www.instagram.com/proyectosacha/" target="_blank" rel="noopener"><span class="zbtn-t">Ver en Instagram</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a><div class="fx-nav"><button type="button" data-rv="-1" aria-label="Reel anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-rv="1" aria-label="Reel siguiente"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+  </div>
+  <button class="igv-x" type="button" id="rvX" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
 </div>
 
 <!-- BARRA DE ACCIÓN EN CELULARES -->

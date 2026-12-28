@@ -3,8 +3,8 @@
    Los videos son el eje: portada en video, video institucional que se abre con el scroll, reels en carrusel
    continuo, videos del canal de YouTube. Alrededor: historia en línea de tiempo, proceso por etapas, galería,
    donar y apadrinar, y la guía para quien encuentra un animal.
-   CONTENIDO EDITABLE: TL (línea de tiempo), YT (videos de YouTube), SP (especies: foto, dato y qué hacer), CAUSES y DAMT (donación),
-   PATS y PLANS (apadrinamiento). */
+   Animales, pacientes, videos y reels se cambian desde la propia página, con los botones «Editar» (s/_editor.js).
+   Aquí quedan TL (línea de tiempo), CAUSES y DAMT (donación), PLANS (apadrinamiento) y el contenido original. */
 /* Las redes y los reels salen de REDES (src/s/redes.json + tools/actualizar_redes.py) */
 Object.keys(REDES.cuentas).forEach(function(k){NETS[k].url=REDES.cuentas[k]});
 function openStory(){go('reels')}
@@ -109,8 +109,9 @@ setProc(0);
 /* ---------- carrusel genérico que avanza solo y se arrastra (galería y pacientes) ---------- */
 function Loop(root,opt){
   var track=$('.loop-t',root),html=track.innerHTML,L={x:0,v:0,drag:false,hover:false,vis:true,moved:0,speed:opt.speed||40};
-  function fill(){track.innerHTML=html;var setW=track.scrollWidth,n=Math.max(2,Math.ceil((innerWidth*2)/Math.max(1,setW))+1),s=html;for(var i=1;i<n;i++)s+=html.replace(/<(figure|article)/g,'<$1 aria-hidden="true" data-clone=""');track.innerHTML=s;L.setW=setW;$$('[data-clone] button,[data-clone] a',track).forEach(function(b){b.setAttribute('tabindex','-1')})}
-  fill();L.refill=fill;
+  /* oculto o vacío no se mide: se queda con una sola copia hasta que se vea */
+  function fill(){track.innerHTML=html;var setW=html&&root.offsetWidth?track.scrollWidth:0;if(!setW){L.setW=0;L.x=0;return}var n=Math.max(2,Math.ceil((innerWidth*2)/Math.max(1,setW))+1),s=html;for(var i=1;i<n;i++)s+=html.replace(/<(figure|article)/g,'<$1 aria-hidden="true" data-clone=""');track.innerHTML=s;L.setW=setW;$$('[data-clone] button,[data-clone] a',track).forEach(function(b){b.setAttribute('tabindex','-1')})}
+  fill();L.refill=fill;L.set=function(h){html=h;fill()};
   function wrap(){if(L.setW>0){while(L.x<=-L.setW)L.x+=L.setW;while(L.x>0)L.x-=L.setW}}
   function paint(){track.style.transform='translate3d('+L.x.toFixed(1)+'px,0,0)';if(opt.scale){var cx=innerWidth/2;$$('.loop-i',track).forEach(function(it){var r=it.getBoundingClientRect(),d=Math.min(1,Math.abs(r.left+r.width/2-cx)/(innerWidth*.6));it.style.setProperty('--k',(1-d).toFixed(3))})}}
   var last=performance.now();
@@ -128,24 +129,32 @@ function Loop(root,opt){
   return L;
 }
 
-/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se abre completo en Instagram ---------- */
-var R={list:REDES.reels,pos:0,drag:false,hover:false,inView:false,cur:-1,live:-1};
+/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se abre aquí mismo el reproductor de Instagram ---------- */
+var RB={};REDES.reels.forEach(function(x){RB[igId(x.url)]=x});
+CT.def('reels',{titulo:$('#reelsT').textContent,texto:$('#reelsP').textContent,lista:REDES.reels.map(function(x){return {url:x.url,t:x.t}})},renderReels);
+var R={list:[],n:0,pos:0,drag:false,hover:false,inView:false,cur:-1,live:-1};
+function rImg(x){return med(x.foto)||(RB[x.id]||{}).img||''}
+function rVid(x){return med(x.vid)||(RB[x.id]||{}).vid||''}
 function renderReels(){
-  $('#reelsT2').innerHTML=R.list.map(function(x,k){return '<a class="reel" data-rk="'+k+'" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(x.t)+'. Ver en Instagram, se abre en otra pestaña"><img src="'+esc(x.img)+'" alt="" loading="lazy" width="540" height="960">'+(x.vid?'<video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-src="'+esc(x.vid)+'"></video>':'')+'<span class="reel-b"><b>'+esc(x.t)+'</b><em>'+ico('i-ig')+'Ver en Instagram</em></span></a>'}).join('');
+  var c=CT.now.reels,v=[];CT.texto('#reelsT','#reelsP',c);R.list=c.lista;
+  c.lista.forEach(function(x,i){v.push(i)});if(v.length){var una=v.slice();while(v.length<5)v=v.concat(una)}  /* con pocos reels, el carrusel los repite */
+  R.n=v.length;R.live=-1;R.cur=-1;$('#krl').hidden=!v.length;
+  $('#reelsT2').innerHTML=v.map(function(i){var x=c.lista[i],im=rImg(x),vi=rVid(x);return '<button type="button" class="reel" data-rk="'+i+'" aria-haspopup="dialog" aria-label="Ver reel: '+esc(x.t)+'">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" width="540" height="960">':'')+(vi?'<video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-src="'+esc(vi)+'"></video>':'')+'<span class="reel-b"><b>'+esc(x.t)+'</b><em>'+ico('i-play')+'Ver reel</em></span></button>'}).join('');
   $$('.reel video').forEach(function(v){v.muted=true;v.addEventListener('playing',function(){if(v===reelV(R.live))v.classList.add('is-play')})});
   layoutReels()}
 function reelV(k){var c=$$('.reel')[k];return c?$('video',c):null}
 function reelLoad(v){if(v&&!v.getAttribute('src')){v.preload='auto';v.src=v.getAttribute('data-src')}}
 /* reproduce solo el reel centrado y va cargando el siguiente */
 function playReel(){
-  var k=R.inView&&!reduced&&!document.hidden?R.cur:-1;if(k===R.live)return;
+  var k=R.inView&&!reduced&&!document.hidden&&RV<0?R.cur:-1;if(k===R.live)return;
   var a=reelV(R.live),b=reelV(k);R.live=k;
   if(a){a.classList.remove('is-play');a.pause()}
-  if(b){reelLoad(b);try{b.currentTime=0}catch(e){}var pr=b.play();if(pr&&pr.catch)pr.catch(function(){});reelLoad(reelV((k+1)%R.list.length))}
+  if(b){reelLoad(b);try{b.currentTime=0}catch(e){}var pr=b.play();if(pr&&pr.catch)pr.catch(function(){});reelLoad(reelV((k+1)%R.n))}
 }
 document.addEventListener('visibilitychange',playReel);
 function layoutReels(){
   var cards=$$('.reel'),n=cards.length,W=innerWidth,cw=cards[0]?cards[0].offsetWidth:280,gap=Math.min(36,W*.03),step=W<700?cw+14:cw*.82+gap;
+  if(!n)return;
   var near=((Math.round(R.pos)%n)+n)%n,lim=Math.min(3.4,n/2);
   cards.forEach(function(el,k){var d=k-R.pos;d=((d%n)+n)%n;if(d>n/2)d-=n;var ad=Math.abs(d),
     x=d*step,rot=W<700?0:Math.max(-1,Math.min(1,d))*-22,sc=W<700?1-.08*Math.min(1,ad):Math.max(.72,1-.1*ad),bl=W<700?Math.min(2,ad*2):Math.min(6,ad*2.2),op=W<700?(ad>1.5?0:1):Math.max(0,Math.min(1,(lim-ad)*2.5))*(1-.2*Math.min(3,ad));
@@ -154,7 +163,7 @@ function layoutReels(){
   R.cur=near;playReel();
 }
 /* giro continuo: casi se detiene cuando un reel está en el centro (unos 6 s para verlo) y pasa rápido al siguiente */
-(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!document.hidden&&!reduced&&!R.tw){var f=Math.abs(R.pos-Math.round(R.pos))*2,v=.035+1.2*f*f;R.pos+=v*dt;acc+=dt;if(acc>=1/30||v>.2){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!document.hidden&&!reduced&&!R.tw&&RV<0&&R.n){var f=Math.abs(R.pos-Math.round(R.pos))*2,v=.035+1.2*f*f;R.pos+=v*dt;acc+=dt;if(acc>=1/30||v>.2){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,duration:.7,ease:'power3.out',onUpdate:layoutReels,onComplete:function(){R.tw=null}})}else{R.pos=target;layoutReels()}}
 (function(){var el=$('#krl'),sx=0,lx=0,moved=0;
   el.addEventListener('pointerdown',function(e){if(e.button>0)return;R.drag=true;moved=0;sx=lx=e.clientX;if(R.tw){R.tw.kill();R.tw=null}el.classList.add('is-drag')});
@@ -169,16 +178,46 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
   addEventListener('resize',layoutReels);
 })();
 
-/* ---------- videos del canal de Proyecto Sacha: se ven aquí mismo con el reproductor de YouTube ----------
-   La lista está en src/s/redes.json ("videos"). El reproductor se carga solo cuando alguien pulsa un video. */
-var YT=REDES.videos,YP={tab:Object.keys(YT)[0],v:null,on:false};
+/* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
+   Donde no se permite incrustar Instagram (la vista previa de Claude), se ve nuestra copia del video. */
+var RV=-1,rvLast=null;
+function rvPlay(x){
+  var im=rImg(x);$('#rv').classList.remove('is-own');
+  $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
+  var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}
+function rvOwn(){
+  if(RV<0||!$('#rvV iframe'))return;var x=R.list[RV],b=RB[x.id]||{},v=med(x.vid)||b.full||b.vid,im=rImg(x);$('#rv').classList.add('is-own');
+  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<p class="igv-msg">El reproductor de Instagram no se pudo abrir aquí.</p>'}
+function openRv(i){
+  var was=RV<0,n=R.list.length;if(!n)return;RV=(i+n)%n;var x=R.list[RV];if(was)rvLast=document.activeElement;
+  $('#rvT').textContent=x.t;$('#rvIg').href=x.url;$$('#rv [data-rv]').forEach(function(b){b.hidden=n<2});rvPlay(x);
+  if(was){$('#rv').hidden=false;document.body.classList.add('lock');playReel();$('#rvX').focus({preventScroll:true});if(window.gsap&&!reduced)gsap.fromTo('.igv-box',{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.45,ease:'power3.out',clearProps:'transform'})}}
+function closeRv(){if(RV<0)return;RV=-1;$('#rv').hidden=true;$('#rvV').innerHTML='';document.body.classList.remove('lock');R.hover=false;R.live=-1;playReel();if(rvLast&&rvLast.focus)rvLast.focus({preventScroll:true})}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-rk]');if(b){openRv(+b.getAttribute('data-rk'));return}
+  if(RV<0)return;var n=e.target.closest('[data-rv]');if(n){openRv(RV+ +n.getAttribute('data-rv'));return}
+  if(e.target.closest('#rvX')||e.target===$('#rv')||e.target.classList.contains('igv-box'))closeRv()});
+document.addEventListener('keydown',function(e){if(RV<0)return;if(e.key==='Escape')closeRv();if(e.target.tagName!=='VIDEO'){if(e.key==='ArrowRight')openRv(RV+1);if(e.key==='ArrowLeft')openRv(RV-1)}
+  if(e.key==='Tab'){var els=$$('#rvV video,#rvV iframe,#rv button,#rv a').filter(function(x){return x.offsetParent!==null||x.closest('.igv-box')}),a=els[0],z=els[els.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ---------- videos del canal de Proyecto Sacha: se eligen y se ven aquí mismo con el reproductor de YouTube ----------
+   El reproductor se carga solo cuando alguien elige un video. Son botones, no enlaces: nada abre YouTube salvo «Ver en YouTube». */
+var YB={};Object.keys(REDES.videos).forEach(function(g){REDES.videos[g].forEach(function(x){YB[x.id]=1})});
+CT.def('videos',{titulo:$('#podT').textContent,texto:$('#podP').textContent,grupos:Object.keys(REDES.videos).map(function(g){return {n:g,l:REDES.videos[g]}})},renderVideos);
+var YP={tab:0,v:null,on:false};
 function ytUrl(v){return 'https://www.youtube.com/watch?v='+v.id}
-function ytImg(v){return 'assets/redes/yt/'+v.id+'.webp'}
-function ytCover(v){YP.v=v;YP.on=false;$('#ytpV').innerHTML='<a class="ytp-a" href="'+ytUrl(v)+'" data-yt="'+v.id+'" target="_blank" rel="noopener" aria-label="Reproducir: '+esc(v.t)+'"><img src="'+ytImg(v)+'" alt="" width="1280" height="720"><span class="ytp-ov"></span><span class="ytp-play" aria-hidden="true">'+ico('i-play')+'</span></a>';$('#ytpNow').textContent=v.t}
-function ytMark(){$$('#ytpList .ytp-i').forEach(function(a){if(a.getAttribute('data-yt')===YP.v.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function ytImg(v,big){var m=med(v.foto);if(m||YB[v.id])return '<img src="'+esc(m||'assets/redes/yt/'+v.id+'.webp')+'" alt="" '+(big?'width="1280" height="720"':'loading="lazy"')+'>';return '<img data-yi src="https://i.ytimg.com/vi/'+v.id+'/'+(big?'maxres':'hq')+'default.jpg" alt="" referrerpolicy="no-referrer">'}
+function ytCover(v){YP.v=v;YP.on=false;$('#ytpV').innerHTML='<button type="button" class="ytp-a" data-yt="'+v.id+'" aria-label="Reproducir: '+esc(v.t)+'">'+ytImg(v,true)+'<span class="ytp-ov"></span><span class="ytp-play" aria-hidden="true">'+ico('i-play')+'</span></button>';$('#ytpNow').textContent=v.t}
+function ytMark(){$$('#ytpList .ytp-i').forEach(function(a){if(YP.v&&a.getAttribute('data-yt')===YP.v.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function renderVideos(){
+  var c=CT.now.videos,g=c.grupos.filter(function(x){return x.l.length}),ids=[];CT.texto('#podT','#podP',c);
+  g.forEach(function(x){x.l.forEach(function(v){ids.push(v.id)})});$('#ytp').hidden=!g.length;YP.g=g;YP.tab=Math.min(YP.tab,Math.max(0,g.length-1));
+  $('#ptabs').hidden=g.length<2;$('#ptabs').innerHTML=g.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===YP.tab)+'" data-pt="'+i+'">'+esc(x.n)+'</button>'}).join('')+'<i class="ptabs-i" aria-hidden="true"></i>';
+  if(!YP.on||ids.indexOf(YP.v.id)<0)YP.on=false;
+  if(g.length)renderYT(false);moveInd('#ptabs','.ptabs-i')}
 function renderYT(anim){
-  var L=YT[YP.tab],nuevo=!YP.on;if(nuevo)ytCover(L[0]);
-  $('#ytpList').innerHTML=L.map(function(x){return '<li><a class="ytp-i" href="'+ytUrl(x)+'" data-yt="'+x.id+'" target="_blank" rel="noopener" aria-label="Reproducir: '+esc(x.t)+'"><span class="ytp-th"><img src="'+ytImg(x)+'" alt="" loading="lazy"><i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></a></li>'}).join('');ytMark();
+  var L=YP.g[YP.tab].l,nuevo=!YP.on;if(nuevo)ytCover(L[0]);
+  $('#ytpList').innerHTML=L.map(function(x){return '<li><button type="button" class="ytp-i" data-yt="'+x.id+'" aria-label="Reproducir: '+esc(x.t)+'"><span class="ytp-th">'+ytImg(x)+'<i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></button></li>'}).join('');ytMark();
   if(anim&&window.gsap&&!reduced){if(nuevo){gsap.fromTo('#ytpV img',{scale:1.12,opacity:.4},{scale:1,opacity:1,duration:.9,ease:'power3.out'});gsap.fromTo('#ytpNow',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'})}gsap.from('#ytpList li',{x:30,autoAlpha:0,duration:.5,stagger:.04,ease:'power3.out'})}
 }
 function ytPlay(v){
@@ -190,15 +229,16 @@ function ytPlay(v){
 }
 /* donde no se permite incrustar YouTube (archivo abierto sin servidor o vista previa), queda el enlace directo */
 function ytMsg(){var box=$('#ytpV'),f=$('iframe',box);if(f)f.remove();YP.on=false;if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg" role="status"><p>El reproductor de YouTube no se pudo abrir aquí.</p><a class="zbtn zbtn-light" href="'+ytUrl(YP.v)+'" target="_blank" rel="noopener"><span class="zbtn-t">Ver en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>')}
-document.addEventListener('securitypolicyviolation',function(e){if(/youtube/.test(e.blockedURI||''))ytMsg()});
+document.addEventListener('securitypolicyviolation',function(e){var u=e.blockedURI||'';if(!/frame|child|default/.test(e.effectiveDirective||e.violatedDirective||'frame'))return;if(/youtube/.test(u))ytMsg();if(/instagram/.test(u))rvOwn()});
 document.addEventListener('click',function(e){
-  var a=e.target.closest('[data-yt]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();var id=a.getAttribute('data-yt');Object.keys(YT).forEach(function(g){YT[g].forEach(function(x){if(x.id===id)ytPlay(x)})});return}
-  var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
+  var a=e.target.closest('[data-yt]');if(a){var id=a.getAttribute('data-yt');YP.g.some(function(g){return g.l.some(function(x){if(x.id===id){ytPlay(x);return true}})});return}
+  var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=+t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
 function moveInd(wrap,ind){var b=$(wrap+' [aria-selected="true"]'),i=$(wrap+' '+ind);if(!b||!i)return;var st={x:b.offsetLeft,width:b.offsetWidth};if(window.gsap&&!reduced)gsap.to(i,Object.assign({duration:.5,ease:'power3.out'},st));else{i.style.transform='translateX('+st.x+'px)';i.style.width=st.width+'px'}}
 
 /* ---------- conócelos: fotos que se deslizan; cada una abre la ficha de la especie ----------
    Solo especies identificadas en la foto. Los pasos «Haz esto / No hagas esto» salen de FICHAS (n/_tool.js) o de do/dont. */
-var SP=[
+var SP=[];
+CT.def('animales',{titulo:$('#galT').textContent,texto:$('#galP').textContent,lista:[
  {id:'zarigueya',t:'Zarigüeya',sci:'Didelphis marsupialis',k:'No es una amenaza: casi siempre se va sola de noche.',d:'Come insectos, frutas y carroña. Ayuda a controlar plagas y a dispersar semillas.'},
  {id:'iguana',t:'Iguana',sci:'Iguana iguana',k:'Verla tomando sol en un techo o un parque es normal.',d:'La iguana verde come plantas. Si está sana, no necesita que la muevan.'},
  {id:'lechuza',t:'Lechuza',sci:'Tyto furcata',k:'Vive cerca de ti y te ayuda: caza roedores.',d:'Sale de noche y suele anidar en techos y construcciones.'},
@@ -212,18 +252,26 @@ var SP=[
  {id:'cocodrilo',t:'Cocodrilo',sci:'Crocodylus acutus',k:'Es peligroso. Mantente lejos del agua y de la orilla.',d:'Vive en los manglares y esteros del golfo de Guayaquil. Siempre estuvo aquí: la ciudad llegó después.'},
  {id:'sapo',t:'Sapo',sci:'Rhinella marina',k:'Déjalo seguir su camino y aleja a tus mascotas.',d:'Aparece en patios y jardines cuando llueve. Su piel tiene toxinas: no lo toques.'},
  {id:'caiman',t:'Caimán',sci:'Caiman crocodilus',k:'Puede morder. Obsérvalo siempre a distancia.',d:'Vive en ríos, lagunas y pantanos. Es más pequeño que el cocodrilo.'}
-].map(function(x){var f=FICHAS.filter(function(y){return y.id===x.id})[0]||{};x.do=x.do||f.do||[];x.dont=x.dont||f.dont||[];x.ani=x.ani||f.ani;x.pos=(PH[x.id]||{}).pos||'50% 50%';return x});
-function rowHTML(list){return list.map(function(g){var i=SP.indexOf(g);return '<figure class="loop-i ph"><button class="ph-b" data-sp="'+i+'" aria-label="'+esc(g.t)+': conocerlo y saber qué hacer"><img src="'+web(g.id,'m')+'" alt="" draggable="false" loading="lazy" style="object-position:'+g.pos+'"><span class="ph-cap">'+esc(g.t)+'</span></button></figure>'}).join('')}
-$('#rowT1').innerHTML=rowHTML(SP.filter(function(g,i){return i%2===0}));
-$('#rowT2').innerHTML=rowHTML(SP.filter(function(g,i){return i%2===1}));
-/* lista fija para elegir sin perseguir una foto en movimiento */
-$('#whoL').innerHTML=SP.map(function(g,i){return '<button type="button" class="who-b" data-sp="'+i+'"><img src="'+web(g.id,'s')+'" alt="" loading="lazy" style="object-position:'+g.pos+'">'+esc(g.t)+'</button>'}).join('')+'<button type="button" class="who-b who-n" data-sp-no><i>'+ico('i-info')+'</i>No sé qué es</button>';
+].map(function(x){var f=FICHAS.filter(function(y){return y.id===x.id})[0]||{},p=PH[x.id]||{};return {f:x.id,t:x.t,sci:x.sci,k:x.k,d:x.d,do:x.do||f.do||[],dont:x.dont||f.dont||[],ani:x.ani||f.ani,pos:p.pos,cred:p.by?'Foto: '+p.by+' · '+p.lic:''}})},renderSP);
+function spImg(g,z){return med(g.foto)||(g.f&&PH[g.f]?web(g.f,z):'')}
+function spPic(g,z,at){var u=spImg(g,z);return u?'<img src="'+esc(u)+'" alt="" '+at+' loading="lazy" style="object-position:'+g.pos+'">':''}
+function rowHTML(list){return list.map(function(g){return '<figure class="loop-i ph"><button class="ph-b" data-sp="'+SP.indexOf(g)+'" aria-label="'+esc(g.t)+': conocerlo y saber qué hacer">'+spPic(g,'m','draggable="false"')+'<span class="ph-cap">'+esc(g.t)+'</span></button></figure>'}).join('')}
+var row1=null,row2=null;
+function renderSP(){
+  var c=CT.now.animales;SP=c.lista;CT.texto('#galT','#galP',c);
+  var dos=SP.length>3,a=rowHTML(dos?SP.filter(function(g,i){return i%2===0}):SP),b=dos?rowHTML(SP.filter(function(g,i){return i%2===1})):'';
+  $('#row1').hidden=!SP.length;$('#row2').hidden=!dos;
+  if(row1){row1.set(a);row2.set(b)}else{$('#rowT1').innerHTML=a;$('#rowT2').innerHTML=b;row1=Loop($('#row1'),{speed:34});row2=Loop($('#row2'),{speed:-34})}
+  /* lista fija para elegir sin perseguir una foto en movimiento */
+  $('#whoL').innerHTML=SP.map(function(g,i){return '<button type="button" class="who-b" data-sp="'+i+'">'+(spPic(g,'s','')||'<i>'+ico('i-paw')+'</i>')+esc(g.t)+'</button>'}).join('')+'<button type="button" class="who-b who-n" data-sp-no><i>'+ico('i-info')+'</i>No sé qué es</button>';
+  if(FX>=0){if(SP.length)openFx(Math.min(FX,SP.length-1));else closeFx()}
+}
 var FX=-1,fxLast=null;
 function lst(a,ic){return '<ul class="'+ic[1]+'">'+a.map(function(x){return '<li>'+ico(ic[0])+'<span>'+esc(x)+'</span></li>'}).join('')+'</ul>'}
-function openFx(i,dir){var was=FX<0;FX=(i+SP.length)%SP.length;var g=SP[FX],p=PH[g.id],im=$('#fxImg');
+function openFx(i,dir){var was=FX<0;FX=(i+SP.length)%SP.length;var g=SP[FX],im=$('#fxImg'),u=spImg(g);
   if(was)fxLast=document.activeElement;
-  im.src=web(g.id);im.alt=p.alt;im.style.objectPosition=g.pos;$('#fxCred').textContent='Foto: '+p.by+' · '+p.lic;
-  $('#fxS').innerHTML='<h2 id="fxT">'+esc(g.t)+'</h2><p class="fx-sci">'+esc(g.sci)+'</p><p class="fx-k">'+esc(g.k)+'</p><p class="fx-d">'+esc(g.d)+'</p><div class="fx-c"><div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div><div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div></div><p class="fx-911">Si hay riesgo para personas, llama al <a href="tel:911">911</a>.</p>';
+  im.hidden=!u;if(u)im.src=u;im.alt=g.t+(g.sci?' ('+g.sci+')':'');im.style.objectPosition=g.pos;$('#fxCred').textContent=g.cred;$('#fxCred').hidden=!g.cred;
+  $('#fxS').innerHTML='<h2 id="fxT">'+esc(g.t)+'</h2>'+(g.sci?'<p class="fx-sci">'+esc(g.sci)+'</p>':'')+(g.k?'<p class="fx-k">'+esc(g.k)+'</p>':'')+(g.d?'<p class="fx-d">'+esc(g.d)+'</p>':'')+(g.do.length+g.dont.length?'<div class="fx-c">'+(g.do.length?'<div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div>':'')+(g.dont.length?'<div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div>':'')+'</div>':'')+'<p class="fx-911">Si hay riesgo para personas, llama al <a href="tel:911">911</a>.</p>';
   $('#fxS').scrollTop=0;
   if(was){$('#fx').hidden=false;document.body.classList.add('lock');$('#fxX').focus({preventScroll:true})}
   if(window.gsap&&!reduced){if(was)gsap.fromTo('.fx-box',{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'});
@@ -239,7 +287,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest('#fxX')||e.target===$('#fx'))closeFx()});
 document.addEventListener('keydown',function(e){if(FX<0)return;if(e.key==='Escape')closeFx();if(e.key==='ArrowRight')openFx(FX+1);if(e.key==='ArrowLeft')openFx(FX-1);
   if(e.key==='Tab'){var els=$$('#fx button,#fx a').filter(function(x){return x.offsetParent!==null}),a=els[0],z=els[els.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-var row1=Loop($('#row1'),{speed:34}),row2=Loop($('#row2'),{speed:-34});
+renderSP();
 
 /* ---------- donar ----------
    Donar es general (todo el centro, eliges el destino). Apadrinar es por un paciente concreto. */
@@ -276,25 +324,32 @@ $('#atabs').addEventListener('click',function(e){var b=e.target.closest('[data-a
 document.addEventListener('click',function(e){if(e.target.closest('#bankAll'))copy(BANK.map(function(r){return r[0]+': '+r[1]}).join('\n'),'Datos copiados')});
 
 /* ---------- apadrinar ---------- */
-var PATS=[
- {n:'Meg',sp:'Ocelote',sci:'Leopardus pardalis',img:web('ocelote','m'),pos:PH.ocelote.pos,story:'Llegó siendo cría, después de la quema de una plantación. Ahora aprende a cazar por su cuenta.'},
- {n:'Luna',sp:'Mona araña',sci:'Ateles fusciceps',img:web('mono2','m'),pos:PH.mono2.pos,story:'La mordió un caimán. Otra fundación la rescató y nos pidió ayuda para operarla.'},
- {n:'Kuri',sp:'Oso hormiguero',sci:'Tamandua mexicana',img:web('tamandua','m'),pos:'50% 70%',story:'Lo hirieron perros en la ciudad. Ya come solo y recupera fuerza para trepar.'},
- {n:'Nina',sp:'Búho',sci:'Ave rapaz nocturna',img:'assets/video/final/p-buho.jpg',story:'Cayó del nido siendo polluela. Hoy practica el vuelo en un recinto amplio.'},
- {n:'Bruma',sp:'Perezosa de tres dedos',sci:'Bradypus variegatus',img:'assets/video/final/p-perezosa.jpg',story:'La encontraron junto a una vía, con una fractura. Necesita reposo y controles veterinarios.'},
- {n:'Pepa',sp:'Zarigüeya',sci:'Didelphis marsupialis',img:web('zarigueya','m'),pos:PH.zarigueya.pos,story:'Quedó huérfana tras un atropello. Crece junto a sus hermanos, con alimento y calor.'},
- {n:'Tito',sp:'Guacamayo',sci:'Ara ararauna',img:'assets/video/final/p-guacamayo.jpg',story:'Lo decomisaron del tráfico con las alas cortadas. Necesita tiempo para que le vuelvan a crecer.'},
- {n:'Coco',sp:'Iguana verde',sci:'Iguana iguana',img:web('iguana','m'),pos:PH.iguana.pos,story:'La rescataron de un techo durante las lluvias. Se recupera con sol, alimento y espacio.'}
-];
+var PATS=[];
+CT.def('pacientes',{lista:[
+ {n:'Meg',sp:'Ocelote',foto:'assets/photos/web/ocelote-m.webp',pos:PH.ocelote.pos,story:'Llegó siendo cría, después de la quema de una plantación. Ahora aprende a cazar por su cuenta.'},
+ {n:'Luna',sp:'Mona araña',foto:'assets/photos/web/mono2-m.webp',pos:PH.mono2.pos,story:'La mordió un caimán. Otra fundación la rescató y nos pidió ayuda para operarla.'},
+ {n:'Kuri',sp:'Oso hormiguero',foto:'assets/photos/web/tamandua-m.webp',pos:'50% 70%',story:'Lo hirieron perros en la ciudad. Ya come solo y recupera fuerza para trepar.'},
+ {n:'Nina',sp:'Búho',foto:'assets/video/final/p-buho.jpg',story:'Cayó del nido siendo polluela. Hoy practica el vuelo en un recinto amplio.'},
+ {n:'Bruma',sp:'Perezosa de tres dedos',foto:'assets/video/final/p-perezosa.jpg',story:'La encontraron junto a una vía, con una fractura. Necesita reposo y controles veterinarios.'},
+ {n:'Pepa',sp:'Zarigüeya',foto:'assets/photos/web/zarigueya-m.webp',pos:PH.zarigueya.pos,story:'Quedó huérfana tras un atropello. Crece junto a sus hermanos, con alimento y calor.'},
+ {n:'Tito',sp:'Guacamayo',foto:'assets/video/final/p-guacamayo.jpg',story:'Lo decomisaron del tráfico con las alas cortadas. Necesita tiempo para que le vuelvan a crecer.'},
+ {n:'Coco',sp:'Iguana verde',foto:'assets/photos/web/iguana-m.webp',pos:PH.iguana.pos,story:'La rescataron de un techo durante las lluvias. Se recupera con sol, alimento y espacio.'}
+].map(function(x){x.pos=x.pos||'50% 30%';return x})},renderPats);
 var PLANS=[{a:10,t:'Alimentación',d:'Ayuda con su comida.'},{a:20,t:'Atención médica',d:'Medicinas y controles.'},{a:50,t:'Rehabilitación',d:'Alimento, medicinas y cuidado diario.'}];
 var AP={i:0,plan:1,other:'',name:'',mail:'',tried:false,ok:false};
 function apAmt(){var o=parseInt(AP.other,10);return o>0?o:PLANS[AP.plan].a}
-$('#pat').innerHTML=PATS.map(function(p,i){return '<article class="loop-i pt"><button class="pt-f" data-ap="'+i+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt="" draggable="false" loading="lazy" style="object-position:'+(p.pos||'50% 30%')+'"></button><div class="pt-b"><small>'+esc(p.sp)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.story)+'</p><button class="zbtn zbtn-ghost pt-go" data-ap="'+i+'"><span class="zbtn-t">Apadrinar a '+esc(p.n)+'</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div></article>'}).join('');
-var patLoop=Loop($('#patLoop'),{speed:30});
+function paPic(p,at){var u=med(p.foto);return u?'<img src="'+esc(u)+'" alt="" '+at+' style="object-position:'+p.pos+'">':''}
+var patLoop=null;
+function renderPats(){
+  PATS=CT.now.pacientes.lista;
+  var h=PATS.map(function(p,i){return '<article class="loop-i pt"><button class="pt-f" data-ap="'+i+'" tabindex="-1" aria-hidden="true">'+paPic(p,'draggable="false" loading="lazy"')+'</button><div class="pt-b"><small>'+esc(p.sp)+'</small><h3>'+esc(p.n)+'</h3><p>'+esc(p.story)+'</p><button class="zbtn zbtn-ghost pt-go" data-ap="'+i+'"><span class="zbtn-t">Apadrinar a '+esc(p.n)+'</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div></article>'}).join('');
+  $('#patLoop').hidden=!PATS.length;if(patLoop)patLoop.set(h);else{$('#pat').innerHTML=h;patLoop=Loop($('#patLoop'),{speed:30})}
+}
+renderPats();
 function renderAp(){
   var p=PATS[AP.i],a=apAmt(),el=$('#ap');$('#apDrT').textContent='Apadrina a '+p.n;
   if(AP.ok){el.innerHTML='<div class="ap-ok"><span class="ap-ok-i">'+ico('i-check')+'</span><h3>Gracias, '+esc(AP.name.split(' ')[0])+'.</h3><p>Tu aporte de $'+a+' ayudará a cuidar a <b>'+esc(p.n)+'</b>. Te escribiremos a '+esc(AP.mail)+' con los datos para completar tu donación.</p><p class="ap-note">Vista de prueba: todavía no se cobra ni se envía ningún correo.</p><button class="zbtn" data-drclose><span class="zbtn-t">Volver al sitio</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div>';return}
-  el.innerHTML='<div class="ap-h"><img src="'+p.img+'" alt="" style="object-position:'+(p.pos||'50% 30%')+'"><div><small>'+esc(p.sp)+'</small><b>'+esc(p.n)+'</b><p>'+esc(p.story)+'</p></div></div>'+
+  el.innerHTML='<div class="ap-h">'+paPic(p,'')+'<div><small>'+esc(p.sp)+'</small><b>'+esc(p.n)+'</b><p>'+esc(p.story)+'</p></div></div>'+
    '<p class="ap-k">¿Con cuánto quieres ayudar?</p><div class="ap-plans" role="radiogroup" aria-label="Monto del apadrinamiento">'+PLANS.map(function(x,i){return '<button role="radio" aria-checked="'+(!AP.other&&i===AP.plan)+'" data-plan="'+i+'"><b>$'+x.a+'</b><span>'+esc(x.t)+'</span><em>'+esc(x.d)+'</em></button>'}).join('')+'</div>'+
    '<label class="other ap-other"><span>Otro monto</span><input id="apOther" inputmode="numeric" placeholder="$" autocomplete="off" value="'+esc(AP.other)+'"></label>'+
    '<form id="apForm" novalidate><div class="fields">'+fld('apName','Tu nombre *','<input id="apName" autocomplete="name" value="'+esc(AP.name)+'">',AP.tried&&!AP.name.trim(),'Escribe tu nombre')+fld('apMail','Tu correo *','<input id="apMail" type="email" autocomplete="email" value="'+esc(AP.mail)+'">',AP.tried&&!validMail(AP.mail),'Escribe un correo válido, por ejemplo nombre@correo.com')+'</div>'+
@@ -309,10 +364,10 @@ document.addEventListener('submit',function(e){if(e.target.id!=='apForm')return;
 var SOC={instagram:'i-ig',tiktok:'i-tt',youtube:'i-yt',facebook:'i-fb'};
 $('#zSoc').innerHTML=Object.keys(NETS).map(function(k){var n=NETS[k];return '<a href="'+(n.url||'#contacto')+'" data-follow="'+k+'" target="'+(n.url?'_blank':'_self')+'" rel="noopener" aria-label="'+n.name+'">'+ico(SOC[k])+'</a>'}).join('');
 
-renderReels();renderYT(false);renderDon();onScroll();
+renderReels();renderVideos();renderDon();onScroll();
 document.addEventListener('click',function(e){var b=e.target.closest('[data-loc]');if(!b)return;var k=b.getAttribute('data-loc');$$('#locMap [data-loc]').forEach(function(x){x.setAttribute('aria-selected',String(x.getAttribute('data-loc')===k))});if(b.classList.contains('loc-see')&&innerWidth<900)$('#locMap').scrollIntoView({behavior:'smooth',block:'center'});$$('#locMap .loc-layer').forEach(function(l){l.classList.toggle('is-on',l.getAttribute('data-layer')===k)})});
 (function(){var m=$('#locMap');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(m)})();
-window.__sacha={R:R,gal:row1,pat:patLoop};
+window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT};
 addEventListener('load',function(){layoutReels();moveInd('#ptabs','.ptabs-i');moveInd('#atabs','i')});
 var rz2=0;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(function(){moveInd('#ptabs','.ptabs-i');moveInd('#atabs','i')},150)});
 

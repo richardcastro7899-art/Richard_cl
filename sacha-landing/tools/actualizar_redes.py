@@ -5,7 +5,7 @@
 2. Ejecuta:  python3 tools/actualizar_redes.py
 
 Reels: guarda en assets/redes/ un fragmento corto y sin sonido, que se reproduce al pasar por el centro,
-y su portada. Al tocarlo se abre el reel completo en Instagram. Campos opcionales, en segundos:
+su portada y una copia completa con sonido (completo/), que se ve donde no se puede abrir el reproductor de Instagram. Campos opcionales, en segundos:
 "desde" (inicio del fragmento), "dura" (8 si no se indica) y "portada_en" (momento de la portada).
 "corte_arriba" y "corte_abajo" recortan una parte de la imagen, de 0 a 1.
 Si Instagram no entrega el video, guarda el archivo original como originales/<código del reel>.mp4.
@@ -40,7 +40,7 @@ def ffmpeg(*a):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 
 
-def reel(r, id, vid, img):
+def reel(r, id, vid, img, todo):
     """Crea el fragmento y la portada. Devuelve True si hay video."""
     propio = os.path.join(RAIZ, 'originales', id + '.mp4')
     with tempfile.TemporaryDirectory() as tmp:
@@ -65,6 +65,9 @@ def reel(r, id, vid, img):
             cuadro = os.path.join(tmp, 'c.png')
             ffmpeg('-ss', str(desde + r.get('portada_en', 0)), '-i', fuente, '-frames:v', '1', '-vf', ajuste, cuadro)
             Image.open(cuadro).convert('RGB').save(img, quality=82, method=6)
+            ffmpeg('-i', fuente, '-vf', f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,setsar=1,fps=30',
+                   '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-maxrate', '1300k', '-bufsize', '2600k', '-profile:v', 'main', '-pix_fmt', 'yuv420p',
+                   '-c:a', 'aac', '-b:a', '80k', '-ac', '2', '-movflags', '+faststart', todo)
             return True
         if not foto:
             raise RuntimeError('Instagram no entregó nada (¿es privado, se borró o hay que esperar unos minutos?)')
@@ -111,20 +114,23 @@ def main():
     if not shutil.which('ffmpeg'):
         sys.exit('Falta el programa ffmpeg, que prepara los videos: https://ffmpeg.org/download.html')
     d = json.load(open(LISTA, encoding='utf-8'))
-    dirr = os.path.join(RAIZ, 'assets/redes'); os.makedirs(os.path.join(dirr, 'yt'), exist_ok=True)
+    dirr = os.path.join(RAIZ, 'assets/redes'); [os.makedirs(os.path.join(dirr, x), exist_ok=True) for x in ('yt', 'completo')]
     reels, videos, usados = [], {}, set()
     for r in d['reels']:
         id = codigo(r['enlace'], 'instagram')
         vid, img = os.path.join(dirr, id + '.mp4'), os.path.join(dirr, id + '.webp')
-        if TODAS or not os.path.exists(img) or not os.path.exists(vid):
+        todo = os.path.join(dirr, 'completo', id + '.mp4')
+        if TODAS or not all(map(os.path.exists, (img, vid, todo))):
             try:
-                print('reel:', r['titulo'], '->', 'video listo' if reel(r, id, vid, img) else f'SOLO PORTADA. Para que se mueva, guarda el video original como originales/{id}.mp4')
+                print('reel:', r['titulo'], '->', 'video listo' if reel(r, id, vid, img, todo) else f'SOLO PORTADA. Para que se mueva, guarda el video original como originales/{id}.mp4')
             except Exception as e:
                 print('NO SE MUESTRA:', r['enlace'], '->', e)
                 continue
         x = {'url': r['enlace'], 't': r['titulo'], 'img': f'assets/redes/{id}.webp'}
         if os.path.exists(vid):
             x['vid'] = f'assets/redes/{id}.mp4'; usados.add(id + '.mp4')
+        if os.path.exists(todo):
+            x['full'] = f'assets/redes/completo/{id}.mp4'; usados.add('completo/' + id + '.mp4')
         usados.add(id + '.webp'); reels.append(x)
     for grupo, lista in d['videos'].items():
         videos[grupo] = []
@@ -136,7 +142,7 @@ def main():
     js = ('/* Generado por tools/actualizar_redes.py a partir de redes.json. No editar a mano. */\n'
           'var REDES=' + json.dumps({'cuentas': d['cuentas'], 'reels': reels, 'videos': videos}, ensure_ascii=False, indent=1) + ';\n')
     open(os.path.join(RAIZ, 'src/s/_redes.js'), 'w', encoding='utf-8').write(js)
-    sobran = [f for f in [*os.listdir(dirr), *('yt/' + n for n in os.listdir(os.path.join(dirr, 'yt')))] if '.' in f and f not in usados]
+    sobran = [f for f in [*os.listdir(dirr), *(c + '/' + n for c in ('yt', 'completo') for n in os.listdir(os.path.join(dirr, c)))] if '.' in f and f not in usados]
     if sobran:
         print('ya no se usan (puedes borrarlos de assets/redes):', ', '.join(sorted(sobran)))
     for orden in (['tools/armar_app.py', 's'], ['build.py']):

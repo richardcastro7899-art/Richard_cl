@@ -22,7 +22,7 @@ function initMotion(){
   if(M.scrolls&&window.Lenis&&fine){
     var lenis=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=lenis;
     lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
-    $$('.ficha,.story,.fx,.zmenu').forEach(function(x){x.setAttribute('data-lenis-prevent','')});
+    $$('.ficha,.story,.fx,.igv,.zmenu').forEach(function(x){x.setAttribute('data-lenis-prevent','')});
     new MutationObserver(function(){if(document.body.classList.contains('lock'))lenis.stop();else lenis.start()}).observe(document.body,{attributes:true,attributeFilter:['class']});
   }
 
@@ -61,7 +61,7 @@ function initMotion(){
 
   /* ---- títulos: las líneas suben y aparecen (sin máscara, así no se cortan letras como g, p o y) ---- */
   function splitHeads(){$$('.zt').forEach(function(el){if(el.closest('#immHead'))return;
-    SplitText.create(el,{type:'lines',linesClass:'zline',autoSplit:true,onSplit:function(self){return gsap.from(self.lines,{y:32,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 94%',once:true}})}})})}
+    SplitText.create(el,{type:'lines',linesClass:'zline',autoSplit:true,onSplit:function(self){el._split=self;return gsap.from(self.lines,{y:32,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:el,start:'top 94%',once:true}})}})})}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){splitHeads();ScrollTrigger.refresh()});else splitHeads();
   gsap.set('.lbl',{autoAlpha:0,y:16});onView($$('.lbl'),function(el){gsap.to(el,{autoAlpha:1,y:0,duration:.8,ease:'back.out(1.6)'})});
   gsap.set('.sh-p,.hist-lead',{autoAlpha:0,y:30});onView($$('.sh-p,.hist-lead'),function(el){gsap.to(el,{autoAlpha:1,y:0,duration:.8,ease:'power3.out',delay:.1})});

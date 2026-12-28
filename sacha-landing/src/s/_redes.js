@@ -10,31 +10,36 @@ var REDES={
    "url": "https://www.instagram.com/reel/ChhfCvXj5zw/",
    "t": "Curamos a un ocelote herido en Bucay",
    "img": "assets/redes/ChhfCvXj5zw.webp",
-   "vid": "assets/redes/ChhfCvXj5zw.mp4"
+   "vid": "assets/redes/ChhfCvXj5zw.mp4",
+   "full": "assets/redes/completo/ChhfCvXj5zw.mp4"
   },
   {
    "url": "https://www.instagram.com/reel/CY6aKp5qkU0/",
    "t": "Un cuchucho rescatado en la terminal terrestre",
    "img": "assets/redes/CY6aKp5qkU0.webp",
-   "vid": "assets/redes/CY6aKp5qkU0.mp4"
+   "vid": "assets/redes/CY6aKp5qkU0.mp4",
+   "full": "assets/redes/completo/CY6aKp5qkU0.mp4"
   },
   {
    "url": "https://www.instagram.com/reel/DhVROurs6fj/",
    "t": "Volvimos a Mamey, en la parroquia Progreso",
    "img": "assets/redes/DhVROurs6fj.webp",
-   "vid": "assets/redes/DhVROurs6fj.mp4"
+   "vid": "assets/redes/DhVROurs6fj.mp4",
+   "full": "assets/redes/completo/DhVROurs6fj.mp4"
   },
   {
    "url": "https://www.instagram.com/reel/Cj716YmDNKZ/",
    "t": "Un ave rapaz rescatada en Matilde Esther",
    "img": "assets/redes/Cj716YmDNKZ.webp",
-   "vid": "assets/redes/Cj716YmDNKZ.mp4"
+   "vid": "assets/redes/Cj716YmDNKZ.mp4",
+   "full": "assets/redes/completo/Cj716YmDNKZ.mp4"
   },
   {
    "url": "https://www.instagram.com/reel/C68pvS0tc30/",
    "t": "Un mono afectado por los cambios de temperatura",
    "img": "assets/redes/C68pvS0tc30.webp",
-   "vid": "assets/redes/C68pvS0tc30.mp4"
+   "vid": "assets/redes/C68pvS0tc30.mp4",
+   "full": "assets/redes/completo/C68pvS0tc30.mp4"
   }
  ],
  "videos": {
