@@ -341,3 +341,70 @@ button.reel{font:inherit}
 .ck-s i{position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s var(--zeo)}
 .ck-s[aria-checked="true"]::before{background:var(--zselva)}.ck-s[aria-checked="true"] i{transform:translateX(24px)}
 @media (max-width:560px){.ck{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;padding:18px}.mbar.is-in~.ck{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ck-r span{grid-column:1;grid-row:2;margin-top:-10px}}
+
+/* ---------- Sacha en las noticias: portadas de periódico ---------- */
+@font-face{font-family:"Libre Caslon Condensed";src:url(assets/fonts/LibreCaslonCondensed-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+.prensa{--np-f:"Libre Caslon Condensed",Georgia,"Times New Roman",serif;--np-p:#F4F1E9;--np-t:#1C1B18;--np-h:clamp(212px,31vh,310px)}
+.prensa .sh{margin-bottom:clamp(14px,2.6vh,30px)}
+.np-r{display:grid;justify-items:start;gap:12px}.np-r .zbtn[hidden]{display:none}
+.prensa .zt{max-width:none}
+.np ul{margin:0;padding:0;list-style:none}
+.np-a{display:grid;grid-template-columns:minmax(0,1.42fr) repeat(3,minmax(0,1fr));grid-auto-rows:minmax(var(--np-h),auto);gap:16px}
+.np-b{display:none;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(var(--np-h),auto);gap:16px;margin-top:16px}
+.np.is-todo .np-b{display:grid}
+.np-i.is-big{grid-row:span 2}
+.np-i{display:flex;min-width:0}
+.np-i>a,.np-i>button{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;padding:10px 15px 15px;border:0;border-radius:2px;background:var(--np-p);color:var(--np-t);text-align:left;text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 1px 0 #DAD5C8,2px 3px 0 -1px #E9E5DA,3px 5px 0 -2px #D6D1C3,0 18px 30px -22px rgba(31,28,18,.55)}
+.np-m{display:block;padding-bottom:6px;border-bottom:3px double var(--np-t);font-family:var(--np-f);font-weight:700;font-size:28px;line-height:1;letter-spacing:-.01em;text-align:center}
+.np-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:5px 0;border-bottom:1px solid rgba(28,27,24,.35);font-size:14px;line-height:1.3;color:#54503F}
+.np-l>span{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--np-t);transition:color .25s}
+.np-l .ic{font-size:13px}
+.np h3{margin:10px 0 0;font-family:var(--np-f);font-weight:700;font-size:clamp(22px,1.75vw,28px);line-height:1.06;letter-spacing:-.005em;color:var(--np-t);text-wrap:balance}
+.np .has-ph h3{font-size:clamp(19px,1.5vw,22px)}
+.np-i img{display:block;width:100%;flex:1 1 auto;height:0;min-height:70px;margin-top:10px;object-fit:cover}
+.np-i a:hover .np-l>span,.np-i button:hover .np-l>span{color:var(--zgold)}
+.np-i a:hover h3,.np-i button:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.np-i a:focus-visible,.np-i button:focus-visible{outline:3px solid var(--zgold);outline-offset:3px}
+.is-big>a,.is-big>button{padding:14px 22px 22px}
+.is-big .np-m{padding-bottom:8px;font-size:clamp(44px,4vw,62px)}
+.is-big .np-l{padding:6px 0;font-size:15px}
+.np .is-big h3{margin-top:14px;font-size:clamp(28px,2.35vw,38px);line-height:1.04}
+.np .is-big:not(.has-ph) h3{font-size:clamp(38px,3.6vw,54px)}
+.np-d{margin:10px 0 0;font-size:16px;line-height:1.45;color:#45423A}
+.is-big img{min-height:150px;margin-top:16px}
+/* página escaneada: la imagen es la portada */
+.np-i.is-pag>button{padding:0;overflow:hidden}
+.np-i.is-pag img{position:absolute;inset:0;height:100%;margin:0;object-position:50% 0}
+.np-c{position:relative;display:block;margin-top:auto;padding:14px 16px 16px;background:var(--np-p)}
+.is-pag .np-m{padding-bottom:4px;border:0;font-size:22px;text-align:left}
+.is-pag .np-l{padding:0;border:0}
+.np .is-pag h3{display:none}
+@media (min-width:1101px) and (max-height:700px){.np-d,.prensa .lbl,.prensa .sh-p{display:none}.np-i:not(.is-big) img{min-height:58px}}
+@media (max-width:1100px) and (min-width:701px){.np-a,.np-b{grid-template-columns:repeat(2,minmax(0,1fr))}.np-i.is-big{grid-row:auto;grid-column:1/-1}.np-i.is-big img{min-height:280px}}
+/* celular: se pasan con el dedo, como en un puesto de periódicos */
+@media (max-width:700px){
+  .np{display:flex;gap:14px;margin-inline:-22px;padding:4px 22px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;overscroll-behavior-x:contain;scrollbar-width:none}
+  .np::-webkit-scrollbar{display:none}
+  .np-a,.np-b,.np.is-todo .np-b{display:contents}
+  .np .np-i{flex:0 0 min(74vw,300px);min-height:390px;scroll-snap-align:start}
+  .np .np-i.is-big{flex-basis:min(82vw,340px)}
+  .np-m,.is-big .np-m{font-size:40px}
+  .is-big>a,.is-big>button{padding:14px 18px 18px}
+  .np h3{font-size:30px}.np .has-ph h3,.np .is-big h3{font-size:25px}.np .is-big:not(.has-ph) h3{font-size:34px}
+  .is-big .np-l{font-size:14px}
+  .np .is-pag .np-m{font-size:24px}
+  .np-r .zbtn,.np-d{display:none}}
+.npv{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#0E1411;color:#fff}
+.npv .igv-x{background:#0E1411;box-shadow:0 0 0 1px rgba(255,255,255,.4)}.npv .igv-x:hover{background:#fff}
+.npv[hidden]{display:none}
+.npv-b{overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center;overscroll-behavior:contain}
+.npv-z{display:inline-block;width:min(880px,100%);padding:0;border:0;background:none;cursor:zoom-in}
+.npv-z img{display:block;width:100%;height:auto}
+.npv.is-zoom .npv-z{width:max(1500px,200%);cursor:zoom-out}.npv.is-zoom .npv-b{text-align:left}
+.npv-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px))}
+.npv-f h2{font-weight:600;font-size:19px;line-height:1.25;color:#fff}.npv-f p{margin:4px 0 0;font-size:16px;color:#C9D6CE}
+.npv-f a[hidden]{display:none}
+.npv button:focus-visible,.npv a:focus-visible{outline:3px solid var(--zarena);outline-offset:3px}
+.zfoot-bot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;transition:color .25s}
+.zfoot-bot a:hover,.zfoot-bot .lnk:hover{color:var(--zarena)}
+@media (max-width:700px){.npv-b{padding-top:calc(74px + env(safe-area-inset-top,0px))}}

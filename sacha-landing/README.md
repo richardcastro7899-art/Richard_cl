@@ -128,7 +128,7 @@ Versión sobria de Sacha Zaizoo, con los videos como composición principal: por
 
 ## Propuesta «Sacha Zaizoo III» (`sacha-zaizoo-3.html`)
 Misma identidad que la versión II (que se conserva intacta), con cambios de experiencia de usuario (diciembre 2026):
-- **Orden**: portada, video, Conócelos, si encuentras un animal, reels, historia, cómo trabajamos, podcast, dona y apadrina, dónde estamos. Sigue la idea de la campaña: primero reconocer, después cuidar.
+- **Orden**: portada, video, Conócelos, si encuentras un animal, reels, historia, cómo trabajamos, podcast, noticias, dona y apadrina, dónde estamos. Sigue la idea de la campaña: primero reconocer, después cuidar.
 - **Encontré un animal**: botón con texto en la cabecera, acceso en la portada y barra fija en celulares (Reportar un animal / Donar).
 - **Fichas de 12 especies**: cada foto de «Conócelos» y la lista «¿Viste uno cerca de ti?» abren una ficha con dato, «Haz esto», «No hagas esto» y «Reportar este animal», que entra a la guía con el tipo de animal ya elegido. Datos en `SP` (`src/s/_page.js`) y `FICHAS` (`src/n/_tool.js`). La fundación debe validar los textos de cada especie.
 - **Lectura**: entradas que terminan antes de llegar a la zona de lectura, secciones fijas más cortas, texto de 15 px o más, zonas táctiles de 44 px o más, foco visible, enlace «Saltar al contenido».
@@ -136,14 +136,14 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **Código**: `src/s/` (`body.html`, `_page.js`, `_motion.js`, `style.css` como capa sobre `src/r/style.css`). Tras editar los `.js`: `python3 tools/armar_app.py s` y luego `python3 build.py`.
 
 **Reels y videos desde las redes (diciembre 2026).** Todo sale de `src/s/redes.json`: pega el enlace, escribe un título y ejecuta `python3 tools/actualizar_redes.py` (necesita ffmpeg y Pillow).
-- **Reels**: solo Instagram, solo verticales y solo de `@proyectosacha`. El programa guarda en `assets/redes/` un fragmento de hasta 8 s sin sonido y su portada; el del centro se reproduce y el carrusel casi se detiene unos 6 s para verlo. Al tocarlo se abre, dentro de la página, el reproductor de Instagram, con el botón «Ver en Instagram», flechas para pasar de reel y Escape para cerrar. En `assets/redes/completo/` queda una copia completa con sonido, que se usa donde el reproductor de Instagram está bloqueado (vista de Claude). `"desde"`, `"dura"` y `"portada_en"` (en segundos) eligen el tramo y la portada.
+- **Reels**: solo Instagram, solo verticales y solo de `@proyectosacha`. El programa guarda en `assets/redes/` un fragmento de hasta 8 s sin sonido y su portada; el del centro se reproduce y el carrusel casi se detiene unos 6 s para verlo. Al tocarlo se ve completo y con sonido dentro de la página, desde la copia de `assets/redes/completo/`: empieza al primer toque, no deja cookies y tiene el botón «Ver en Instagram», flechas para pasar de reel y Escape para cerrar. El reproductor de Instagram solo se usa si a un reel le falta la copia. `"desde"`, `"dura"` y `"portada_en"` (en segundos) eligen el tramo y la portada.
 - **Si Instagram no entrega el video** (pasa, por ejemplo, con música protegida), queda solo la portada. Para que se mueva, guarda el archivo original como `originales/<código del reel>.mp4` (carpeta fuera de git) y vuelve a ejecutar el programa.
 - **Videos**: solo del canal de Proyecto Sacha, cuatro por pestaña. Al elegir uno se reproduce dentro de la página con el reproductor de YouTube, sin abrir otra pestaña. Necesita que la web esté en una dirección http(s): al abrir el archivo directamente o en la vista previa de Claude, el reproductor se bloquea y aparece el botón «Ver en YouTube». Para probarlo en el computador: `python3 -m http.server` y abrir `http://localhost:8000/sacha-zaizoo-3.html`.
 - **Ver los últimos videos del canal**: `python3 tools/actualizar_redes.py --canal`. Para volver a descargar todo: `--todas`.
 - **Cuentas**: Instagram `@proyectosacha`, YouTube `@proyectosacha467` (el canal enlazado desde proyectosacha.org; `@proyectosacha3474` es uno antiguo con 3 videos de 2018), TikTok `@proyectosacha`.
 
-**Panel privado del equipo (diciembre 2026).** La página pública no tiene botones ni código de edición. El equipo de Sacha entra a un panel con usuario y contraseña, ve la misma web y toca lo que quiere cambiar: animales, pacientes, videos y reels.
-- **Entrar**: `https://<dirección de la web>/panel.php`. La página pública no enlaza al panel.
+**Panel privado del equipo (diciembre 2026).** La página pública no tiene botones ni código de edición. El equipo de Sacha entra a un panel con usuario y contraseña, ve la misma web y toca lo que quiere cambiar: animales, pacientes, videos, reels y noticias.
+- **Entrar**: `https://<dirección de la web>/panel` (lleva a `panel.php`). La página pública no enlaza al panel.
 - **Instalar**: `python3 tools/armar_sitio.py <carpeta> --zip` prepara todo lo que se sube al hosting. Necesita PHP 7.4 o superior, sin base de datos (el WordPress actual de la fundación ya usa PHP). La primera vez, `panel.php` pide el código que él mismo escribe en `panel/datos/codigo.php`: solo puede leerlo quien tiene acceso al hosting. Con ese código se crea la primera cuenta.
 - **Equipo**: desde el panel se añaden personas, se cambian contraseñas y se quitan accesos (la persona queda fuera al instante). Si nadie recuerda la contraseña, se borra `panel/datos/usuarios.php` en el hosting y se vuelve a crear la primera cuenta.
 - **Pegar el enlace basta**: el panel trae el título de YouTube y el título, la portada y el video del reel. Si el reel usa música comercial, Instagram no deja verlo fuera de su app: el panel lo avisa y pide el archivo original. Los videos pueden pesar hasta 30 MB.
@@ -151,9 +151,18 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **En Claude**: quien puede editar el artifact ve un selector «Web pública / Intranet» (también con `#intranet` al final del enlace). Recorre las mismas pantallas que `panel.php`: entrada, panel y equipo. El panel guarda de verdad en la base de datos del artifact y «Descargar los cambios» entrega un zip para la web de la fundación; la entrada y el equipo son de muestra. Los visitantes no ven el selector y no va en el paquete del hosting (`panel/intranet.js` y `panel/intranet.css`).
 - **Código**: `panel.php` (acceso, equipo, guardado y archivos), `panel/editor.js` y `panel/editor.css` (editor), `src/s/_contenido.js` (datos y limpieza), `src/s/_carga.js` (lee lo guardado).
 
-**Privacidad y cookies (diciembre 2026).** La web no usa cookies propias, publicidad ni mediciones. Las de terceros salen solo de los reproductores: Instagram guarda una cookie (`mid`) y YouTube, en su modo de privacidad, un dato en el navegador.
+**Sacha en las noticias (diciembre 2026).** Sección `#prensa` con portadas de periódico compuestas con código: medio, fecha, titular y enlace a la nota original. Es una composición propia, no una copia de la edición impresa.
+- **Notas**: 13, publicadas entre 2018 y 2026 y comprobadas una por una en la página de cada medio. No se encontraron ediciones impresas digitalizadas.
+- **Derechos**: el titular se copia tal cual y enlaza a la nota. No se usan logotipos ni fotos de los medios; las tres fotos (`assets/prensa/`) aparecen en las notas acreditadas a Proyecto Sacha.
+- **Añadir una**: en el panel, pestaña «Noticias». Al pegar el enlace se completan medio, titular y fecha (el servidor solo lee los medios de la lista `MEDIOS` de `panel.php`; con otros se escribe a mano). También se puede subir la imagen de una portada impresa o de un boletín: se abre en grande dentro de la página. La primera de la lista es la grande.
+- **Tipografía**: Libre Caslon Condensed (`assets/fonts/`), © The Libre Caslon Condensed Project Authors, licencia SIL Open Font License 1.1.
+- **Código**: `src/s/_prensa.js`; nombres de los medios en `MEDIOS`.
+
+**Firma de diseño**: «Diseño web: amurek.com», en la última línea del pie (`src/s/body.html`).
+
+**Privacidad y cookies (diciembre 2026).** La web no usa cookies propias, publicidad ni mediciones. Las de terceros salen solo del reproductor de YouTube, que en su modo de privacidad guarda un dato en el navegador, y del de Instagram en el caso de un reel sin copia propia.
 - **Aviso** en la primera visita con dos opciones del mismo peso: «Permitir» y «Solo lo necesario». La elección dura un año y se cambia en «Privacidad y cookies», al pie.
-- **Sin permiso**, los reels se ven con la copia de la web y YouTube pregunta en el propio video antes de cargarse. Hasta que la persona elige no se pide nada a Instagram ni a YouTube.
+- **Los reels** se ven siempre con la copia de la web, con permiso o sin él. **Sin permiso**, YouTube pregunta en el propio video antes de cargarse. Hasta que la persona elige no se pide nada a Instagram ni a YouTube.
 - **Panel**: usa una cookie de sesión, necesaria para mantener la entrada abierta. La pantalla de entrada lo avisa.
 - **Por completar con la fundación**: cuando los formularios envíen datos de verdad, hay que actualizar «Los datos que escribes» (responsable, para qué se usan, cuánto se guardan y cómo pedir que se borren, según la Ley Orgánica de Protección de Datos Personales de Ecuador). Si se añade una herramienta de estadísticas, debe respetar esta elección.
 - **Código**: `src/s/_cookies.js`; textos en `src/s/body.html` (`#ck` y `#ckDr`).

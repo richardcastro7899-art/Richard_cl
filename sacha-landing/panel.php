@@ -5,7 +5,8 @@
    Los usuarios quedan en panel/datos/, los cambios en contenido.json y las fotos y videos en assets/editor/. */
 declare(strict_types=1);
 const RAIZ = __DIR__, DATOS = RAIZ . '/panel/datos', SUBIDAS = 'assets/editor';
-const SECCIONES = ['animales', 'pacientes', 'videos', 'reels'];
+const SECCIONES = ['animales', 'pacientes', 'videos', 'reels', 'prensa'];
+const MEDIOS = ['expreso.ec', 'extra.ec', 'eluniverso.com', 'elcomercio.com', 'primicias.ec', 'vistazo.com', 'eltelegrafo.com.ec', 'ecuavisa.com', 'teleamazonas.com', 'mongabay.com', 'gk.city', 'metroecuador.com.ec', 'lahora.com.ec', 'elmercurio.com.ec', 'larepublica.ec', 'kchcomunicacion.com', 'orato.world'];   // solo de estos sitios se lee el titular
 const MAX_ARCHIVO = 31457280, MAX_SECCION = 262144, HORAS = 12;
 const TAPA = "<?php http_response_code(404); exit; ?>\n";   // así, un archivo de datos nunca muestra su contenido
 ini_set('display_errors', '0');
@@ -88,6 +89,13 @@ function baja(string $url, int $max, int $seg): string {
     if (!$ok || $h !== 200) throw new RuntimeException('Ese sitio no respondió.');
     return $r;
 }
+function meta(string $h, string $n): string { return preg_match('/<meta[^>]+(?:property|name)=["\']' . preg_quote($n, '/') . '["\'][^>]*?content=(["\'])(.*?)\1/si', $h, $m) || preg_match('/<meta[^>]+content=(["\'])([^>]*?)\1[^>]*?(?:property|name)=["\']' . preg_quote($n, '/') . '["\']/si', $h, $m) ? html_entity_decode(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8') : ''; }
+function nota(string $u): array {
+    $h = baja("https://$u", 5000000, 20); $t = meta($h, 'og:title'); $s = meta($h, 'og:site_name');
+    if ($s !== '') $t = preg_replace('/\s+[-|–]\s+' . preg_quote($s, '/') . '\s*$/u', '', $t) ?? $t;
+    $f = preg_match('/"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)/', $h, $m) ? $m[1] : substr(meta($h, 'article:published_time'), 0, 10);
+    return ['t' => txt($t, 200), 'f' => preg_match('/^\d{4}-\d\d-\d\d$/', $f) ? $f : ''];
+}
 function deInstagram(string $u): bool { return (bool)preg_match('~^https://[\w.-]+\.(cdninstagram\.com|fbcdn\.net)/~', $u); }
 function reel(string $id): array {
     $h = baja("https://www.instagram.com/p/$id/embed/captioned/", 4000000, 20); $m = [];
@@ -151,7 +159,7 @@ if (!$yo) {
             fallo($u); $error = 'El usuario o la contraseña no coinciden.';
         }
     }
-    hoja('Panel de Sacha', '<p>Entra para cambiar las fotos, los pacientes, los videos y los reels de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">El panel usa una cookie solo para mantener tu sesión abierta.</p>', $error);
+    hoja('Panel de Sacha', '<p>Entra para cambiar las fotos, los pacientes, los videos, los reels y las noticias de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">El panel usa una cookie solo para mantener tu sesión abierta.</p>', $error);
 }
 
 /* desde aquí, todo es del equipo de Sacha */
@@ -186,6 +194,10 @@ try {
             json($de + strlen($b) === $T ? ['ref' => publica($f)] : ['ok' => 1]);
         case 'info':
             if (!tokenBien()) json(['error' => 'La página caducó. Recárgala.'], 403);
+            if (($_GET['red'] ?? '') === 'web') {
+                $u = (string)($_GET['u'] ?? ''); if (strlen($u) > 600 || !preg_match('~^(?:[a-z0-9-]+\.)*(?:' . implode('|', array_map('preg_quote', MEDIOS)) . ')/[\w./%-]*$~i', $u)) json([]);
+                session_write_close(); json(nota($u));
+            }
             $id = (string)($_GET['id'] ?? ''); if (!preg_match('/^[\w-]{5,40}$/', $id)) json(['error' => 'Enlace no válido.'], 400); session_write_close(); set_time_limit(150);
             if (($_GET['red'] ?? '') === 'yt') { $r = json_decode(baja('https://www.youtube.com/oembed?format=json&url=' . rawurlencode("https://www.youtube.com/watch?v=$id"), 100000, 12), true); json(['t' => txt($r['title'] ?? '', 120)]); }
             $r = reel($id);

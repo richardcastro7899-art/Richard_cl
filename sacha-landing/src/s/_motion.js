@@ -105,6 +105,11 @@ function initMotion(){
   onView($('#ytp'),function(){gsap.to('#ytpV',{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.3,ease:'power4.inOut',clearProps:'clipPath'});gsap.to('.ytp-list li',{x:0,autoAlpha:1,duration:.8,stagger:.07,ease:'power3.out',delay:.3})});
   onView($('#ptabs'),function(){moveInd('#ptabs','.ptabs-i')});
 
+  /* ---- noticias: los periódicos se reparten desde la portada principal ---- */
+  var pz=$$('#npA .np-i');
+  gsap.set(pz,{autoAlpha:0,x:wide?-90:70,y:wide?46:0,rotation:function(i){return wide?(i%2?5:-4):3}});
+  onView($('#np'),function(){gsap.to(pz,{autoAlpha:1,x:0,y:0,rotation:0,duration:1,stagger:.08,ease:'power3.out',clearProps:'all'})});
+
   /* ---- conócelos: las filas entran por los lados; la lista aparece en orden ---- */
   scrubIn($('#row1'),{x:-120,autoAlpha:0},{x:0,autoAlpha:1},{trigger:'#rows',start:'top 100%',end:'top 78%'});
   scrubIn($('#row2'),{x:120,autoAlpha:0},{x:0,autoAlpha:1},{trigger:'#rows',start:'top 92%',end:'top 68%'});

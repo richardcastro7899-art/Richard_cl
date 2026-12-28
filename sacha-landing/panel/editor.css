@@ -15,7 +15,7 @@
 .ed-b .ed-av{margin:12px 0 0;padding:11px 14px;border-radius:11px;background:var(--zsmoke);color:var(--zink)}
 .ed-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--zsmoke);color:var(--zink);font-size:18px;cursor:pointer}
 .ed-x:hover{background:var(--zink);color:#fff}
-.ed-t{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--zline)}
+.ed-t{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--zline)}
 .ed-t button{height:46px;padding:0 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--zpar);font-family:var(--font-display);font-weight:600;font-size:16px;cursor:pointer}
 .ed-t button:hover{color:var(--zink)}
 .ed-t [aria-selected="true"]{color:var(--zink);border-color:var(--zgold)}
@@ -32,7 +32,7 @@
 .ed-o:hover b{text-decoration:underline;text-underline-offset:3px}
 .ed-o>.ic{font-size:17px;color:var(--zpar)}
 .ed-m{position:relative;width:62px;height:50px;border-radius:9px;overflow:hidden;background:var(--zgreen)}
-.is-videos .ed-m{width:80px;height:46px}.is-reels .ed-m{width:40px;height:62px}
+.is-videos .ed-m{width:80px;height:46px}.is-reels .ed-m{width:40px;height:62px}.is-prensa .ed-m{width:46px;height:56px}.ed-pz{display:grid;place-items:center;width:100%;height:100%;background:#F4F1E9;font:700 26px/1 "Libre Caslon Condensed",Georgia,serif;color:#1C1B18}.ed-fr.is-pg img{width:auto;max-width:100%;max-height:300px;margin:auto}
 .ed-m img{width:100%;height:100%;object-fit:cover;display:block}
 .ed-n b{display:block;font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.25}
 .ed-n small{display:block;font-size:14px;color:var(--zpar)}

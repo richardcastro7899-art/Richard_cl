@@ -1,9 +1,9 @@
 
 /* ======================  PRIVACIDAD Y COOKIES  ======================
-   La web no usa cookies propias, ni publicidad, ni mediciones. Los reproductores de Instagram y YouTube son de
-   terceros y pueden guardar datos en el equipo de quien mira: solo se cargan si la persona lo permite.
-   · Instagram sin permiso: se ve nuestra copia del reel, que no guarda nada.
-   · YouTube sin permiso: se pregunta en el propio video, una vez por visita.
+   La web no usa cookies propias, ni publicidad, ni mediciones. El reproductor de YouTube es de terceros y puede
+   guardar datos en el equipo de quien mira: solo se carga si la persona lo permite; si no, se pregunta en el video.
+   Los reels se ven con nuestra copia, que no guarda nada. Si a uno le falta la copia, se usa el reproductor de
+   Instagram con la misma elección.
    La elección dura un año y se cambia en «Privacidad y cookies», al pie de la página. */
 var CK={v:null,vis:false};
 try{(function(m){if(m&&Date.now()-m[2]<31536e6)CK.v=m[1]})(/^(si|no)\.(\d+)$/.exec(localStorage.getItem('sacha-cookies')))}catch(e){}

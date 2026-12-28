@@ -4,7 +4,7 @@
 var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#(?:panel|intranet)\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
 try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
-var SECS=['animales','pacientes','videos','reels'];
+var SECS=['animales','pacientes','videos','reels','prensa'];
 
 /* referencias a archivos subidos: a:<id> (Claude) o una ruta dentro de assets/ */
 function esRef(v){return typeof v==='string'&&v.indexOf('..')<0&&(/^a:[\w-]{8,80}$/.test(v)||/^assets\/[\w\/.-]+\.(webp|jpe?g|png|mp4|webm)$/i.test(v))}
@@ -24,7 +24,8 @@ function igId(s){var m=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/(?:[\w.]+
     animales:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,60).map(ob).map(function(x){return {f:clave(x.f),t:tx(x.t,40),sci:tx(x.sci,60),k:tx(x.k,160),d:tx(x.d,420),do:lin(x.do),dont:lin(x.dont),ani:clave(x.ani)||'nose',pos:pos(x.pos),foto:esRef(x.foto)?x.foto:'',cred:tx(x.cred,120)}}).filter(function(x){return x.t})})},
     pacientes:function(c){return {lista:arr(c.lista,40).map(ob).map(function(x){return {n:tx(x.n,40),sp:tx(x.sp,40),story:tx(x.story,260),pos:pos(x.pos),foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.n})}},
     videos:function(c,b){var u={};return Object.assign(cab(c,b),{grupos:arr(c.grupos,4).map(ob).map(function(g,i){var n=tx(g.n,30)||'Lista '+(i+1);while(u[n])n+=' ';u[n]=1;return {n:n,l:arr(g.l,24).map(ob).map(function(x){return {id:ytId(x.id),t:tx(x.t,120)||'Video',foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.id})}})})},
-    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})}
+    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})},
+    prensa:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,60).map(ob).map(function(x){return {m:tx(x.m,40),t:tx(x.t,200),d:tx(x.d,300),f:/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(x.f)?x.f:'',url:/^https?:\/\/[^\s"'<>]{4,600}$/i.test(x.url)?x.url:'',foto:esRef(x.foto)?x.foto:'',pag:x.pag===true,l:x.l==='en'?'en':''}}).filter(function(x){return x.t&&x.m&&(x.url||x.pag&&x.foto)})})}
   };
 })();
 /* una sección dañada no vacía la web: se usa el contenido original */

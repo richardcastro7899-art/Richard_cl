@@ -36,11 +36,11 @@ function hdrH(){var z=$('#zh');return z?z.offsetHeight:76}
 function closeMenu(){var m=$('#zMenu');if(!m)return;m.hidden=true;$('#zBurger').setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open')}
 $('#zBurger').addEventListener('click',function(){var o=$('#zMenu').hidden;$('#zMenu').hidden=!o;this.setAttribute('aria-expanded',String(o));document.documentElement.classList.toggle('menu-open',o)});
 function go(id){closeMenu();var el=document.getElementById(id);if(!el)return;var off=id==='video'?0:-hdrH()+1;
-  if(id==='podcast'){var sobra=innerHeight-hdrH()-$('.podx').offsetHeight;if(sobra>0)off=parseFloat(getComputedStyle(el).paddingTop)-hdrH()-sobra/2}
+  var caja=$({podcast:'.podx',prensa:'#prensa .zwrap'}[id]||'#_');if(caja){var sobra=innerHeight-hdrH()-caja.offsetHeight;off=parseFloat(getComputedStyle(el).paddingTop)-hdrH()-Math.max(12,sobra/2)}
   if(window.__lenis){window.__lenis.scrollTo(id==='inicio'?0:el,{offset:off,duration:1.4});return}
   window.scrollTo({top:id==='inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY+off),behavior:reduced?'auto':'smooth'})}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
-var SPY=['video','galeria','encuentras','reels','nosotros','proceso','podcast','ayuda','ubicacion'],lastA='__';
+var SPY=['video','galeria','encuentras','reels','nosotros','proceso','podcast','prensa','ayuda','ubicacion'],lastA='__';
 function onScroll(){
   var H=document.documentElement.scrollHeight-innerHeight,a=null,hero=$('#inicio'),top=hero?hero.offsetHeight-hdrH()-10:300;
   $('#zh').classList.toggle('is-top',scrollY<top);$('#zh').classList.toggle('is-s',scrollY>40);
@@ -129,7 +129,7 @@ function Loop(root,opt){
   return L;
 }
 
-/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se abre aquí mismo el reproductor de Instagram ---------- */
+/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se ve completo aquí mismo ---------- */
 var RB={};REDES.reels.forEach(function(x){RB[igId(x.url)]=x});
 CT.def('reels',{titulo:$('#reelsT').textContent,texto:$('#reelsP').textContent,lista:REDES.reels.map(function(x){return {url:x.url,t:x.t}})},renderReels);
 var R={list:[],n:0,pos:0,drag:false,hover:false,inView:false,cur:-1,live:-1};
@@ -178,12 +178,13 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
   addEventListener('resize',layoutReels);
 })();
 
-/* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
-   Sin permiso para cookies, o donde no se puede incrustar Instagram (Claude), se ve nuestra copia del video.
+/* ---------- visor de reels ----------
+   Se ve nuestra copia del video: empieza al primer toque y no deja cookies. Si falta la copia, se usa el reproductor
+   oficial de Instagram (con permiso y donde se puede incrustar).
    «solo»: Instagram no deja reproducirlo fuera de su app (usa música comercial). */
 var RV=-1,rvLast=null;
 function rvPlay(x){
-  if(x.solo||!ckTer()||CK.v!=='si'&&rvSrc(x)){rvOwn();return}
+  if(x.solo||rvSrc(x)||!ckTer()){rvOwn();return}
   var im=rImg(x);$('#rv').classList.remove('is-own');
   $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
   var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}

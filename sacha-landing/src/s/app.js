@@ -382,7 +382,7 @@ var REDES={
 var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#(?:panel|intranet)\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
 try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
-var SECS=['animales','pacientes','videos','reels'];
+var SECS=['animales','pacientes','videos','reels','prensa'];
 
 /* referencias a archivos subidos: a:<id> (Claude) o una ruta dentro de assets/ */
 function esRef(v){return typeof v==='string'&&v.indexOf('..')<0&&(/^a:[\w-]{8,80}$/.test(v)||/^assets\/[\w\/.-]+\.(webp|jpe?g|png|mp4|webm)$/i.test(v))}
@@ -402,7 +402,8 @@ function igId(s){var m=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/(?:[\w.]+
     animales:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,60).map(ob).map(function(x){return {f:clave(x.f),t:tx(x.t,40),sci:tx(x.sci,60),k:tx(x.k,160),d:tx(x.d,420),do:lin(x.do),dont:lin(x.dont),ani:clave(x.ani)||'nose',pos:pos(x.pos),foto:esRef(x.foto)?x.foto:'',cred:tx(x.cred,120)}}).filter(function(x){return x.t})})},
     pacientes:function(c){return {lista:arr(c.lista,40).map(ob).map(function(x){return {n:tx(x.n,40),sp:tx(x.sp,40),story:tx(x.story,260),pos:pos(x.pos),foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.n})}},
     videos:function(c,b){var u={};return Object.assign(cab(c,b),{grupos:arr(c.grupos,4).map(ob).map(function(g,i){var n=tx(g.n,30)||'Lista '+(i+1);while(u[n])n+=' ';u[n]=1;return {n:n,l:arr(g.l,24).map(ob).map(function(x){return {id:ytId(x.id),t:tx(x.t,120)||'Video',foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.id})}})})},
-    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})}
+    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})},
+    prensa:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,60).map(ob).map(function(x){return {m:tx(x.m,40),t:tx(x.t,200),d:tx(x.d,300),f:/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(x.f)?x.f:'',url:/^https?:\/\/[^\s"'<>]{4,600}$/i.test(x.url)?x.url:'',foto:esRef(x.foto)?x.foto:'',pag:x.pag===true,l:x.l==='en'?'en':''}}).filter(function(x){return x.t&&x.m&&(x.url||x.pag&&x.foto)})})}
   };
 })();
 /* una sección dañada no vacía la web: se usa el contenido original */
@@ -453,11 +454,11 @@ function hdrH(){var z=$('#zh');return z?z.offsetHeight:76}
 function closeMenu(){var m=$('#zMenu');if(!m)return;m.hidden=true;$('#zBurger').setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open')}
 $('#zBurger').addEventListener('click',function(){var o=$('#zMenu').hidden;$('#zMenu').hidden=!o;this.setAttribute('aria-expanded',String(o));document.documentElement.classList.toggle('menu-open',o)});
 function go(id){closeMenu();var el=document.getElementById(id);if(!el)return;var off=id==='video'?0:-hdrH()+1;
-  if(id==='podcast'){var sobra=innerHeight-hdrH()-$('.podx').offsetHeight;if(sobra>0)off=parseFloat(getComputedStyle(el).paddingTop)-hdrH()-sobra/2}
+  var caja=$({podcast:'.podx',prensa:'#prensa .zwrap'}[id]||'#_');if(caja){var sobra=innerHeight-hdrH()-caja.offsetHeight;off=parseFloat(getComputedStyle(el).paddingTop)-hdrH()-Math.max(12,sobra/2)}
   if(window.__lenis){window.__lenis.scrollTo(id==='inicio'?0:el,{offset:off,duration:1.4});return}
   window.scrollTo({top:id==='inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY+off),behavior:reduced?'auto':'smooth'})}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
-var SPY=['video','galeria','encuentras','reels','nosotros','proceso','podcast','ayuda','ubicacion'],lastA='__';
+var SPY=['video','galeria','encuentras','reels','nosotros','proceso','podcast','prensa','ayuda','ubicacion'],lastA='__';
 function onScroll(){
   var H=document.documentElement.scrollHeight-innerHeight,a=null,hero=$('#inicio'),top=hero?hero.offsetHeight-hdrH()-10:300;
   $('#zh').classList.toggle('is-top',scrollY<top);$('#zh').classList.toggle('is-s',scrollY>40);
@@ -546,7 +547,7 @@ function Loop(root,opt){
   return L;
 }
 
-/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se abre aquí mismo el reproductor de Instagram ---------- */
+/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se ve completo aquí mismo ---------- */
 var RB={};REDES.reels.forEach(function(x){RB[igId(x.url)]=x});
 CT.def('reels',{titulo:$('#reelsT').textContent,texto:$('#reelsP').textContent,lista:REDES.reels.map(function(x){return {url:x.url,t:x.t}})},renderReels);
 var R={list:[],n:0,pos:0,drag:false,hover:false,inView:false,cur:-1,live:-1};
@@ -595,12 +596,13 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
   addEventListener('resize',layoutReels);
 })();
 
-/* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
-   Sin permiso para cookies, o donde no se puede incrustar Instagram (Claude), se ve nuestra copia del video.
+/* ---------- visor de reels ----------
+   Se ve nuestra copia del video: empieza al primer toque y no deja cookies. Si falta la copia, se usa el reproductor
+   oficial de Instagram (con permiso y donde se puede incrustar).
    «solo»: Instagram no deja reproducirlo fuera de su app (usa música comercial). */
 var RV=-1,rvLast=null;
 function rvPlay(x){
-  if(x.solo||!ckTer()||CK.v!=='si'&&rvSrc(x)){rvOwn();return}
+  if(x.solo||rvSrc(x)||!ckTer()){rvOwn();return}
   var im=rImg(x);$('#rv').classList.remove('is-own');
   $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
   var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}
@@ -796,11 +798,66 @@ var rz2=0;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(
 /* ---------- barra de acción en celulares: aparece al pasar la portada (allí ya están los mismos botones) ---------- */
 (function(){var b=$('#mbar'),on=null;function up(){var v=scrollY>innerHeight*.75;if(v!==on){on=v;b.classList.toggle('is-in',v)}}addEventListener('scroll',up,{passive:true});up()})();
 
+/* ======================  SACHA EN LAS NOTICIAS  ======================
+   Portadas compuestas con notas reales: titular, medio y fecha son los publicados; cada una abre el artículo original.
+   Solo llevan foto las que el medio acredita como cortesía de Proyecto Sacha. No se usan logotipos de los medios.
+   m: medio · t: titular · d: entrada (se ve en la portada grande) · f: fecha · pag: la imagen es una página escaneada */
+var MEDIOS={'expreso.ec':'Expreso','extra.ec':'Extra','eluniverso.com':'El Universo','elcomercio.com':'El Comercio','primicias.ec':'Primicias','vistazo.com':'Vistazo','eltelegrafo.com.ec':'El Telégrafo','ecuavisa.com':'Ecuavisa','teleamazonas.com':'Teleamazonas','mongabay.com':'Mongabay','gk.city':'GK','metroecuador.com.ec':'Metro','lahora.com.ec':'La Hora','elmercurio.com.ec':'El Mercurio','larepublica.ec':'La República','kchcomunicacion.com':'KCH FM','orato.world':'Orato'};
+CT.def('prensa',{titulo:$('#prT').textContent,texto:$('#prP').textContent,lista:[
+ {m:'Primicias',t:'‘Godzilla’, la pequeña iguana de Galápagos que deambulaba por las calles de Guayaquil',d:'Ciudadanos reportaron que no sería la primera iguana de Galápagos que han visto caminar por las calles de Guayaquil.',f:'2026-05-16',url:'https://www.primicias.ec/sociedad/iguana-galapagos-calle-guayaquil-delito-policia-ambiente-godzilla-122949/',foto:'assets/prensa/iguana.webp'},
+ {m:'Expreso',t:'Proyecto Sacha trabaja por la biodiversidad del Ecuador: ¿Cómo lo hacen?',d:'La fundación ha ayudado a 4.000 animales silvestres. Capacitan a empresas para el cuidado de la fauna y el medio ambiente',f:'2025-01-09',url:'https://www.expreso.ec/buenavida/proyecto-sacha-biodiversidad-ecuador-227439.html',foto:'assets/prensa/comunidades.webp'},
+ {m:'El Comercio',t:'Rescatan a un ocelote bebé en Guayas: llegó con neumonía y su pronóstico es reservado',d:'El tratamiento del ocelote supera los 120 dólares diarios y el Proyecto Sacha busca donaciones para cubrir los gastos.',f:'2026-10-29',url:'https://www.elcomercio.com/actualidad/ecuador/rescatan-a-un-ocelote-bebe-en-guayas-llego-con-neumonia-y-su-pronostico-es-reservado/'},
+ {m:'Mongabay',t:'Leucemia y moquillo: las enfermedades de animales domésticos que acechan al ocelote en Ecuador',f:'2026-07-22',url:'https://es.mongabay.com/2026/07/leucemia-moquillo-enfermedades-animales-domesticos-acechan-ocelote-ecuador/'},
+ {m:'El Universo',t:'Ocelote bebé y un mono aullador, encontrados con signos de desnutrición y lesiones',d:'Proyecto Sacha ha recibido 109 animales en lo que va del 2024, la mayoría afectados gravemente por actividades generadas por humanos.',f:'2024-01-27',url:'https://www.eluniverso.com/guayaquil/comunidad/fauna-ocelote-bebe-mono-aullador-proyecto-sacha-guayaquil-guayas-dos-mangas-nota/'},
+ {m:'KCH FM',t:'Lluvias por El Niño triplican la llegada de animales silvestres a rehabilitación en Guayaquil',f:'2026-12-17',url:'https://kchcomunicacion.com/2026/12/17/lluvias-por-el-nino-triplican-la-llegada-de-animales-silvestres-a-rehabilitacion-en-guayaquil/'},
+ {m:'Expreso',t:'Proyecto Sacha se apresta a inaugurar un centro de rehabilitación de fauna silvestre',d:'El complejo se ubica en un área aledaña a Bajada de Chanduy',f:'2023-01-13',url:'https://www.expreso.ec/buenavida/proyecto-sacha-apresta-inaugurar-centro-rehabilitacion-fauna-silvestre-147100.html',foto:'assets/prensa/refugio.webp'},
+ {m:'Vistazo',t:'Sofía, la monita chorongo que sobrevivió a ser traficada y retenida como “mascota” en Guayaquil',f:'2024-05-22',url:'https://www.vistazo.com/sostenibilidad/sofia-la-monita-chorongo-que-sobrevivio-a-ser-traficada-y-retenida-como-mascota-en-guayaquil-ED7371363'},
+ {m:'Vistazo',t:'Meg: la bebé ocelote en peligro por la quema de plantaciones y mascotización',f:'2024-03-12',url:'https://www.vistazo.com/sostenibilidad/meg-la-bebe-ocelote-en-peligro-por-la-quema-de-plantaciones-y-mascotizacion-CK6972334'},
+ {m:'Primicias',t:'Sacha, el ocelote que inspiró un espacio para cuidar de la fauna silvestre',f:'2022-06-14',url:'https://www.primicias.ec/noticias/tecnologia/sacha-ocelote-espacio-cuidar-fauna-silvestre/'},
+ {m:'Orato',t:'Veterinarian fights to give Ecuadorian wildlife a second chance through the Sacha Project',l:'en',f:'2022-05-19',url:'https://orato.world/2022/05/19/veterinarian-fights-to-give-ecuadorian-wildlife-a-second-chance-through-the-sacha-project'},
+ {m:'El Universo',t:'Más de 700 animales silvestres, perjudicados por actividades humanas, fueron atendidos por Proyecto Sacha en Guayaquil',f:'2020-02-03',url:'https://www.eluniverso.com/noticias/2020/02/03/nota/7722975/fundacion-sacha-proyecto-direccion/'},
+ {m:'El Telégrafo',t:'Proyecto Sacha ha salvado a más de 110 animales silvestres',f:'2018-11-02',url:'https://www.eltelegrafo.com.ec/noticias/sociedad/220/proyectosacha-rescate-animales-silvestres'}
+]},renderPrensa);
+function prMedio(u){var h=(/^https?:\/\/([^\/?#]+)/i.exec(u)||[])[1],k=h&&Object.keys(MEDIOS).filter(function(d){return h.toLowerCase()===d||h.toLowerCase().slice(-d.length-1)==='.'+d})[0];return k?MEDIOS[k]:''}
+function prFecha(f){var p=f.split('-');return p.length<3?'':+p[2]+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][p[1]-1]+' de '+p[0]}
+function prCard(x,i,big){
+  var f=prFecha(x.f),im=med(x.foto),pag=x.pag&&im,
+    cab='<span class="np-m">'+esc(x.m)+'</span><span class="np-l"><time'+(f?' datetime="'+x.f+'"':'')+'>'+f+'</time><span>'+(pag?'Ver portada':'Leer'+ico('i-arrow-ur'))+'</span></span>',tit='<h3'+(x.l?' lang="'+x.l+'"':'')+'>'+esc(x.t)+'</h3>',
+    cls='np-i'+(big?' is-big':'')+(pag?' is-pag':im?' has-ph':''),foto=im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'';
+  if(pag)return '<li class="'+cls+'"><button type="button" data-np="'+i+'" aria-haspopup="dialog">'+foto+'<span class="np-c">'+cab+tit+'</span></button></li>';
+  return '<li class="'+cls+'"><a href="'+esc(x.url)+'" target="_blank" rel="noopener" data-np="'+i+'">'+cab+tit+(big&&x.d?'<p class="np-d">'+esc(x.d)+'</p>':'')+foto+'</a></li>'}
+function prMas(si){var b=$('#prMas');$('#np').classList.toggle('is-todo',si);b.setAttribute('aria-expanded',String(si));$('.zbtn-t',b).textContent=si?'Ver menos':'Ver más noticias'}
+function renderPrensa(){
+  var c=CT.now.prensa,L=c.lista;CT.texto('#prT','#prP',c);$('#prensa').hidden=!L.length&&!CT.panel;
+  $('#npA').innerHTML=L.slice(0,7).map(function(x,i){return prCard(x,i,!i)}).join('');
+  $('#npB').innerHTML=L.slice(7).map(function(x,i){return prCard(x,i+7)}).join('');
+  $('#prMas').hidden=L.length<8}
+$('#prMas').addEventListener('click',function(){
+  var si=!$('#np').classList.contains('is-todo');prMas(si);
+  if(!si)go('prensa');else{var y=$('#npB').getBoundingClientRect().top+scrollY-hdrH()-20;if(window.__lenis)__lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+  if(si&&window.gsap&&!reduced)gsap.fromTo('#npB .np-i',{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,stagger:.05,ease:'power3.out',clearProps:'all'});
+  if(window.ScrollTrigger)ScrollTrigger.refresh()});
+
+/* una portada escaneada se abre aquí mismo; al tocarla se amplía */
+var prLast=null;
+function prAbre(x){
+  prLast=document.activeElement;var i=$('#npvI');i.src=med(x.foto);i.alt='Portada de '+x.m+': '+x.t;$('#npvT').textContent=x.t;$('#npvM').textContent=[x.m,prFecha(x.f)].filter(Boolean).join(', ');
+  $('#npvA').hidden=!x.url;$('#npvA').href=x.url||'#';$('#npv').classList.remove('is-zoom');$('#npv').hidden=false;$('#npvB').scrollTop=0;document.body.classList.add('lock');$('#npvX').focus({preventScroll:true})}
+function prCierra(){if($('#npv').hidden)return;$('#npv').hidden=true;$('#npvI').removeAttribute('src');document.body.classList.remove('lock');if(prLast)prLast.focus({preventScroll:true})}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-np]');if(b){prAbre(CT.now.prensa.lista[+b.getAttribute('data-np')]);return}
+  if(e.target.closest('#npvZ')){$('#npv').classList.toggle('is-zoom');return}
+  if(e.target.closest('#npvX')||e.target.id==='npvB')prCierra()});
+document.addEventListener('keydown',function(e){
+  if($('#npv').hidden)return;if(e.key==='Escape')prCierra();
+  if(e.key==='Tab'){var l=$$('#npv button,#npv a').filter(function(x){return !x.hidden}),i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?-1:1)+l.length)%l.length].focus()}});
+renderPrensa();
+
 /* ======================  PRIVACIDAD Y COOKIES  ======================
-   La web no usa cookies propias, ni publicidad, ni mediciones. Los reproductores de Instagram y YouTube son de
-   terceros y pueden guardar datos en el equipo de quien mira: solo se cargan si la persona lo permite.
-   · Instagram sin permiso: se ve nuestra copia del reel, que no guarda nada.
-   · YouTube sin permiso: se pregunta en el propio video, una vez por visita.
+   La web no usa cookies propias, ni publicidad, ni mediciones. El reproductor de YouTube es de terceros y puede
+   guardar datos en el equipo de quien mira: solo se carga si la persona lo permite; si no, se pregunta en el video.
+   Los reels se ven con nuestra copia, que no guarda nada. Si a uno le falta la copia, se usa el reproductor de
+   Instagram con la misma elección.
    La elección dura un año y se cambia en «Privacidad y cookies», al pie de la página. */
 var CK={v:null,vis:false};
 try{(function(m){if(m&&Date.now()-m[2]<31536e6)CK.v=m[1]})(/^(si|no)\.(\d+)$/.exec(localStorage.getItem('sacha-cookies')))}catch(e){}
@@ -927,6 +984,11 @@ function initMotion(){
   onView($('#ytp'),function(){gsap.to('#ytpV',{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.3,ease:'power4.inOut',clearProps:'clipPath'});gsap.to('.ytp-list li',{x:0,autoAlpha:1,duration:.8,stagger:.07,ease:'power3.out',delay:.3})});
   onView($('#ptabs'),function(){moveInd('#ptabs','.ptabs-i')});
 
+  /* ---- noticias: los periódicos se reparten desde la portada principal ---- */
+  var pz=$$('#npA .np-i');
+  gsap.set(pz,{autoAlpha:0,x:wide?-90:70,y:wide?46:0,rotation:function(i){return wide?(i%2?5:-4):3}});
+  onView($('#np'),function(){gsap.to(pz,{autoAlpha:1,x:0,y:0,rotation:0,duration:1,stagger:.08,ease:'power3.out',clearProps:'all'})});
+
   /* ---- conócelos: las filas entran por los lados; la lista aparece en orden ---- */
   scrubIn($('#row1'),{x:-120,autoAlpha:0},{x:0,autoAlpha:1},{trigger:'#rows',start:'top 100%',end:'top 78%'});
   scrubIn($('#row2'),{x:120,autoAlpha:0},{x:0,autoAlpha:1},{trigger:'#rows',start:'top 92%',end:'top 68%'});
@@ -972,7 +1034,7 @@ CT.ya=new Promise(function(ok){
   }).catch(function(){});
   else if(/^http/.test(location.protocol))fetch('contenido.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(c){CT.listo=true;CT.aplica(c);ok()});
 });
-window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
+window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,prMedio:prMedio,prFecha:prFecha,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
 /*<claude>*/
 if(CT.IA)(function(){   /* a quien puede editar el artifact se le ofrece ver también la intranet (panel/intranet.js) */
   function pide(){return /^#(panel|intranet)\b/.test(location.hash)}
