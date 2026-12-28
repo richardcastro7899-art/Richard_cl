@@ -164,6 +164,7 @@ try {
             if (!$post) json(['error' => 'Petición no válida.'], 400);
             $b = (string)file_get_contents('php://input'); $j = strlen($b) > 2 * MAX_SECCION ? null : json_decode($b, true, 24); $k = $j['k'] ?? ''; $c = $j['c'] ?? null;
             if (!is_array($j) || !in_array($k, SECCIONES, true) || !($c === null || is_array($c)) || strlen((string)json_encode($c)) > MAX_SECCION) json(['error' => 'No se pudo leer el cambio.'], 400);
+            $l = $c === null ? [] : ($c[$k === 'videos' ? 'grupos' : 'lista'] ?? null); if (!is_array($l) || $l !== array_values($l)) json(['error' => 'El cambio llegó incompleto. Vuelve a guardarlo.'], 400);
             turno(function () use ($k, $c, $j) {
                 $f = RAIZ . '/contenido.json'; $d = json_decode((string)@file_get_contents($f), true); if (!is_array($d)) $d = [];
                 if (json_encode($d[$k] ?? null) !== json_encode($j['antes'] ?? null)) json(['error' => 'Otra persona del equipo cambió esta sección mientras editabas. Copia tus textos, descarta y recarga para ver los suyos.'], 409);
@@ -174,11 +175,11 @@ try {
             });
             json(['ok' => 1]);
         case 'subir':
-            $id = (string)($_SERVER['HTTP_X_SUBIDA'] ?? ''); $de = (int)($_SERVER['HTTP_X_DESDE'] ?? -1); $T = (int)($_SERVER['HTTP_X_TOTAL'] ?? 0);
+            $id = (string)($_POST['id'] ?? ''); $de = (int)($_POST['desde'] ?? -1); $T = (int)($_POST['total'] ?? 0);
             if (!$post || !preg_match('/^[0-9a-f]{24}$/', $id) || $de < 0 || $T < 1) json(['error' => 'Petición no válida.'], 400);
             if ($T > MAX_ARCHIVO) json(['error' => 'El archivo pesa más de 30 MB.'], 413);
-            $f = DATOS . '/sube-' . hash('sha256', $yo['u'] . $id); $b = (string)file_get_contents('php://input');
-            foreach (glob(DATOS . '/{sube,baja}-*', GLOB_BRACE) ?: [] as $x) if (filemtime($x) < time() - 86400) @unlink($x);
+            $f = DATOS . '/sube-' . hash('sha256', $yo['u'] . $id); $p = $_FILES['parte'] ?? []; $b = ($p['error'] ?? 1) === 0 && is_uploaded_file($p['tmp_name']) ? (string)file_get_contents($p['tmp_name']) : '';
+            foreach (array_merge(glob(DATOS . '/sube-*') ?: [], glob(DATOS . '/baja-*') ?: []) as $x) if (filemtime($x) < time() - 86400) @unlink($x);
             clearstatcache(); $hay = is_file($f) ? filesize($f) : 0;
             if ($hay !== $de || $b === '' || $de + strlen($b) > $T) { @unlink($f); json(['error' => 'La subida se interrumpió. Vuelve a intentarlo.'], 409); }
             if (file_put_contents($f, $b, FILE_APPEND) !== strlen($b)) { @unlink($f); throw new RuntimeException('No hay espacio en el hosting para este archivo.'); }

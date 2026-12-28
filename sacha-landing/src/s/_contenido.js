@@ -27,9 +27,11 @@ function igId(s){var m=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/(?:[\w.]+
     reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})}
   };
 })();
-CT.def=function(k,base,pinta){CT.base[k]=CT.limpia[k](base,base);CT.pinta[k]=pinta;CT.now[k]=CT.mem[k]?CT.limpia[k](CT.mem[k],CT.base[k]):CT.base[k];return CT.now[k]};
+/* una sección dañada no vacía la web: se usa el contenido original */
+CT.ok=function(k,c){return !!c&&Array.isArray(c[k==='videos'?'grupos':'lista'])};
+CT.def=function(k,base,pinta){CT.base[k]=CT.limpia[k](base,base);CT.pinta[k]=pinta;CT.now[k]=CT.ok(k,CT.mem[k])?CT.limpia[k](CT.mem[k],CT.base[k]):CT.base[k];return CT.now[k]};
 /* c vacío: vuelve al contenido original */
-CT.set=function(k,c){var n=c?CT.limpia[k](c,CT.base[k]):CT.base[k];if(JSON.stringify(n)===JSON.stringify(CT.now[k]))return;CT.now[k]=n;CT.pinta[k]();if(window.ScrollTrigger){clearTimeout(CT.rt);CT.rt=setTimeout(function(){ScrollTrigger.refresh()},250)}};
+CT.set=function(k,c){var n=CT.ok(k,c)?CT.limpia[k](c,CT.base[k]):CT.base[k];if(JSON.stringify(n)===JSON.stringify(CT.now[k]))return;CT.now[k]=n;CT.pinta[k]();if(window.ScrollTrigger){clearTimeout(CT.rt);CT.rt=setTimeout(function(){ScrollTrigger.refresh()},250)}};
 CT.texto=function(h,p,c){
   var t=$(h),x=$(p);if(t.getAttribute('data-ct')!==c.titulo){if(t.getAttribute('data-ct')!==null||t.textContent!==c.titulo){if(t._split){t._split.revert();if(t._split.kill)t._split.kill();t._split=null}t.textContent=c.titulo}t.setAttribute('data-ct',c.titulo)}
   if(x.textContent!==c.texto)x.textContent=c.texto;x.hidden=!c.texto};

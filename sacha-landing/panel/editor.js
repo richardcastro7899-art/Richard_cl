@@ -19,8 +19,8 @@
     var r=CT.db.doc('sitio/'+k);return c?r.set({c:c}):r.delete()}
   async function sube(blob,av){
     if(!P){if(!S.assets)throw {t:'En esta vista no se pueden subir archivos.'};return 'a:'+(await S.assets.upload(blob,{type:blob.type})).id}
-    var id=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''),T=blob.size,M=1048576,r;
-    for(var d=0;d<T;d+=M){r=await pide('subir',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Subida':id,'X-Desde':d,'X-Total':T},body:blob.slice(d,d+M)});if(av)av(Math.min(99,Math.round((d+M)/T*100)))}
+    var id=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''),T=blob.size,M=1048576,r,f;
+    for(var d=0;d<T;d+=M){f=new FormData();f.append('id',id);f.append('desde',d);f.append('total',T);f.append('parte',blob.slice(d,d+M),'parte');r=await pide('subir',{method:'POST',body:f});if(av)av(Math.min(99,Math.round((d+M)/T*100)))}
     return r.ref}
 
   /* ---------- fotos y videos ---------- */
