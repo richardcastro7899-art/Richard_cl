@@ -1,7 +1,7 @@
 
 /* ======================  SACHA ZAIZOO III  ======================
    Los videos son el eje: portada en video, video institucional que se abre con el scroll, reels en carrusel
-   continuo, podcast y casos en YouTube. Alrededor: historia en línea de tiempo, proceso por etapas, galería,
+   continuo, videos del canal de YouTube. Alrededor: historia en línea de tiempo, proceso por etapas, galería,
    donar y apadrinar, y la guía para quien encuentra un animal.
    CONTENIDO EDITABLE: TL (línea de tiempo), YT (videos de YouTube), SP (especies: foto, dato y qué hacer), CAUSES y DAMT (donación),
    PATS y PLANS (apadrinamiento). */
@@ -36,6 +36,7 @@ function hdrH(){var z=$('#zh');return z?z.offsetHeight:76}
 function closeMenu(){var m=$('#zMenu');if(!m)return;m.hidden=true;$('#zBurger').setAttribute('aria-expanded','false');document.documentElement.classList.remove('menu-open')}
 $('#zBurger').addEventListener('click',function(){var o=$('#zMenu').hidden;$('#zMenu').hidden=!o;this.setAttribute('aria-expanded',String(o));document.documentElement.classList.toggle('menu-open',o)});
 function go(id){closeMenu();var el=document.getElementById(id);if(!el)return;var off=id==='video'?0:-hdrH()+1;
+  if(id==='podcast'){var sobra=innerHeight-hdrH()-$('.podx').offsetHeight;if(sobra>0)off=parseFloat(getComputedStyle(el).paddingTop)-hdrH()-sobra/2}
   if(window.__lenis){window.__lenis.scrollTo(id==='inicio'?0:el,{offset:off,duration:1.4});return}
   window.scrollTo({top:id==='inicio'?0:Math.max(0,el.getBoundingClientRect().top+scrollY+off),behavior:reduced?'auto':'smooth'})}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
@@ -127,21 +128,33 @@ function Loop(root,opt){
   return L;
 }
 
-/* ---------- reels: publicaciones reales; al tocarlas se abren en Instagram o YouTube ---------- */
-var R={list:REDES.reels,pos:0,drag:false,hover:false,inView:false,cur:-1,speed:1/3.2},RN={instagram:['i-ig','Instagram'],youtube:['i-yt','YouTube']};
+/* ---------- reels de Instagram: el del centro se reproduce sin sonido; al tocarlo se abre completo en Instagram ---------- */
+var R={list:REDES.reels,pos:0,drag:false,hover:false,inView:false,cur:-1,live:-1};
 function renderReels(){
-  $('#reelsT2').innerHTML=R.list.map(function(x,k){var n=RN[x.red];return '<a class="reel" data-rk="'+k+'" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(x.t)+'. Ver en '+n[1]+', se abre en otra pestaña"><img src="'+esc(x.img)+'" alt="" loading="lazy" width="540" height="960"><span class="reel-b"><b>'+esc(x.t)+'</b><em>'+ico(n[0])+'Ver en '+n[1]+'</em></span></a>'}).join('');
+  $('#reelsT2').innerHTML=R.list.map(function(x,k){return '<a class="reel" data-rk="'+k+'" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(x.t)+'. Ver en Instagram, se abre en otra pestaña"><img src="'+esc(x.img)+'" alt="" loading="lazy" width="540" height="960">'+(x.vid?'<video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-src="'+esc(x.vid)+'"></video>':'')+'<span class="reel-b"><b>'+esc(x.t)+'</b><em>'+ico('i-ig')+'Ver en Instagram</em></span></a>'}).join('');
+  $$('.reel video').forEach(function(v){v.muted=true;v.addEventListener('playing',function(){if(v===reelV(R.live))v.classList.add('is-play')})});
   layoutReels()}
+function reelV(k){var c=$$('.reel')[k];return c?$('video',c):null}
+function reelLoad(v){if(v&&!v.getAttribute('src')){v.preload='auto';v.src=v.getAttribute('data-src')}}
+/* reproduce solo el reel centrado y va cargando el siguiente */
+function playReel(){
+  var k=R.inView&&!reduced&&!document.hidden?R.cur:-1;if(k===R.live)return;
+  var a=reelV(R.live),b=reelV(k);R.live=k;
+  if(a){a.classList.remove('is-play');a.pause()}
+  if(b){reelLoad(b);try{b.currentTime=0}catch(e){}var pr=b.play();if(pr&&pr.catch)pr.catch(function(){});reelLoad(reelV((k+1)%R.list.length))}
+}
+document.addEventListener('visibilitychange',playReel);
 function layoutReels(){
   var cards=$$('.reel'),n=cards.length,W=innerWidth,cw=cards[0]?cards[0].offsetWidth:280,gap=Math.min(36,W*.03),step=W<700?cw+14:cw*.82+gap;
-  var near=((Math.round(R.pos)%n)+n)%n;
+  var near=((Math.round(R.pos)%n)+n)%n,lim=Math.min(3.4,n/2);
   cards.forEach(function(el,k){var d=k-R.pos;d=((d%n)+n)%n;if(d>n/2)d-=n;var ad=Math.abs(d),
-    x=d*step,rot=W<700?0:Math.max(-1,Math.min(1,d))*-22,sc=W<700?1-.08*Math.min(1,ad):Math.max(.72,1-.1*ad),bl=W<700?Math.min(2,ad*2):Math.min(6,ad*2.2),op=W<700?(ad>1.5?0:1):(ad>3.2?0:1-.2*Math.min(3,ad));
+    x=d*step,rot=W<700?0:Math.max(-1,Math.min(1,d))*-22,sc=W<700?1-.08*Math.min(1,ad):Math.max(.72,1-.1*ad),bl=W<700?Math.min(2,ad*2):Math.min(6,ad*2.2),op=W<700?(ad>1.5?0:1):Math.max(0,Math.min(1,(lim-ad)*2.5))*(1-.2*Math.min(3,ad));
     el.style.transform='translateX('+x.toFixed(1)+'px) rotateY('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';el.style.setProperty('--dim',Math.min(.45,ad*.16).toFixed(3));el.style.opacity=op.toFixed(3);el.style.zIndex=String(50-Math.round(ad*10));
     el.classList.toggle('is-on',k===near);el.setAttribute('tabindex',ad<1.5?'0':'-1');el.setAttribute('aria-hidden',ad>2?'true':'false')});
-  R.cur=near;
+  R.cur=near;playReel();
 }
-(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!document.hidden&&!reduced&&!R.tw){R.pos+=R.speed*dt;acc+=dt;if(acc>=1/30){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+/* giro continuo: casi se detiene cuando un reel está en el centro (unos 6 s para verlo) y pasa rápido al siguiente */
+(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!document.hidden&&!reduced&&!R.tw){var f=Math.abs(R.pos-Math.round(R.pos))*2,v=.035+1.2*f*f;R.pos+=v*dt;acc+=dt;if(acc>=1/30||v>.2){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,duration:.7,ease:'power3.out',onUpdate:layoutReels,onComplete:function(){R.tw=null}})}else{R.pos=target;layoutReels()}}
 (function(){var el=$('#krl'),sx=0,lx=0,moved=0;
   el.addEventListener('pointerdown',function(e){if(e.button>0)return;R.drag=true;moved=0;sx=lx=e.clientX;if(R.tw){R.tw.kill();R.tw=null}el.classList.add('is-drag')});
@@ -156,31 +169,31 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
   addEventListener('resize',layoutReels);
 })();
 
-/* ---------- podcast y casos: portadas que se abren en YouTube ----------
-   El primero de cada lista es el destacado (portada grande en assets/yt/hd/). Para cambiar un video, reemplaza el id (lo que va después de “v=”). */
-var YT={
- pod:[
-  {id:'9lLk9cB1zJw',t:'Crías de especies silvestres en rehabilitación',by:'El Universo',hd:1},
-  {id:'IQyvc1qivhY',t:'Rescate de animales silvestres',by:'Ecuaterra, Ecuavisa'},
-  {id:'Md1QB3DbdmA',t:'Centro de Conservación de Vida Silvestre de Guayaquil',by:'Movimiento Animalista'},
-  {id:'29g1ng6XhMs',t:'En defensa de la vida silvestre',by:'Movimiento Animalista'}
- ],
- cas:[
-  {id:'xXsrLXpKaSQ',t:'Liberación de Horus',by:'Proyecto Sacha',hd:1},
-  {id:'wnXHlzNrhbE',t:'Zarita, la zarigüeya',by:'Proyecto Sacha'},
-  {id:'Z1FzceT_8Fc',t:'Lupe, la tamandúa',by:'Proyecto Sacha'},
-  {id:'13o128qfFmM',t:'Caribay, el jaguarundi',by:'Proyecto Sacha'}
- ]};
-var YP={tab:'pod'};
-function ytA(v){return ' href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener" aria-label="'+esc(v.t)+', de '+esc(v.by)+'. Ver en YouTube, se abre en otra pestaña"'}
+/* ---------- videos del canal de Proyecto Sacha: se ven aquí mismo con el reproductor de YouTube ----------
+   La lista está en src/s/redes.json ("videos"). El reproductor se carga solo cuando alguien pulsa un video. */
+var YT=REDES.videos,YP={tab:Object.keys(YT)[0],v:null,on:false};
+function ytUrl(v){return 'https://www.youtube.com/watch?v='+v.id}
+function ytImg(v){return 'assets/redes/yt/'+v.id+'.webp'}
+function ytCover(v){YP.v=v;YP.on=false;$('#ytpV').innerHTML='<a class="ytp-a" href="'+ytUrl(v)+'" data-yt="'+v.id+'" target="_blank" rel="noopener" aria-label="Reproducir: '+esc(v.t)+'"><img src="'+ytImg(v)+'" alt="" width="1280" height="720"><span class="ytp-ov"></span><span class="ytp-play" aria-hidden="true">'+ico('i-play')+'</span></a>';$('#ytpNow').textContent=v.t}
+function ytMark(){$$('#ytpList .ytp-i').forEach(function(a){if(a.getAttribute('data-yt')===YP.v.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 function renderYT(anim){
-  var L=YT[YP.tab],v=L[0];
-  $('#ytpV').innerHTML='<a class="ytp-a"'+ytA(v)+'><img src="assets/yt/'+(v.hd?'hd/'+v.id+'.webp':v.id+'.jpg')+'" alt="" width="1280" height="720"><span class="ytp-ov"></span><span class="ytp-play" aria-hidden="true">'+ico('i-play')+'</span></a>';
-  $('#ytpNow').textContent=v.t;
-  $('#ytpList').innerHTML=L.slice(1).map(function(x){return '<li><a class="ytp-i"'+ytA(x)+'><span class="ytp-th"><img src="assets/yt/'+x.id+'.jpg" alt="" loading="lazy"><i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></a></li>'}).join('');
-  if(anim&&window.gsap&&!reduced){gsap.fromTo('#ytpV img',{scale:1.12,opacity:.4},{scale:1,opacity:1,duration:.9,ease:'power3.out'});gsap.fromTo('#ytpNow',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'});gsap.from('#ytpList li',{x:30,autoAlpha:0,duration:.5,stagger:.04,ease:'power3.out'})}
+  var L=YT[YP.tab],nuevo=!YP.on;if(nuevo)ytCover(L[0]);
+  $('#ytpList').innerHTML=L.map(function(x){return '<li><a class="ytp-i" href="'+ytUrl(x)+'" data-yt="'+x.id+'" target="_blank" rel="noopener" aria-label="Reproducir: '+esc(x.t)+'"><span class="ytp-th"><img src="'+ytImg(x)+'" alt="" loading="lazy"><i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></a></li>'}).join('');ytMark();
+  if(anim&&window.gsap&&!reduced){if(nuevo){gsap.fromTo('#ytpV img',{scale:1.12,opacity:.4},{scale:1,opacity:1,duration:.9,ease:'power3.out'});gsap.fromTo('#ytpNow',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'})}gsap.from('#ytpList li',{x:30,autoAlpha:0,duration:.5,stagger:.04,ease:'power3.out'})}
 }
-document.addEventListener('click',function(e){var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
+function ytPlay(v){
+  ytCover(v);YP.on=true;ytMark();var box=$('#ytpV');
+  if(!/^https?:$/.test(location.protocol)){ytMsg();return}
+  box.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1&hl=es" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>');
+  var fr=$('iframe',box);fr.addEventListener('load',function(){fr.classList.add('is-on')});$('.ytp-a',box).setAttribute('tabindex','-1');fr.focus({preventScroll:true});
+  var r=box.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight){var y=scrollY+r.top-Math.max(84,(innerHeight-r.height)/2);if(window.__lenis)__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+}
+/* donde no se permite incrustar YouTube (archivo abierto sin servidor o vista previa), queda el enlace directo */
+function ytMsg(){var box=$('#ytpV'),f=$('iframe',box);if(f)f.remove();YP.on=false;if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg" role="status"><p>El reproductor de YouTube no se pudo abrir aquí.</p><a class="zbtn zbtn-light" href="'+ytUrl(YP.v)+'" target="_blank" rel="noopener"><span class="zbtn-t">Ver en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>')}
+document.addEventListener('securitypolicyviolation',function(e){if(/youtube/.test(e.blockedURI||''))ytMsg()});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-yt]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();var id=a.getAttribute('data-yt');Object.keys(YT).forEach(function(g){YT[g].forEach(function(x){if(x.id===id)ytPlay(x)})});return}
+  var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
 function moveInd(wrap,ind){var b=$(wrap+' [aria-selected="true"]'),i=$(wrap+' '+ind);if(!b||!i)return;var st={x:b.offsetLeft,width:b.offsetWidth};if(window.gsap&&!reduced)gsap.to(i,Object.assign({duration:.5,ease:'power3.out'},st));else{i.style.transform='translateX('+st.x+'px)';i.style.width=st.width+'px'}}
 
 /* ---------- conócelos: fotos que se deslizan; cada una abre la ficha de la especie ----------

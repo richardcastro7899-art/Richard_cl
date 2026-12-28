@@ -5,15 +5,24 @@
     "tiktok": "https://www.tiktok.com/@proyectosacha"
   },
   "reels": [
-    {"enlace": "https://www.youtube.com/shorts/rbdM6BaTO2s", "titulo": "Una cría de perezoso en el centro", "corte_abajo": 0.17},
-    {"enlace": "https://www.youtube.com/shorts/YubWFXqnMZY", "titulo": "Liberamos a una lechuza"},
-    {"enlace": "https://www.youtube.com/shorts/cDULQr_dhmQ", "titulo": "Una ardilla de Guayaquil se recupera"},
-    {"enlace": "https://www.instagram.com/reel/DhVROurs6fj/", "titulo": "Volvimos a Mamey, en la parroquia Progreso", "corte_abajo": 0.04},
-    {"enlace": "https://www.youtube.com/shorts/bqMDY_1UR2Q", "titulo": "Un mapache cangrejero en el centro", "corte_abajo": 0.1},
-    {"enlace": "https://www.youtube.com/shorts/3qRMud725X8", "titulo": "Baño terapéutico y sol para una iguana"},
-    {"enlace": "https://www.youtube.com/shorts/qGB4zXu7R9I", "titulo": "Una tamandúa se recupera con nosotros"},
-    {"enlace": "https://www.youtube.com/shorts/_2LRBWY6wQ4", "titulo": "Rescatamos a una cría de puercoespín"},
-    {"enlace": "https://www.youtube.com/shorts/087mKV_8l7g", "titulo": "Crías de lechuza de campanario"},
-    {"enlace": "https://www.youtube.com/shorts/pHHHVi33QS0", "titulo": "Crías de zarigüeya bajo cuidado"}
-  ]
+    {"enlace": "https://www.instagram.com/reel/ChhfCvXj5zw/", "titulo": "Curamos a un ocelote herido en Bucay", "desde": 19.2, "dura": 7.5, "portada_en": 0.4},
+    {"enlace": "https://www.instagram.com/reel/CY6aKp5qkU0/", "titulo": "Un cuchucho rescatado en la terminal terrestre", "desde": 0, "dura": 4.6, "portada_en": 3.1},
+    {"enlace": "https://www.instagram.com/reel/DhVROurs6fj/", "titulo": "Volvimos a Mamey, en la parroquia Progreso", "desde": 14.2, "dura": 8.5, "portada_en": 0.6},
+    {"enlace": "https://www.instagram.com/reel/Cj716YmDNKZ/", "titulo": "Un ave rapaz rescatada en Matilde Esther", "desde": 17.4, "dura": 7.8, "portada_en": 6.6},
+    {"enlace": "https://www.instagram.com/reel/C68pvS0tc30/", "titulo": "Un mono afectado por los cambios de temperatura", "desde": 0, "dura": 5.2, "portada_en": 3.0}
+  ],
+  "videos": {
+    "Casos en video": [
+      {"enlace": "https://www.youtube.com/watch?v=xXsrLXpKaSQ", "titulo": "Liberación de Horus"},
+      {"enlace": "https://www.youtube.com/watch?v=wnXHlzNrhbE", "titulo": "Zarita, la zarigüeya"},
+      {"enlace": "https://www.youtube.com/watch?v=Z1FzceT_8Fc", "titulo": "Lupe, la tamandúa"},
+      {"enlace": "https://www.youtube.com/watch?v=13o128qfFmM", "titulo": "Caribay, el jaguarundi"}
+    ],
+    "Nuestro trabajo": [
+      {"enlace": "https://www.youtube.com/watch?v=RHmw0QAfGIM", "titulo": "Recuperación de un ave"},
+      {"enlace": "https://www.youtube.com/watch?v=9J19kIFCwcs", "titulo": "Recuperación de un ocelote"},
+      {"enlace": "https://www.youtube.com/watch?v=MJhpavXPr40", "titulo": "Rescate de fauna tras un incendio forestal"},
+      {"enlace": "https://www.youtube.com/watch?v=gfw_eOXMMHc", "titulo": "¿Qué es el Proyecto Sacha?"}
+    ]
+  }
 }

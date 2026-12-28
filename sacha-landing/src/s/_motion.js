@@ -99,7 +99,7 @@ function initMotion(){
 
   scrubIn($('#reelsT2'),{rotationY:-18,x:160,autoAlpha:0,transformPerspective:1600},{rotationY:0,x:0,autoAlpha:1},{trigger:'#krl',start:'top 100%',end:'top 72%'});
 
-  /* ---- podcast: el panel crece y el reproductor se descubre ---- */
+  /* ---- videos: el panel crece y el reproductor se descubre ---- */
   scrubIn($('.podx'),{scale:.93,y:60,autoAlpha:.4,borderRadius:56},{scale:1,y:0,autoAlpha:1,borderRadius:28},{start:'top 100%',end:'top 72%'});
   gsap.set('#ytpV',{clipPath:'inset(0% 0% 100% 0% round 18px)'});gsap.set('.ytp-list li',{x:50,autoAlpha:0});
   onView($('#ytp'),function(){gsap.to('#ytpV',{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.3,ease:'power4.inOut',clearProps:'clipPath'});gsap.to('.ytp-list li',{x:0,autoAlpha:1,duration:.8,stagger:.07,ease:'power3.out',delay:.3})});

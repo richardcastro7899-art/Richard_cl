@@ -247,8 +247,9 @@
 
 /* reels y videos: portadas que abren la publicación original */
 a.reel{text-decoration:none}
-.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.001);transition:transform 4.5s linear}
-.reel.is-on img{transform:scale(1.07)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.reel video{opacity:0;transition:opacity .45s}
+.reel video.is-play{opacity:1}
 .reel-b em .ic{fill:none;stroke:currentColor;font-size:18px}
 .reel:focus-visible{outline:3px solid var(--zarena);outline-offset:4px}
 .krl-f{display:flex;justify-content:center;padding-top:22px}
@@ -259,8 +260,17 @@ a.reel{text-decoration:none}
 .ytp-list{gap:12px}
 .ytp-i{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:background-color .3s}
 .ytp-i:hover{background:rgba(255,255,255,.1)}
+.ytp-i[aria-current="true"]{background:rgba(217,185,122,.14);box-shadow:inset 0 0 0 1.5px var(--zarena)}
+/* la portada se queda hasta que el reproductor está listo */
+.ytp-v iframe{opacity:0;transition:opacity .4s}
+.ytp-v iframe.is-on{opacity:1}
+.ytp-msg{gap:18px}
+.ytp-msg p{margin:0;font-size:17px;color:#fff}
 .ytp-i:focus-visible{outline:3px solid var(--zarena);outline-offset:2px}
 .ytp-l>.zbtn{margin-top:22px}
+@media (min-width:981px){.ytp-list{gap:10px}.ytp-i{grid-template-columns:clamp(96px,8.4vw,128px) minmax(0,1fr);padding:8px}.ytp-l>.zbtn{margin-top:18px}}
+/* en computador la sección de videos entra completa en la pantalla */
+@media (min-width:981px){.podx{padding:clamp(24px,4.6vh,48px) clamp(28px,3.4vw,52px)}.podx-h{margin-bottom:clamp(16px,2.8vh,28px)}.podx-h .zt{max-width:none;font-size:clamp(32px,3.2vw,46px)}.podx-sub{max-width:none;margin-top:8px}.ytp{grid-template-columns:minmax(0,clamp(420px,calc((100vh - 360px)*16/9),59%)) minmax(0,1fr)}}
 @media (max-width:560px){.ytp-i{grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:12px}}
 
 /* ---------- barra de acción en celulares ---------- */

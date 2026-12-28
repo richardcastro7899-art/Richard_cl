@@ -1,63 +1,104 @@
 #!/usr/bin/env python3
-"""Muestra en la web los reels de Instagram y los videos cortos de YouTube sin subir ningún video.
+"""Lleva a la web los reels de Instagram y los videos de YouTube de Proyecto Sacha.
 
-1. Pega el enlace y escribe un título en src/s/redes.json
+1. Pega el enlace y escribe un título en src/s/redes.json ("reels" o "videos").
 2. Ejecuta:  python3 tools/actualizar_redes.py
 
-Descarga la portada pública de cada publicación, la guarda en assets/redes/ y arma la página.
-Con  --canal  muestra los últimos videos del canal de YouTube, para elegir.
-Campos opcionales: "portada" (ruta de una imagen propia, por si la red no entrega la suya),
-"corte_abajo" y "corte_arriba" (parte de la portada que se recorta, de 0 a 1)."""
-import html, io, json, os, re, subprocess, sys, urllib.request
+Reels: guarda en assets/redes/ un fragmento corto y sin sonido, que se reproduce al pasar por el centro,
+y su portada. Al tocarlo se abre el reel completo en Instagram. Campos opcionales, en segundos:
+"desde" (inicio del fragmento), "dura" (8 si no se indica) y "portada_en" (momento de la portada).
+"corte_arriba" y "corte_abajo" recortan una parte de la imagen, de 0 a 1.
+Si Instagram no entrega el video, guarda el archivo original como originales/<código del reel>.mp4.
+
+Videos: se ven en la página con el reproductor de YouTube; aquí solo se descarga la portada.
+
+--todas  vuelve a descargar todo.   --canal  muestra los últimos videos del canal de YouTube."""
+import html, io, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from PIL import Image
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 LISTA = os.path.join(RAIZ, 'src/s/redes.json')
 CANAL = 'UCP4-FGsa4UpdOuo0su6NUwA'
-TAM = (540, 960)
+W, H = 540, 960
+TODAS = '--todas' in sys.argv
 
 
-def bajar(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'curl/8.5.0'}), timeout=25).read()
+def bajar(url, seg=60):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'curl/8.5.0'}), timeout=seg).read()
 
 
-def leer(enlace):
-    """Devuelve (red, id) o detiene el programa con un mensaje claro."""
-    m = re.match(r'https://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/([\w-]+)', enlace)
-    if m:
-        return 'instagram', m.group(1)
-    m = re.match(r'https://(?:(?:www\.|m\.)?youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([\w-]{11})', enlace)
-    if m:
-        return 'youtube', m.group(1)
-    sys.exit('No reconozco este enlace (debe ser de Instagram o YouTube): ' + enlace)
-
-
-def portada(red, id):
-    if red == 'youtube':
-        for n in ('oardefault', 'maxresdefault', 'hqdefault'):
-            try:
-                return bajar(f'https://i.ytimg.com/vi/{id}/{n}.jpg')
-            except Exception:
-                continue
-        raise RuntimeError('YouTube no entregó la portada')
-    pag = bajar(f'https://www.instagram.com/p/{id}/embed/captioned/').decode('utf-8', 'ignore')
-    m = re.search(r'class="EmbeddedMediaImage"[^>]*src="(https://[^"]+)"', pag)
+def codigo(enlace, red):
+    p = {'instagram': r'https://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/([\w-]+)',
+         'youtube': r'https://(?:(?:www\.|m\.)?youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})'}[red]
+    m = re.match(p, enlace)
     if not m:
-        raise RuntimeError('Instagram no entregó la portada (¿es privada o se borró?)')
-    return bajar(html.unescape(m.group(1)))
+        sys.exit(f'Este enlace no es de {red.capitalize()}: {enlace}')
+    return m.group(1)
 
 
-def guardar(datos, destino, arriba, abajo):
-    im = Image.open(io.BytesIO(datos)).convert('RGB')
+def ffmpeg(*a):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
+
+
+def reel(r, id, vid, img):
+    """Crea el fragmento y la portada. Devuelve True si hay video."""
+    propio = os.path.join(RAIZ, 'originales', id + '.mp4')
+    with tempfile.TemporaryDirectory() as tmp:
+        fuente, foto = propio, None
+        if not os.path.exists(propio):
+            pag = bajar(f'https://www.instagram.com/p/{id}/embed/captioned/').decode('utf-8', 'ignore')
+            m = re.search(r'"contextJSON"\s*:\s*"((?:\\.|[^"\\])*)"', pag)
+            post = ((json.loads(json.loads('"' + m.group(1) + '"')).get('gql_data') or {}).get('shortcode_media') or {}) if m else {}
+            f = re.search(r'class="EmbeddedMediaImage"[^>]*src="(https://[^"]+)"', pag)
+            foto = html.unescape(f.group(1)) if f else None
+            fuente = None
+            if post.get('video_url'):
+                fuente = os.path.join(tmp, 'v.mp4')
+                open(fuente, 'wb').write(bajar(post['video_url']))
+            time.sleep(3)  # Instagram frena las consultas muy seguidas
+        ar, ab = r.get('corte_arriba', 0), r.get('corte_abajo', 0)
+        if fuente:
+            ajuste = f'crop=iw:ih*{1 - ar - ab}:0:ih*{ar},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1'
+            desde = r.get('desde', 0)
+            ffmpeg('-ss', str(desde), '-i', fuente, '-t', str(r.get('dura', 8)), '-an', '-vf', ajuste + ',fps=30',
+                   '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', vid)
+            cuadro = os.path.join(tmp, 'c.png')
+            ffmpeg('-ss', str(desde + r.get('portada_en', 0)), '-i', fuente, '-frames:v', '1', '-vf', ajuste, cuadro)
+            Image.open(cuadro).convert('RGB').save(img, quality=82, method=6)
+            return True
+        if not foto:
+            raise RuntimeError('Instagram no entregó nada (¿es privado, se borró o hay que esperar unos minutos?)')
+        im = Image.open(io.BytesIO(bajar(foto))).convert('RGB')
+        w, h = im.size
+        im = im.crop((0, round(h * ar), w, round(h * (1 - ab))))
+        encajar(im, W / H).resize((W, H), Image.LANCZOS).save(img, quality=82, method=6)
+        return False
+
+
+def encajar(im, r):
     w, h = im.size
-    im = im.crop((0, round(h * arriba), w, round(h * (1 - abajo))))
-    w, h = im.size
-    r = TAM[0] / TAM[1]
     if w / h > r:
-        n = round(h * r); x = (w - n) // 2; im = im.crop((x, 0, x + n, h))
+        n = round(h * r); x = (w - n) // 2
+        return im.crop((x, 0, x + n, h))
+    n = round(w / r); y = (h - n) // 2
+    return im.crop((0, y, w, y + n))
+
+
+def portada_yt(id, destino):
+    for n in ('maxresdefault', 'sddefault', 'hqdefault'):
+        try:
+            im = Image.open(io.BytesIO(bajar(f'https://i.ytimg.com/vi/{id}/{n}.jpg'))).convert('RGB')
+            break
+        except Exception:
+            continue
     else:
-        n = round(w / r); y = (h - n) // 2; im = im.crop((0, y, w, y + n))
-    im.resize(TAM, Image.LANCZOS).save(destino, quality=80, method=6)
+        raise RuntimeError('YouTube no entregó la portada')
+    im = encajar(im, 16 / 9)
+    caja = im.convert('L').point(lambda v: 255 if v > 26 else 0).getbbox()  # quita franjas negras
+    im = encajar(im.crop(caja) if caja else im, 16 / 9)
+    if im.width > 1280:
+        im = im.resize((1280, 720), Image.LANCZOS)
+    im.save(destino, quality=82, method=6)
 
 
 def main():
@@ -67,29 +108,40 @@ def main():
             g = lambda p: html.unescape(re.search(p, e, re.S).group(1))
             print(g(r'<published>(.{10})'), g(r'<link[^>]*href="([^"]+)"'), '·', g(r'<title>(.*?)</title>')[:80])
         return
+    if not shutil.which('ffmpeg'):
+        sys.exit('Falta el programa ffmpeg, que prepara los videos: https://ffmpeg.org/download.html')
     d = json.load(open(LISTA, encoding='utf-8'))
-    os.makedirs(os.path.join(RAIZ, 'assets/redes'), exist_ok=True)
-    salida, faltan = [], 0
+    dirr = os.path.join(RAIZ, 'assets/redes'); os.makedirs(os.path.join(dirr, 'yt'), exist_ok=True)
+    reels, videos, usados = [], {}, set()
     for r in d['reels']:
-        red, id = leer(r['enlace'])
-        rel = r.get('portada') or f'assets/redes/{id}.webp'
-        ruta = os.path.join(RAIZ, rel)
-        if not os.path.exists(ruta) or '--todas' in sys.argv and not r.get('portada'):
+        id = codigo(r['enlace'], 'instagram')
+        vid, img = os.path.join(dirr, id + '.mp4'), os.path.join(dirr, id + '.webp')
+        if TODAS or not os.path.exists(img) or not os.path.exists(vid):
             try:
-                guardar(portada(red, id), ruta, r.get('corte_arriba', 0), r.get('corte_abajo', 0))
-                print('portada nueva:', rel)
+                print('reel:', r['titulo'], '->', 'video listo' if reel(r, id, vid, img) else f'SOLO PORTADA. Para que se mueva, guarda el video original como originales/{id}.mp4')
             except Exception as e:
-                faltan += 1
-                print('SIN PORTADA, no se muestra:', r['enlace'], '->', e)
+                print('NO SE MUESTRA:', r['enlace'], '->', e)
                 continue
-        salida.append({'red': red, 'url': r['enlace'], 't': r['titulo'], 'img': rel})
+        x = {'url': r['enlace'], 't': r['titulo'], 'img': f'assets/redes/{id}.webp'}
+        if os.path.exists(vid):
+            x['vid'] = f'assets/redes/{id}.mp4'; usados.add(id + '.mp4')
+        usados.add(id + '.webp'); reels.append(x)
+    for grupo, lista in d['videos'].items():
+        videos[grupo] = []
+        for v in lista:
+            id = codigo(v['enlace'], 'youtube'); img = os.path.join(dirr, 'yt', id + '.webp')
+            if TODAS or not os.path.exists(img):
+                portada_yt(id, img); print('portada:', v['titulo'])
+            videos[grupo].append({'id': id, 't': v['titulo']}); usados.add('yt/' + id + '.webp')
     js = ('/* Generado por tools/actualizar_redes.py a partir de redes.json. No editar a mano. */\n'
-          'var REDES=' + json.dumps({'cuentas': d['cuentas'], 'reels': salida}, ensure_ascii=False, indent=1) + ';\n')
+          'var REDES=' + json.dumps({'cuentas': d['cuentas'], 'reels': reels, 'videos': videos}, ensure_ascii=False, indent=1) + ';\n')
     open(os.path.join(RAIZ, 'src/s/_redes.js'), 'w', encoding='utf-8').write(js)
-    print(len(salida), 'publicaciones listas' + (f', {faltan} sin portada' if faltan else ''))
+    sobran = [f for f in [*os.listdir(dirr), *('yt/' + n for n in os.listdir(os.path.join(dirr, 'yt')))] if '.' in f and f not in usados]
+    if sobran:
+        print('ya no se usan (puedes borrarlos de assets/redes):', ', '.join(sorted(sobran)))
     for orden in (['tools/armar_app.py', 's'], ['build.py']):
         subprocess.run([sys.executable, *orden], cwd=RAIZ, check=True, stdout=subprocess.DEVNULL)
-    print('página armada: sacha-zaizoo-3.html')
+    print(f'{len(reels)} reels y {sum(map(len, videos.values()))} videos. Página armada: sacha-zaizoo-3.html')
 
 
 if __name__ == '__main__':

@@ -135,10 +135,10 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **Fotos**: copias livianas en `assets/photos/web/` (`-s` miniatura, `-m` tarjeta, sin sufijo para ver en grande). El pie usa el manglar de `banda.jpg` (David Kaposi, CC BY-NC, iNaturalist).
 - **Código**: `src/s/` (`body.html`, `_page.js`, `_motion.js`, `style.css` como capa sobre `src/r/style.css`). Tras editar los `.js`: `python3 tools/armar_app.py s` y luego `python3 build.py`.
 
-**Reels y videos desde las redes (diciembre 2026).** La web ya no lleva clips de referencia: muestra la portada de publicaciones reales y, al tocarlas, abre el original en Instagram o YouTube.
-- **Añadir uno**: pega el enlace y escribe un título en `src/s/redes.json`, luego ejecuta `python3 tools/actualizar_redes.py`. El programa descarga la portada a `assets/redes/` y arma la página. No hace falta subir el video.
-- **Ver los últimos videos cortos del canal**: `python3 tools/actualizar_redes.py --canal`. Para volver a descargar todas las portadas: `--todas`.
-- Si Instagram no entrega la portada, usa el campo `"portada"` con una imagen propia. `"corte_abajo"` recorta texto que venga escrito en la portada.
+**Reels y videos desde las redes (diciembre 2026).** Todo sale de `src/s/redes.json`: pega el enlace, escribe un título y ejecuta `python3 tools/actualizar_redes.py` (necesita ffmpeg y Pillow).
+- **Reels**: solo Instagram, solo verticales y solo de `@proyectosacha`. El programa guarda en `assets/redes/` un fragmento de hasta 8 s sin sonido y su portada; el del centro se reproduce y el carrusel casi se detiene unos 6 s para verlo. Al tocarlo se abre el reel completo en Instagram. `"desde"`, `"dura"` y `"portada_en"` (en segundos) eligen el tramo y la portada.
+- **Si Instagram no entrega el video** (pasa, por ejemplo, con música protegida), queda solo la portada. Para que se mueva, guarda el archivo original como `originales/<código del reel>.mp4` (carpeta fuera de git) y vuelve a ejecutar el programa.
+- **Videos**: solo del canal de Proyecto Sacha, cuatro por pestaña. Se ven dentro de la página con el reproductor de YouTube, que se carga al pulsar. Necesita que la web esté en una dirección http(s): al abrir el archivo directamente o en la vista previa de Claude, el reproductor se bloquea y aparece el botón «Ver en YouTube». Para probarlo en el computador: `python3 -m http.server` y abrir `http://localhost:8000/sacha-zaizoo-3.html`.
+- **Ver los últimos videos del canal**: `python3 tools/actualizar_redes.py --canal`. Para volver a descargar todo: `--todas`.
 - **Cuentas**: Instagram `@proyectosacha`, YouTube `@proyectosacha467` (el canal enlazado desde proyectosacha.org; `@proyectosacha3474` es uno antiguo con 3 videos de 2018), TikTok `@proyectosacha`.
-- **Podcast y casos**: un video destacado y tres más por pestaña, sin repetir; todos abren YouTube. Se editan en `YT` (`src/s/_page.js`).
 - **Celular**: el carrusel ya no se queda detenido después de tocar un reel o de bajar la página con el dedo encima.
