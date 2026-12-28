@@ -1,7 +1,7 @@
 /* ======================  CONTENIDO EDITABLE  ======================
    Cada sección editable declara aquí su contenido original con CT.def(). Si el equipo de Sacha la cambió desde el
    panel (panel/editor.js), se usa lo guardado. Todo lo guardado pasa por CT.limpia antes de mostrarse. */
-var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#panel\b/.test(location.hash)};
+var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#(?:panel|intranet)\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
 try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
 var SECS=['animales','pacientes','videos','reels'];

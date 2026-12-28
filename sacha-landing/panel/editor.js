@@ -1,9 +1,9 @@
 /* ======================  EDITOR DEL PANEL DE SACHA  ======================
-   La página pública no lo incluye: lo agregan panel.php (web publicada, con usuario y contraseña) o la propia
-   página cuando se abre en Claude con #panel y la cuenta puede editarla. Trabaja sobre la página real: se toca
+   La página pública no lo incluye: lo agregan panel.php (web publicada, con usuario y contraseña) o la intranet
+   de Claude (panel/intranet.js), solo si la cuenta puede editar la página. Trabaja sobre la página real: se toca
    una foto o un video, se cambia en la ficha y el resultado se ve al momento. */
 (function(){
-  var S=window.__sacha,P=window.SACHA_PANEL||null;if(!S||S.panel)return;S.panel=1;
+  var S=window.__sacha,P=window.SACHA_PANEL||null,IN=!P&&S&&S.intranet;if(!S||S.panel)return;S.panel=1;
   var CT=S.CT,SECS=S.SECS,ANIS=S.ANIS,RB=S.RB,YB=S.YB,$=S.$,$$=S.$$,esc=S.esc,ico=S.ico,med=S.med,ytId=S.ytId,igId=S.igId,ytUrl=S.ytUrl,ytImg=S.ytImg,spImg=S.spImg,spPic=S.spPic,paPic=S.paPic,setTab=S.setTab,go=S.go,toast=S.toast;
   var ED={d:{},sav:{},sec:'animales',it:null,dirty:false,fase:''};
   var NOM={animales:'Animales',pacientes:'Pacientes',videos:'Videos',reels:'Reels'},IR={animales:'galeria',pacientes:'ayuda',videos:'podcast',reels:'reels'},ed=null;
@@ -40,7 +40,7 @@
   function mini(s,x){if(s==='animales')return spPic(x,'s','');if(s==='pacientes')return paPic(x,'');if(s==='videos')return x.id?ytImg(x):'';var id=igId(x.url),u=med(x.foto)||(RB[id]||{}).img;return u?'<img src="'+esc(u)+'" alt="">':''}
 
   /* ---------- cambios: se ven al momento en la página, se guardan con el botón ---------- */
-  function cambio(){ED.dirty=true;ED.fase='';pie();clearTimeout(ED.t);ED.t=setTimeout(function(){CT.set(ED.sec,ED.d[ED.sec]);borrador(ED.d)},200)}
+  function cambio(){if(IN)IN.quiere='';ED.dirty=true;ED.fase='';pie();clearTimeout(ED.t);ED.t=setTimeout(function(){CT.set(ED.sec,ED.d[ED.sec]);borrador(ED.d)},200)}
   function abreDatos(){SECS.forEach(function(k){ED.d[k]=cp(CT.now[k])})}
 
   function boton(t,at,cls){return '<button type="button" class="ed-b1 '+(cls||'')+'" '+at+'>'+t+'</button>'}
@@ -100,7 +100,7 @@
 
   function crea(){
     if(ed)return;ed=document.createElement('aside');ed.className='ed';ed.id='ed';ed.hidden=true;ed.setAttribute('role','dialog');ed.setAttribute('aria-label','Panel de Sacha');ed.setAttribute('data-lenis-prevent','');
-    ed.innerHTML='<div class="ed-h"><div><h2 tabindex="-1" id="edH">Panel de Sacha</h2>'+(P?'<p>'+esc(P.nombre)+' · <a href="'+P.url+'?a=equipo">Equipo</a> · <button type="button" data-ed-salir>Salir</button></p>':'')+'</div><button type="button" class="ed-x" data-ed-cierra aria-label="Cerrar el editor y ver la web completa">'+ico('i-close')+'</button></div><div class="ed-t" role="tablist" aria-label="Qué quieres editar">'+SECS.map(function(k){return '<button type="button" role="tab" data-ed-tab="'+k+'">'+NOM[k]+'</button>'}).join('')+'</div><div class="ed-b" id="edB"></div><div class="ed-f" id="edF"></div>';
+    ed.innerHTML='<div class="ed-h"><div><h2 tabindex="-1" id="edH">Panel de Sacha</h2>'+(P?'<p>'+esc(P.nombre)+' · <a href="'+P.url+'?a=equipo">Equipo</a> · <button type="button" data-ed-salir>Salir</button></p>':IN?'<p>'+esc(IN.nombre)+' · <button type="button" data-ed-equipo>Equipo</button> · <button type="button" data-ed-salir>Salir</button></p>':'')+'</div><button type="button" class="ed-x" data-ed-cierra aria-label="Cerrar el editor y ver la web completa">'+ico('i-close')+'</button></div><div class="ed-t" role="tablist" aria-label="Qué quieres editar">'+SECS.map(function(k){return '<button type="button" role="tab" data-ed-tab="'+k+'">'+NOM[k]+'</button>'}).join('')+'</div><div class="ed-b" id="edB"></div><div class="ed-f" id="edF"></div>';
     document.body.appendChild(ed);
     ed.addEventListener('click',clic);ed.addEventListener('input',entra);ed.addEventListener('change',entra);ed.addEventListener('pointerdown',baja);ed.addEventListener('keydown',tecla);
     ed.addEventListener('focusout',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-ed-k');if(k==='enlace')valida(e.target);if(k==='titulo'&&!e.target.value.trim()){e.target.value=ED.d[ED.sec].titulo=CT.base[ED.sec].titulo;cambio()}});
@@ -110,7 +110,7 @@
   function valida(el){var s=ED.sec,v=el.value.trim(),ok=!v||(s==='videos'?ytId(v):igId(v));error(el,ok?'':s==='videos'?'Este enlace no es de un video de YouTube. Cópialo desde el botón Compartir del video.':'Este enlace no es de un reel de Instagram. Cópialo desde el botón Compartir del reel.')}
   function abre(sec,sinIr){crea();if(ed.hidden){if(!ED.dirty)abreDatos();ed.hidden=false;document.documentElement.classList.add('ed-on')}ED.it=null;cambiaTab(sec||ED.sec,sinIr);$('#edH').focus({preventScroll:true})}
   function cambiaTab(s,sinIr){ED.sec=s;ED.it=null;ED.cab=false;pinta();if(sinIr||innerWidth<900)return;if(s==='pacientes')setTab('pad');go(IR[s])}
-  function cierra(ya){if(ED.dirty&&!ya){ED.fase='cerrar';pie();var b=$('[data-ed-guarda]',ed);if(b)b.focus();return}ed.hidden=true;ED.fase='';document.documentElement.classList.remove('ed-on');var p=$('[data-ed="'+ED.sec+'"]');if(p)p.focus({preventScroll:true})}
+  function cierra(ya){if(ED.dirty&&!ya){ED.fase='cerrar';pie();var b=$('[data-ed-guarda]',ed);if(b)b.focus();return false}ed.hidden=true;ED.fase='';document.documentElement.classList.remove('ed-on');var p=$('[data-ed="'+ED.sec+'"]');if(p)p.focus({preventScroll:true});if(IN&&IN.quiere)IN.ir(IN.quiere);return true}
   function seguro(b,t,fn){if(b._si){b._si=0;fn();return}b._si=1;var o=b.innerHTML;b.textContent=t;setTimeout(function(){if(b._si&&b.isConnected){b._si=0;b.innerHTML=o}},4000)}
   function descarta(){ED.dirty=false;clearTimeout(ED.t);borrador(null);CT.aplica(ED.sav);abreDatos()}
 
@@ -151,7 +151,8 @@
     if(b.hasAttribute('data-ed-vi0')){x.vid='';cambio();return pinta('igual')}
     if(b.hasAttribute('data-ed-orig'))return seguro(b,'Toca otra vez para confirmar',function(){ED.d[ED.sec]=cp(CT.base[ED.sec]);cambio();pinta()});
     if(b.hasAttribute('data-ed-entra')){borrador(ED.d);ED.dirty=false;location.reload();return}
-    if(b.hasAttribute('data-ed-salir')){if(ED.dirty){ED.fase='error:Guarda o descarta los cambios antes de salir.';return pie()}pide('salir',{method:'POST'}).catch(function(){}).then(function(){location.href=P.url});return}
+    if(b.hasAttribute('data-ed-salir')){if(ED.dirty){ED.fase='error:Guarda o descarta los cambios antes de salir.';return pie()}if(IN)return IN.salir();pide('salir',{method:'POST'}).catch(function(){}).then(function(){location.href=P.url});return}
+    if(b.hasAttribute('data-ed-equipo'))return IN.equipo();
     if(b.hasAttribute('data-ed-zip'))return zip(b);
     if(at('des')!==null){if(at('des')){descarta();return cierra(true)}return seguro(b,'¿Descartar todo?',function(){descarta();ED.fase='';pinta()})}
     if(at('guarda')!==null)return guarda(at('guarda')==='1')}
@@ -225,5 +226,7 @@
     if(ED.fase==='guardando')return;var nuevo=js(c)!==js(ED.sav);ED.sav=c;if(ED.dirty)return;CT.aplica(c);if(nuevo&&ed&&!ed.hidden){abreDatos();pinta('igual')}};
   if(P)setInterval(function(){pide('hola').catch(function(){})},240000);  /* mantiene la sesión abierta mientras se edita */
 
-  CT.ya.then(function(){ED.sav=cp(CT.g);pon();var r=recupera();abre(ED.sec,true);if(r){ED.fase='error:Recuperamos los cambios que no habías guardado.';pie()}});
+  /* la intranet de Claude abre y cierra el editor desde fuera */
+  S.editor={abre:function(){if(!ed||ed.hidden)abre(ED.sec,true)},cierra:function(){return !ed||ed.hidden||cierra()}};
+  S.editor.listo=Promise.race([CT.ya,new Promise(function(ok){setTimeout(ok,8000)})]).then(function(){ED.sav=cp(CT.g);pon();var r=recupera();abre(ED.sec,true);if(r){ED.fase='error:Recuperamos los cambios que no habías guardado.';pie()}});
 })();

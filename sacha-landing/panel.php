@@ -151,7 +151,7 @@ if (!$yo) {
             fallo($u); $error = 'El usuario o la contraseña no coinciden.';
         }
     }
-    hoja('Panel de Sacha', '<p>Entra para cambiar las fotos, los pacientes, los videos y los reels de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p>', $error);
+    hoja('Panel de Sacha', '<p>Entra para cambiar las fotos, los pacientes, los videos y los reels de la web.</p><form method="post">' . oculto() . campo('usuario', 'Usuario o correo', 'text', 'username', (string)($_POST['usuario'] ?? '')) . campo('clave', 'Contraseña', 'password', 'current-password') . '<button>Entrar</button></form><p class="nota">¿Olvidaste tu contraseña? Pide a otra persona del equipo que te ponga una nueva.</p><p class="nota">El panel usa una cookie solo para mantener tu sesión abierta.</p>', $error);
 }
 
 /* desde aquí, todo es del equipo de Sacha */

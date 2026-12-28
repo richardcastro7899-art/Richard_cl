@@ -148,7 +148,14 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **Equipo**: desde el panel se añaden personas, se cambian contraseñas y se quitan accesos (la persona queda fuera al instante). Si nadie recuerda la contraseña, se borra `panel/datos/usuarios.php` en el hosting y se vuelve a crear la primera cuenta.
 - **Pegar el enlace basta**: el panel trae el título de YouTube y el título, la portada y el video del reel. Si el reel usa música comercial, Instagram no deja verlo fuera de su app: el panel lo avisa y pide el archivo original. Los videos pueden pesar hasta 30 MB.
 - **Dónde se guarda**: textos y orden en `contenido.json`, fotos y videos en `assets/editor/`, cuentas en `panel/datos/` (contraseñas cifradas; no se pueden abrir desde la web ni se suben a este repositorio). Al actualizar la web, el paquete no toca esos archivos.
-- **En Claude**: el enlace del artifact con `#panel` abre el mismo editor solo a quien puede editar el artifact. Ahí se guarda en la base de datos del artifact, y «Descargar los cambios» entrega un zip para la web de la fundación.
+- **En Claude**: quien puede editar el artifact ve un selector «Web pública / Intranet» (también con `#intranet` al final del enlace). Recorre las mismas pantallas que `panel.php`: entrada, panel y equipo. El panel guarda de verdad en la base de datos del artifact y «Descargar los cambios» entrega un zip para la web de la fundación; la entrada y el equipo son de muestra. Los visitantes no ven el selector y no va en el paquete del hosting (`panel/intranet.js` y `panel/intranet.css`).
 - **Código**: `panel.php` (acceso, equipo, guardado y archivos), `panel/editor.js` y `panel/editor.css` (editor), `src/s/_contenido.js` (datos y limpieza), `src/s/_carga.js` (lee lo guardado).
+
+**Privacidad y cookies (diciembre 2026).** La web no usa cookies propias, publicidad ni mediciones. Las de terceros salen solo de los reproductores: Instagram guarda una cookie (`mid`) y YouTube, en su modo de privacidad, un dato en el navegador.
+- **Aviso** en la primera visita con dos opciones del mismo peso: «Permitir» y «Solo lo necesario». La elección dura un año y se cambia en «Privacidad y cookies», al pie.
+- **Sin permiso**, los reels se ven con la copia de la web y YouTube pregunta en el propio video antes de cargarse. Hasta que la persona elige no se pide nada a Instagram ni a YouTube.
+- **Panel**: usa una cookie de sesión, necesaria para mantener la entrada abierta. La pantalla de entrada lo avisa.
+- **Por completar con la fundación**: cuando los formularios envíen datos de verdad, hay que actualizar «Los datos que escribes» (responsable, para qué se usan, cuánto se guardan y cómo pedir que se borren, según la Ley Orgánica de Protección de Datos Personales de Ecuador). Si se añade una herramienta de estadísticas, debe respetar esta elección.
+- **Código**: `src/s/_cookies.js`; textos en `src/s/body.html` (`#ck` y `#ckDr`).
 
 - **Celular**: el carrusel ya no se queda detenido después de tocar un reel o de bajar la página con el dedo encima.

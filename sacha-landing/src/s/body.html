@@ -288,7 +288,7 @@
       <div><h3>Contacto</h3><ul><li><a href="tel:+593990236203">(593-9) 9023 6203</a></li><li><button class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
       <div><h3>Síguenos</h3><div class="zsoc" id="zSoc"></div></div>
     </div>
-    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p></div>
+    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p><button type="button" class="lnk" data-ck-mas>Privacidad y cookies</button></div>
   </div>
 </footer>
 <!-- FICHA DE LA ESPECIE: foto grande y qué hacer si la encuentras -->
@@ -326,6 +326,27 @@
 <aside class="ficha drw" id="apDr" role="dialog" aria-modal="true" aria-label="Apadrinar a un paciente" hidden>
   <div class="drw-h"><div><span class="k">Apadrinar</span><h3 id="apDrT">Apadrina a un paciente</h3></div><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
   <div class="ap" id="ap"></div>
+</aside>
+
+<!-- PRIVACIDAD Y COOKIES: aviso de la primera visita y preferencias -->
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Los videos de Instagram y YouTube pueden guardar cookies en tu equipo. ¿Los permites? Sin ellos, la web funciona igual. <button type="button" class="lnk" data-ck-mas>Más información</button></p>
+  <div class="ck-b"><button type="button" data-ck="si">Permitir</button><button type="button" data-ck="no">Solo lo necesario</button></div>
+</div>
+<aside class="ficha drw" id="ckDr" role="dialog" aria-modal="true" aria-labelledby="ckDrT" hidden>
+  <div class="drw-h"><h3 id="ckDrT">Privacidad y cookies</h3><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
+  <div class="ck-d">
+    <p>Esta web no usa cookies propias, no muestra publicidad y no mide tus visitas.</p>
+    <h4>Lo necesario</h4>
+    <p>Tu navegador guarda una copia de los textos, para que la página abra rápido, y lo que elijas aquí. No sale de tu equipo.</p>
+    <div class="ck-r"><h4 id="ckL">Videos de Instagram y YouTube</h4><span id="ckSt" aria-hidden="true"></span><button type="button" class="ck-s" id="ckSw" role="switch" aria-checked="false" aria-labelledby="ckL"><i></i></button></div>
+    <p>Sus reproductores pueden guardar cookies y otros datos en tu equipo. Si no los permites, ves los reels desde nuestra web y te preguntamos antes de abrir un video de YouTube.</p>
+    <p>Sus políticas: <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram</a> y <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">YouTube</a>. Para borrar lo que ya guardaron, usa la configuración de tu navegador.</p>
+    <h4>Los datos que escribes</h4>
+    <p>Te pedimos tu nombre y un contacto solo para atender tu reporte o tu apadrinamiento. Por ahora los formularios son de prueba y no envían nada.</p>
+    <h4>¿Tienes una duda?</h4>
+    <p>Escríbenos a <button type="button" class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button>.</p>
+  </div>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>

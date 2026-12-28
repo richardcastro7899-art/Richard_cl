@@ -379,7 +379,7 @@ var REDES={
 /* ======================  CONTENIDO EDITABLE  ======================
    Cada sección editable declara aquí su contenido original con CT.def(). Si el equipo de Sacha la cambió desde el
    panel (panel/editor.js), se usa lo guardado. Todo lo guardado pasa por CT.limpia antes de mostrarse. */
-var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#panel\b/.test(location.hash)};
+var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#(?:panel|intranet)\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
 try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
 var SECS=['animales','pacientes','videos','reels'];
@@ -596,17 +596,18 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
 })();
 
 /* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
-   Donde no se permite incrustar Instagram (la vista previa de Claude), se ve nuestra copia del video.
+   Sin permiso para cookies, o donde no se puede incrustar Instagram (Claude), se ve nuestra copia del video.
    «solo»: Instagram no deja reproducirlo fuera de su app (usa música comercial). */
 var RV=-1,rvLast=null;
 function rvPlay(x){
-  if(x.solo){rvOwn();return}
+  if(x.solo||!ckTer()||CK.v!=='si'&&rvSrc(x)){rvOwn();return}
   var im=rImg(x);$('#rv').classList.remove('is-own');
   $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
   var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}
+function rvSrc(x){return med(x.vid)||(RB[x.id]||{}).full||''}
 function rvOwn(){
-  var x=R.list[RV],b=RB[x.id]||{},v=med(x.vid)||b.full||b.vid,im=rImg(x);$('#rv').classList.add('is-own');
-  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<p class="igv-msg">'+(x.solo?'Este reel se ve en Instagram.':'El reproductor de Instagram no se pudo abrir aquí.')+'</p>'}
+  var x=R.list[RV],v=rvSrc(x),im=rImg(x);$('#rv').classList.add('is-own');
+  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<div class="igv-msg">'+(x.solo?'<p>Este reel se ve en Instagram.</p>':ckTer()?'<p>El reproductor de Instagram no se pudo abrir aquí.</p>':ckPide('Instagram','reel'))+'</div>'}
 function openRv(i){
   var was=RV<0,n=R.list.length;if(!n)return;RV=(i+n)%n;var x=R.list[RV];if(was)rvLast=document.activeElement;
   $('#rvT').textContent=x.t;$('#rvIg').href=x.url;$$('#rv [data-rv]').forEach(function(b){b.hidden=n<2});rvPlay(x);
@@ -642,9 +643,12 @@ function renderYT(anim){
 function ytPlay(v){
   ytCover(v);YP.on=true;ytMark();var box=$('#ytpV');
   if(!/^https?:$/.test(location.protocol)){ytMsg();return}
+  if(!ckTer()&&!CT.IA){YP.on=false;box.insertAdjacentHTML('beforeend','<div class="ytp-msg">'+ckPide('YouTube','video')+'</div>');$('[data-ck-ver]',box).focus({preventScroll:true});ytVe();return}
   box.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1&hl=es" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>');
-  var fr=$('iframe',box);fr.addEventListener('load',function(){fr.classList.add('is-on')});$('.ytp-a',box).setAttribute('tabindex','-1');fr.focus({preventScroll:true});
-  var r=box.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight){var y=scrollY+r.top-Math.max(84,(innerHeight-r.height)/2);if(window.__lenis)__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+  var fr=$('iframe',box);fr.addEventListener('load',function(){fr.classList.add('is-on')});$('.ytp-a',box).setAttribute('tabindex','-1');fr.focus({preventScroll:true});ytVe()
+}
+function ytVe(){
+  var box=$('#ytpV'),r=box.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight){var y=scrollY+r.top-Math.max(84,(innerHeight-r.height)/2);if(window.__lenis)__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
 }
 /* donde no se permite incrustar YouTube (archivo abierto sin servidor o vista previa), queda el enlace directo */
 function ytMsg(){var box=$('#ytpV'),f=$('iframe',box);if(f)f.remove();YP.on=false;if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg" role="status"><p>El reproductor de YouTube no se pudo abrir aquí.</p><a class="zbtn zbtn-light" href="'+ytUrl(YP.v)+'" target="_blank" rel="noopener"><span class="zbtn-t">Ver en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>')}
@@ -792,6 +796,31 @@ var rz2=0;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(
 /* ---------- barra de acción en celulares: aparece al pasar la portada (allí ya están los mismos botones) ---------- */
 (function(){var b=$('#mbar'),on=null;function up(){var v=scrollY>innerHeight*.75;if(v!==on){on=v;b.classList.toggle('is-in',v)}}addEventListener('scroll',up,{passive:true});up()})();
 
+/* ======================  PRIVACIDAD Y COOKIES  ======================
+   La web no usa cookies propias, ni publicidad, ni mediciones. Los reproductores de Instagram y YouTube son de
+   terceros y pueden guardar datos en el equipo de quien mira: solo se cargan si la persona lo permite.
+   · Instagram sin permiso: se ve nuestra copia del reel, que no guarda nada.
+   · YouTube sin permiso: se pregunta en el propio video, una vez por visita.
+   La elección dura un año y se cambia en «Privacidad y cookies», al pie de la página. */
+var CK={v:null,vis:false};
+try{(function(m){if(m&&Date.now()-m[2]<31536e6)CK.v=m[1]})(/^(si|no)\.(\d+)$/.exec(localStorage.getItem('sacha-cookies')))}catch(e){}
+function ckTer(){return CK.v==='si'||CK.vis}
+function ckPinta(){var s=$('#ckSw');s.setAttribute('aria-checked',String(CK.v==='si'));$('#ckSt').textContent=CK.v==='si'?'Permitidos':'No permitidos'}
+function ckPone(v){
+  CK.v=v;CK.vis=false;try{localStorage.setItem('sacha-cookies',v+'.'+Date.now())}catch(e){}
+  $('#ck').hidden=true;ckPinta();
+  if(v==='no'&&YP.on)ytCover(YP.v);
+  if(v==='si'&&$('#ytpV [data-ck-ver]'))ytCover(YP.v)}
+/* la pregunta en el propio video, cuando la persona todavía no eligió o no quiso los reproductores */
+function ckPide(red,que){return '<p>Este '+que+' se ve con el reproductor de '+red+', que puede guardar cookies en tu equipo.</p><button type="button" class="zbtn zbtn-light" data-ck-ver><span class="zbtn-t">Ver '+que+'</span><span class="zbtn-c">'+ico('i-play')+ico('i-play')+'</span></button>'}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ck]');if(b){ckPone(b.getAttribute('data-ck'));return}
+  if(e.target.closest('[data-ck-mas]')){openDr('ckDr');return}
+  if(e.target.closest('#ckSw')){ckPone(CK.v==='si'?'no':'si');return}
+  if(e.target.closest('[data-ck-ver]')){CK.vis=true;if(RV>=0)rvPlay(R.list[RV]);else ytPlay(YP.v)}});
+ckPinta();
+if(!CK.v&&!CT.panel)onPreDone(function(){setTimeout(function(){if(!CK.v)$('#ck').hidden=false},1400)});
+
 /* ======================  ANIMACIONES (GSAP + ScrollTrigger + SplitText + Lenis)  ======================
    Cada sección aparece mientras se hace scroll y termina de entrar en el primer tramo de la pantalla: el texto
    nunca queda a medio aparecer donde ya se está leyendo.
@@ -931,7 +960,7 @@ initMotion();
 /* ======================  LO QUE GUARDÓ EL EQUIPO DE SACHA  ======================
    Esta página no trae el editor: ni botones ni código. El editor (panel/editor.js) se añade solo dentro del panel:
    · en la web publicada, panel.php lo agrega después de comprobar el usuario y la contraseña;
-   · en Claude, al abrir el enlace con #panel, y solo si la cuenta puede editar la página. */
+   · en Claude, la intranet (panel/intranet.js) lo carga solo si la cuenta puede editar la página. */
 CT.aplica=function(c){CT.g=c||{};try{localStorage.setItem('sacha-contenido',JSON.stringify(CT.g))}catch(e){}SECS.forEach(function(k){CT.set(k,CT.g[k]||null)})};
 CT.ya=new Promise(function(ok){
   if(CT.IA)claude.use('db').then(function(db){
@@ -945,15 +974,15 @@ CT.ya=new Promise(function(ok){
 });
 window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
 /*<claude>*/
-if(CT.IA)(function(){var puesto=false;
-  async function panel(){
-    if(puesto||!/^#panel\b/.test(location.hash))return;puesto=true;
-    try{
-      var u=await claude.use('user'),as=await claude.use('assets');if(!as&&!(u&&u.canEdit&&await u.canEdit())){onPreDone(function(){toast('Este panel es solo para el equipo de Sacha')});return}
-      window.__sacha.assets=as;var l=document.createElement('style'),s=document.createElement('script');
-      l.textContent=await (await fetch('panel/editor.css')).text();s.textContent=await (await fetch('panel/editor.js')).text();document.head.appendChild(l);document.body.appendChild(s)
-    }catch(e){puesto=false}}
-  addEventListener('hashchange',panel);panel()})();
+if(CT.IA)(function(){   /* a quien puede editar el artifact se le ofrece ver también la intranet (panel/intranet.js) */
+  function pide(){return /^#(panel|intranet)\b/.test(location.hash)}
+  var ok=(async function(){
+    var u=await claude.use('user'),p=u&&u.canEdit?await u.canEdit():null;
+    window.__sacha.assets=await claude.use('assets');if(p===null||p===undefined)p=!!window.__sacha.assets;
+    if(!p){if(pide())onPreDone(function(){toast('La intranet es solo para el equipo de Sacha')});return false}
+    var s=document.createElement('script');s.textContent=await (await fetch('panel/intranet.js')).text();document.body.appendChild(s);await window.__sacha.intranet.listo;return true})().catch(function(){return false});
+  function abre(){if(pide())ok.then(function(si){if(si)onPreDone(function(){window.__sacha.intranet.ir('intranet')})})}
+  addEventListener('hashchange',abre);abre()})();
 /*</claude>*/
 
 document.documentElement.classList.add('ready');

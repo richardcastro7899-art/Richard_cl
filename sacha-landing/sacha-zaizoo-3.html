@@ -2708,6 +2708,30 @@ button.reel{font:inherit}
 .igv a:focus-visible,.igv button:focus-visible{outline:3px solid var(--zarena);outline-offset:3px}
 @media (max-width:640px){.igv{--rvh:calc(100vh - 232px)}@supports (height:100dvh){.igv{--rvh:calc(100dvh - 232px)}}.igv-box{align-content:start;padding-top:calc(76px + env(safe-area-inset-top,0px))}.igv-x{right:12px;top:calc(14px + env(safe-area-inset-top,0px))}}
 
+/* ---------- privacidad y cookies ---------- */
+.zfoot-bot{justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap}
+.zfoot-bot .lnk{min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.igv-msg>*,.ytp-msg>p{max-width:34ch}.igv-msg{align-content:center;gap:18px}.igv-msg p{margin:0}
+.ck{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:86;width:min(410px,calc(100% - 28px));padding:20px 22px;border-radius:20px;background:#fff;color:var(--zink);box-shadow:0 24px 60px -20px rgba(10,16,13,.55);animation:zfade .4s both}
+.ck p{margin:0;font-size:16px;line-height:1.5}
+.ck .lnk,.ck-d .lnk{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ck-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ck-b button{height:48px;padding:0 10px;border:0;border-radius:999px;background:var(--zarena);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;cursor:pointer;transition:background-color .3s,color .3s}
+.ck-b button:hover{background:var(--zink);color:#fff}
+.ck button:focus-visible,.ck-d button:focus-visible,.ck-d a:focus-visible{outline:3px solid var(--zgold);outline-offset:2px}
+.ck-d{padding:22px 24px 40px}
+.ck-d p{margin:8px 0 0;max-width:54ch;font-size:17px;line-height:1.55;color:var(--zpar)}
+.ck-d>p:first-child{margin-top:0;color:var(--zink)}
+.drw .ck-d h4{margin:26px 0 0;font-family:var(--font-display);font-weight:600;font-size:19px;color:var(--zink)}
+.ck-d a{color:var(--zink)}
+.ck-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;margin-top:26px}
+.drw .ck-r h4{margin:0}.ck-r span{font-size:15px;color:var(--zpar)}
+.ck-s{position:relative;width:56px;height:44px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer}
+.ck-s::before{content:"";position:absolute;inset:6px 0;border-radius:999px;background:#7C877F;transition:background-color .25s}
+.ck-s i{position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s var(--zeo)}
+.ck-s[aria-checked="true"]::before{background:var(--zselva)}.ck-s[aria-checked="true"] i{transform:translateX(24px)}
+@media (max-width:560px){.ck{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;padding:18px}.mbar.is-in~.ck{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ck-r span{grid-column:1;grid-row:2;margin-top:-10px}}
+
 </style>
 </head>
 <body>
@@ -3074,7 +3098,7 @@ button.reel{font:inherit}
       <div><h3>Contacto</h3><ul><li><a href="tel:+593990236203">(593-9) 9023 6203</a></li><li><button class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
       <div><h3>Síguenos</h3><div class="zsoc" id="zSoc"></div></div>
     </div>
-    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p></div>
+    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p><button type="button" class="lnk" data-ck-mas>Privacidad y cookies</button></div>
   </div>
 </footer>
 <!-- FICHA DE LA ESPECIE: foto grande y qué hacer si la encuentras -->
@@ -3112,6 +3136,27 @@ button.reel{font:inherit}
 <aside class="ficha drw" id="apDr" role="dialog" aria-modal="true" aria-label="Apadrinar a un paciente" hidden>
   <div class="drw-h"><div><span class="k">Apadrinar</span><h3 id="apDrT">Apadrina a un paciente</h3></div><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
   <div class="ap" id="ap"></div>
+</aside>
+
+<!-- PRIVACIDAD Y COOKIES: aviso de la primera visita y preferencias -->
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Los videos de Instagram y YouTube pueden guardar cookies en tu equipo. ¿Los permites? Sin ellos, la web funciona igual. <button type="button" class="lnk" data-ck-mas>Más información</button></p>
+  <div class="ck-b"><button type="button" data-ck="si">Permitir</button><button type="button" data-ck="no">Solo lo necesario</button></div>
+</div>
+<aside class="ficha drw" id="ckDr" role="dialog" aria-modal="true" aria-labelledby="ckDrT" hidden>
+  <div class="drw-h"><h3 id="ckDrT">Privacidad y cookies</h3><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
+  <div class="ck-d">
+    <p>Esta web no usa cookies propias, no muestra publicidad y no mide tus visitas.</p>
+    <h4>Lo necesario</h4>
+    <p>Tu navegador guarda una copia de los textos, para que la página abra rápido, y lo que elijas aquí. No sale de tu equipo.</p>
+    <div class="ck-r"><h4 id="ckL">Videos de Instagram y YouTube</h4><span id="ckSt" aria-hidden="true"></span><button type="button" class="ck-s" id="ckSw" role="switch" aria-checked="false" aria-labelledby="ckL"><i></i></button></div>
+    <p>Sus reproductores pueden guardar cookies y otros datos en tu equipo. Si no los permites, ves los reels desde nuestra web y te preguntamos antes de abrir un video de YouTube.</p>
+    <p>Sus políticas: <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram</a> y <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">YouTube</a>. Para borrar lo que ya guardaron, usa la configuración de tu navegador.</p>
+    <h4>Los datos que escribes</h4>
+    <p>Te pedimos tu nombre y un contacto solo para atender tu reporte o tu apadrinamiento. Por ahora los formularios son de prueba y no envían nada.</p>
+    <h4>¿Tienes una duda?</h4>
+    <p>Escríbenos a <button type="button" class="lnk" data-copy-num="info@proyectosacha.org">info@proyectosacha.org</button>.</p>
+  </div>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
@@ -3603,7 +3648,7 @@ var REDES={
 /* ======================  CONTENIDO EDITABLE  ======================
    Cada sección editable declara aquí su contenido original con CT.def(). Si el equipo de Sacha la cambió desde el
    panel (panel/editor.js), se usa lo guardado. Todo lo guardado pasa por CT.limpia antes de mostrarse. */
-var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#panel\b/.test(location.hash)};
+var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#(?:panel|intranet)\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
 try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
 var SECS=['animales','pacientes','videos','reels'];
@@ -3820,17 +3865,18 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
 })();
 
 /* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
-   Donde no se permite incrustar Instagram (la vista previa de Claude), se ve nuestra copia del video.
+   Sin permiso para cookies, o donde no se puede incrustar Instagram (Claude), se ve nuestra copia del video.
    «solo»: Instagram no deja reproducirlo fuera de su app (usa música comercial). */
 var RV=-1,rvLast=null;
 function rvPlay(x){
-  if(x.solo){rvOwn();return}
+  if(x.solo||!ckTer()||CK.v!=='si'&&rvSrc(x)){rvOwn();return}
   var im=rImg(x);$('#rv').classList.remove('is-own');
   $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
   var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}
+function rvSrc(x){return med(x.vid)||(RB[x.id]||{}).full||''}
 function rvOwn(){
-  var x=R.list[RV],b=RB[x.id]||{},v=med(x.vid)||b.full||b.vid,im=rImg(x);$('#rv').classList.add('is-own');
-  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<p class="igv-msg">'+(x.solo?'Este reel se ve en Instagram.':'El reproductor de Instagram no se pudo abrir aquí.')+'</p>'}
+  var x=R.list[RV],v=rvSrc(x),im=rImg(x);$('#rv').classList.add('is-own');
+  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<div class="igv-msg">'+(x.solo?'<p>Este reel se ve en Instagram.</p>':ckTer()?'<p>El reproductor de Instagram no se pudo abrir aquí.</p>':ckPide('Instagram','reel'))+'</div>'}
 function openRv(i){
   var was=RV<0,n=R.list.length;if(!n)return;RV=(i+n)%n;var x=R.list[RV];if(was)rvLast=document.activeElement;
   $('#rvT').textContent=x.t;$('#rvIg').href=x.url;$$('#rv [data-rv]').forEach(function(b){b.hidden=n<2});rvPlay(x);
@@ -3866,9 +3912,12 @@ function renderYT(anim){
 function ytPlay(v){
   ytCover(v);YP.on=true;ytMark();var box=$('#ytpV');
   if(!/^https?:$/.test(location.protocol)){ytMsg();return}
+  if(!ckTer()&&!CT.IA){YP.on=false;box.insertAdjacentHTML('beforeend','<div class="ytp-msg">'+ckPide('YouTube','video')+'</div>');$('[data-ck-ver]',box).focus({preventScroll:true});ytVe();return}
   box.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1&hl=es" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>');
-  var fr=$('iframe',box);fr.addEventListener('load',function(){fr.classList.add('is-on')});$('.ytp-a',box).setAttribute('tabindex','-1');fr.focus({preventScroll:true});
-  var r=box.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight){var y=scrollY+r.top-Math.max(84,(innerHeight-r.height)/2);if(window.__lenis)__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+  var fr=$('iframe',box);fr.addEventListener('load',function(){fr.classList.add('is-on')});$('.ytp-a',box).setAttribute('tabindex','-1');fr.focus({preventScroll:true});ytVe()
+}
+function ytVe(){
+  var box=$('#ytpV'),r=box.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight){var y=scrollY+r.top-Math.max(84,(innerHeight-r.height)/2);if(window.__lenis)__lenis.scrollTo(y,{duration:.8});else scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
 }
 /* donde no se permite incrustar YouTube (archivo abierto sin servidor o vista previa), queda el enlace directo */
 function ytMsg(){var box=$('#ytpV'),f=$('iframe',box);if(f)f.remove();YP.on=false;if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg" role="status"><p>El reproductor de YouTube no se pudo abrir aquí.</p><a class="zbtn zbtn-light" href="'+ytUrl(YP.v)+'" target="_blank" rel="noopener"><span class="zbtn-t">Ver en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>')}
@@ -4016,6 +4065,31 @@ var rz2=0;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(
 /* ---------- barra de acción en celulares: aparece al pasar la portada (allí ya están los mismos botones) ---------- */
 (function(){var b=$('#mbar'),on=null;function up(){var v=scrollY>innerHeight*.75;if(v!==on){on=v;b.classList.toggle('is-in',v)}}addEventListener('scroll',up,{passive:true});up()})();
 
+/* ======================  PRIVACIDAD Y COOKIES  ======================
+   La web no usa cookies propias, ni publicidad, ni mediciones. Los reproductores de Instagram y YouTube son de
+   terceros y pueden guardar datos en el equipo de quien mira: solo se cargan si la persona lo permite.
+   · Instagram sin permiso: se ve nuestra copia del reel, que no guarda nada.
+   · YouTube sin permiso: se pregunta en el propio video, una vez por visita.
+   La elección dura un año y se cambia en «Privacidad y cookies», al pie de la página. */
+var CK={v:null,vis:false};
+try{(function(m){if(m&&Date.now()-m[2]<31536e6)CK.v=m[1]})(/^(si|no)\.(\d+)$/.exec(localStorage.getItem('sacha-cookies')))}catch(e){}
+function ckTer(){return CK.v==='si'||CK.vis}
+function ckPinta(){var s=$('#ckSw');s.setAttribute('aria-checked',String(CK.v==='si'));$('#ckSt').textContent=CK.v==='si'?'Permitidos':'No permitidos'}
+function ckPone(v){
+  CK.v=v;CK.vis=false;try{localStorage.setItem('sacha-cookies',v+'.'+Date.now())}catch(e){}
+  $('#ck').hidden=true;ckPinta();
+  if(v==='no'&&YP.on)ytCover(YP.v);
+  if(v==='si'&&$('#ytpV [data-ck-ver]'))ytCover(YP.v)}
+/* la pregunta en el propio video, cuando la persona todavía no eligió o no quiso los reproductores */
+function ckPide(red,que){return '<p>Este '+que+' se ve con el reproductor de '+red+', que puede guardar cookies en tu equipo.</p><button type="button" class="zbtn zbtn-light" data-ck-ver><span class="zbtn-t">Ver '+que+'</span><span class="zbtn-c">'+ico('i-play')+ico('i-play')+'</span></button>'}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ck]');if(b){ckPone(b.getAttribute('data-ck'));return}
+  if(e.target.closest('[data-ck-mas]')){openDr('ckDr');return}
+  if(e.target.closest('#ckSw')){ckPone(CK.v==='si'?'no':'si');return}
+  if(e.target.closest('[data-ck-ver]')){CK.vis=true;if(RV>=0)rvPlay(R.list[RV]);else ytPlay(YP.v)}});
+ckPinta();
+if(!CK.v&&!CT.panel)onPreDone(function(){setTimeout(function(){if(!CK.v)$('#ck').hidden=false},1400)});
+
 /* ======================  ANIMACIONES (GSAP + ScrollTrigger + SplitText + Lenis)  ======================
    Cada sección aparece mientras se hace scroll y termina de entrar en el primer tramo de la pantalla: el texto
    nunca queda a medio aparecer donde ya se está leyendo.
@@ -4155,7 +4229,7 @@ initMotion();
 /* ======================  LO QUE GUARDÓ EL EQUIPO DE SACHA  ======================
    Esta página no trae el editor: ni botones ni código. El editor (panel/editor.js) se añade solo dentro del panel:
    · en la web publicada, panel.php lo agrega después de comprobar el usuario y la contraseña;
-   · en Claude, al abrir el enlace con #panel, y solo si la cuenta puede editar la página. */
+   · en Claude, la intranet (panel/intranet.js) lo carga solo si la cuenta puede editar la página. */
 CT.aplica=function(c){CT.g=c||{};try{localStorage.setItem('sacha-contenido',JSON.stringify(CT.g))}catch(e){}SECS.forEach(function(k){CT.set(k,CT.g[k]||null)})};
 CT.ya=new Promise(function(ok){
   if(CT.IA)claude.use('db').then(function(db){
@@ -4169,15 +4243,15 @@ CT.ya=new Promise(function(ok){
 });
 window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT,SECS:SECS,ANIS:ANIS,RB:RB,YB:YB,$:$,$$:$$,esc:esc,ico:ico,med:med,ytId:ytId,igId:igId,ytUrl:ytUrl,ytImg:ytImg,spImg:spImg,spPic:spPic,paPic:paPic,setTab:setTab,go:go,toast:toast,onPreDone:onPreDone};
 /*<claude>*/
-if(CT.IA)(function(){var puesto=false;
-  async function panel(){
-    if(puesto||!/^#panel\b/.test(location.hash))return;puesto=true;
-    try{
-      var u=await claude.use('user'),as=await claude.use('assets');if(!as&&!(u&&u.canEdit&&await u.canEdit())){onPreDone(function(){toast('Este panel es solo para el equipo de Sacha')});return}
-      window.__sacha.assets=as;var l=document.createElement('style'),s=document.createElement('script');
-      l.textContent=await (await fetch('panel/editor.css')).text();s.textContent=await (await fetch('panel/editor.js')).text();document.head.appendChild(l);document.body.appendChild(s)
-    }catch(e){puesto=false}}
-  addEventListener('hashchange',panel);panel()})();
+if(CT.IA)(function(){   /* a quien puede editar el artifact se le ofrece ver también la intranet (panel/intranet.js) */
+  function pide(){return /^#(panel|intranet)\b/.test(location.hash)}
+  var ok=(async function(){
+    var u=await claude.use('user'),p=u&&u.canEdit?await u.canEdit():null;
+    window.__sacha.assets=await claude.use('assets');if(p===null||p===undefined)p=!!window.__sacha.assets;
+    if(!p){if(pide())onPreDone(function(){toast('La intranet es solo para el equipo de Sacha')});return false}
+    var s=document.createElement('script');s.textContent=await (await fetch('panel/intranet.js')).text();document.body.appendChild(s);await window.__sacha.intranet.listo;return true})().catch(function(){return false});
+  function abre(){if(pide())ok.then(function(si){if(si)onPreDone(function(){window.__sacha.intranet.ir('intranet')})})}
+  addEventListener('hashchange',abre);abre()})();
 /*</claude>*/
 
 document.documentElement.classList.add('ready');
