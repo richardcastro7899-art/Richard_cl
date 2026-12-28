@@ -1,0 +1,19 @@
+{
+  "cuentas": {
+    "instagram": "https://www.instagram.com/proyectosacha/",
+    "youtube": "https://www.youtube.com/@proyectosacha467",
+    "tiktok": "https://www.tiktok.com/@proyectosacha"
+  },
+  "reels": [
+    {"enlace": "https://www.youtube.com/shorts/rbdM6BaTO2s", "titulo": "Una cría de perezoso en el centro", "corte_abajo": 0.17},
+    {"enlace": "https://www.youtube.com/shorts/YubWFXqnMZY", "titulo": "Liberamos a una lechuza"},
+    {"enlace": "https://www.youtube.com/shorts/cDULQr_dhmQ", "titulo": "Una ardilla de Guayaquil se recupera"},
+    {"enlace": "https://www.instagram.com/reel/DhVROurs6fj/", "titulo": "Volvimos a Mamey, en la parroquia Progreso", "corte_abajo": 0.04},
+    {"enlace": "https://www.youtube.com/shorts/bqMDY_1UR2Q", "titulo": "Un mapache cangrejero en el centro", "corte_abajo": 0.1},
+    {"enlace": "https://www.youtube.com/shorts/3qRMud725X8", "titulo": "Baño terapéutico y sol para una iguana"},
+    {"enlace": "https://www.youtube.com/shorts/qGB4zXu7R9I", "titulo": "Una tamandúa se recupera con nosotros"},
+    {"enlace": "https://www.youtube.com/shorts/_2LRBWY6wQ4", "titulo": "Rescatamos a una cría de puercoespín"},
+    {"enlace": "https://www.youtube.com/shorts/087mKV_8l7g", "titulo": "Crías de lechuza de campanario"},
+    {"enlace": "https://www.youtube.com/shorts/pHHHVi33QS0", "titulo": "Crías de zarigüeya bajo cuidado"}
+  ]
+}

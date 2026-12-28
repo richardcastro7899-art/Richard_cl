@@ -5,10 +5,9 @@
    donar y apadrinar, y la guía para quien encuentra un animal.
    CONTENIDO EDITABLE: TL (línea de tiempo), YT (videos de YouTube), SP (especies: foto, dato y qué hacer), CAUSES y DAMT (donación),
    PATS y PLANS (apadrinamiento). */
-VIDEOS.caps=[0,1,2,3,4,5,6,7].map(function(i){return 'assets/video/final/r'+i+'.mp4'});
-(function(){var t=document.createElement('video');if(t.canPlayType&&!t.canPlayType('video/mp4; codecs="avc1.42E01E"'))VIDEOS.caps=VIDEOS.caps.map(function(u){return u.replace('.mp4','.webm')})})();
-NETS.instagram.url='https://www.instagram.com/proyectosacha/';NETS.instagram.handle='@proyectosacha';
-NETS.youtube.url='https://www.youtube.com/@proyectosacha3474';NETS.youtube.handle='@proyectosacha3474';
+/* Las redes y los reels salen de REDES (src/s/redes.json + tools/actualizar_redes.py) */
+Object.keys(REDES.cuentas).forEach(function(k){NETS[k].url=REDES.cuentas[k]});
+function openStory(){go('reels')}
 var BANK=[['Banco','Banco Internacional'],['Cuenta corriente','1400625249'],['A nombre de','Fundación Proyecto Sacha'],['Comprobante a','donaciones.tc@proyectosacha.org']];
 /* fotos livianas (webp): -s para miniaturas, -m para tarjetas, sin sufijo para verlas en grande */
 function web(k,z){return 'assets/photos/web/'+k+(z?'-'+z:'')+'.webp'}
@@ -99,7 +98,6 @@ function setTl(i){$$('.tl-i').forEach(function(li,k){li.classList.toggle('is-on'
  {title:'Lo llevamos a Santa Elena',text:'Desde Guayaquil viaja a nuestro refugio rural en Chanduy. Cada traslado necesita vehículo, combustible y alguien que lo cuide en el camino.'},
  {title:'Lo cuidamos hasta que pueda volver',text:'En el refugio de Santa Elena, la rehabilitación puede tomar meses. Si un animal no puede volver a su hábitat, se queda bajo nuestro cuidado.'}
 ].forEach(function(x,i){Object.assign(STEPS[i],x)});
-[['Mitos sobre la','zarigüeya'],['Encontré una cría:','¿qué hago?'],['Cómo convivir con la fauna','de la ciudad'],['Quiénes','somos'],['Un día en','Proyecto Sacha'],['Así es un','rescate'],['El viaje a','Santa Elena'],['Rehabilitación','y liberación']].forEach(function(x,i){if(CAPS[i]){CAPS[i].pre=x[0];CAPS[i].title=x[1]}});
 $('#procNav').innerHTML=STEPS.map(function(s,i){return '<li data-pi="'+i+'"><button type="button" data-pgo="'+i+'"><b>'+esc(s.title)+'</b></button><p>'+esc(s.text)+'</p><i aria-hidden="true"><em></em></i></li>'}).join('');
 $('#procCards').innerHTML=STEPS.map(function(s,i){var p=PH[s.ph];return '<article class="pcard" data-pc="'+i+'"><img src="'+web(s.ph)+'" alt="" loading="lazy" style="object-position:'+(p.pos||'50% 50%')+'"><div class="pcard-sh" aria-hidden="true"></div><div class="pcard-t"><h3>'+esc(s.title)+'</h3><p class="pcard-p">'+esc(s.text)+'</p></div></article>'}).join('');
 var PI=-1;function setProc(i){if(i===PI)return;PI=i;$$('#procNav li').forEach(function(li,k){li.classList.toggle('is-on',k===i);li.classList.toggle('is-done',k<i)})}
@@ -120,7 +118,7 @@ function Loop(root,opt){
   var sx=0,lx=0,lt=0;
   root.addEventListener('pointerdown',function(e){if(e.button>0)return;L.drag=true;L.moved=0;sx=lx=e.clientX;lt=performance.now();L.v=0;root.classList.add('is-drag')});
   addEventListener('pointermove',function(e){if(!L.drag)return;var dx=e.clientX-lx,now=performance.now();L.x+=dx;L.moved+=Math.abs(dx);L.v=dx/Math.max(.008,(now-lt)/1000)*.6;lx=e.clientX;lt=now},{passive:true});
-  addEventListener('pointerup',function(){if(!L.drag)return;L.drag=false;root.classList.remove('is-drag')});
+  ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){if(!L.drag)return;L.drag=false;root.classList.remove('is-drag')})});
   root.addEventListener('click',function(e){if(L.moved>6){e.stopPropagation();e.preventDefault()}},true);
   root.addEventListener('dragstart',function(e){e.preventDefault()});
   if(matchMedia('(hover:hover)').matches){root.addEventListener('mouseenter',function(){L.hover=true});root.addEventListener('mouseleave',function(){L.hover=false})}
@@ -129,13 +127,10 @@ function Loop(root,opt){
   return L;
 }
 
-/* ---------- reels: carrusel circular que gira solo ---------- */
-var R={list:[],pos:0,drag:false,hover:false,inView:false,cur:-1,speed:1/3.2};
-function renderReels(){R.list=capList();
-  $('#reelsT2').innerHTML=R.list.map(function(ci,k){var c=CAPS[ci],n=NETS[c.net];return '<button class="reel" data-rk="'+k+'" aria-label="Ver el reel '+(ci+1)+': '+esc(c.pre+' '+c.title)+'">'+
-    '<video muted loop playsinline preload="none" poster="assets/video/final/r'+ci+'.jpg"><source src="assets/video/final/r'+ci+'.mp4" type="video/mp4"><source src="assets/video/final/r'+ci+'.webm" type="video/webm"></video>'+
-    
-    '<span class="reel-b"><b>'+esc(c.pre)+' '+esc(c.title)+'</b><em>'+ico('i-play')+'Ver reel</em></span></button>'}).join('');
+/* ---------- reels: publicaciones reales; al tocarlas se abren en Instagram o YouTube ---------- */
+var R={list:REDES.reels,pos:0,drag:false,hover:false,inView:false,cur:-1,speed:1/3.2},RN={instagram:['i-ig','Instagram'],youtube:['i-yt','YouTube']};
+function renderReels(){
+  $('#reelsT2').innerHTML=R.list.map(function(x,k){var n=RN[x.red];return '<a class="reel" data-rk="'+k+'" href="'+esc(x.url)+'" target="_blank" rel="noopener" aria-label="'+esc(x.t)+'. Ver en '+n[1]+', se abre en otra pestaña"><img src="'+esc(x.img)+'" alt="" loading="lazy" width="540" height="960"><span class="reel-b"><b>'+esc(x.t)+'</b><em>'+ico(n[0])+'Ver en '+n[1]+'</em></span></a>'}).join('');
   layoutReels()}
 function layoutReels(){
   var cards=$$('.reel'),n=cards.length,W=innerWidth,cw=cards[0]?cards[0].offsetWidth:280,gap=Math.min(36,W*.03),step=W<700?cw+14:cw*.82+gap;
@@ -144,59 +139,48 @@ function layoutReels(){
     x=d*step,rot=W<700?0:Math.max(-1,Math.min(1,d))*-22,sc=W<700?1-.08*Math.min(1,ad):Math.max(.72,1-.1*ad),bl=W<700?Math.min(2,ad*2):Math.min(6,ad*2.2),op=W<700?(ad>1.5?0:1):(ad>3.2?0:1-.2*Math.min(3,ad));
     el.style.transform='translateX('+x.toFixed(1)+'px) rotateY('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';el.style.setProperty('--dim',Math.min(.45,ad*.16).toFixed(3));el.style.opacity=op.toFixed(3);el.style.zIndex=String(50-Math.round(ad*10));
     el.classList.toggle('is-on',k===near);el.setAttribute('tabindex',ad<1.5?'0':'-1');el.setAttribute('aria-hidden',ad>2?'true':'false')});
-  if(near!==R.cur){R.cur=near;cards.forEach(function(el,k){var v=$('video',el);if(k===near&&R.inView&&!reduced){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})}
+  R.cur=near;
 }
-(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!ST.open&&!document.hidden&&!reduced&&!R.tw){R.pos+=R.speed*dt;acc+=dt;if(acc>=1/30){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+(function(){var last=performance.now(),acc=0;function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!R.drag&&!R.hover&&R.inView&&!document.hidden&&!reduced&&!R.tw){R.pos+=R.speed*dt;acc+=dt;if(acc>=1/30){acc=0;layoutReels()}}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,duration:.7,ease:'power3.out',onUpdate:layoutReels,onComplete:function(){R.tw=null}})}else{R.pos=target;layoutReels()}}
 (function(){var el=$('#krl'),sx=0,lx=0,moved=0;
   el.addEventListener('pointerdown',function(e){if(e.button>0)return;R.drag=true;moved=0;sx=lx=e.clientX;if(R.tw){R.tw.kill();R.tw=null}el.classList.add('is-drag')});
   addEventListener('pointermove',function(e){if(!R.drag)return;var c=$('.reel'),cw=c?c.offsetWidth:280,step=innerWidth<700?cw+14:cw*.82+30,dx=e.clientX-lx;moved+=Math.abs(dx);R.pos-=dx/step;lx=e.clientX;layoutReels()},{passive:true});
-  addEventListener('pointerup',function(){if(!R.drag)return;R.drag=false;el.classList.remove('is-drag');reelTo(Math.round(R.pos))});
-  el.addEventListener('click',function(e){if(moved>6){e.stopPropagation();e.preventDefault();return}var b=e.target.closest('[data-rk]');if(!b)return;var k=+b.getAttribute('data-rk'),n=R.list.length,d=k-R.pos;d=((d%n)+n)%n;if(d>n/2)d-=n;if(Math.abs(d)>.5)reelTo(Math.round(R.pos+d));else openStory(R.list[k])},true);
+  ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){if(!R.drag)return;R.drag=false;el.classList.remove('is-drag');reelTo(Math.round(R.pos))})});
+  el.addEventListener('click',function(e){if(moved>6){e.stopPropagation();e.preventDefault()}},true);
   el.addEventListener('dragstart',function(e){e.preventDefault()});
   if(matchMedia('(hover:hover)').matches){el.addEventListener('mouseenter',function(){R.hover=true});el.addEventListener('mouseleave',function(){R.hover=false})}
-  el.addEventListener('focusin',function(){R.hover=true});el.addEventListener('focusout',function(){R.hover=false});
+  el.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))R.hover=true});el.addEventListener('focusout',function(){R.hover=false});
   el.addEventListener('keydown',function(e){if(e.key==='ArrowRight')reelTo(Math.round(R.pos)+1);if(e.key==='ArrowLeft')reelTo(Math.round(R.pos)-1)});
   if(canIO)new IntersectionObserver(function(es){R.inView=es[0].isIntersecting;R.cur=-1;layoutReels()},{threshold:.25}).observe(el);else R.inView=true;
   addEventListener('resize',layoutReels);
 })();
 
-/* ---------- podcast y casos: videos de YouTube incrustados ----------
-   Para cambiar un video, reemplaza el id (lo que va después de “v=” en YouTube). Sirven horizontales o verticales. */
+/* ---------- podcast y casos: portadas que se abren en YouTube ----------
+   El primero de cada lista es el destacado (portada grande en assets/yt/hd/). Para cambiar un video, reemplaza el id (lo que va después de “v=”). */
 var YT={
  pod:[
-  {id:'Md1QB3DbdmA',t:'Centro de Conservación de Vida Silvestre de Guayaquil',by:'Movimiento Animalista EC',d:'1:08:03',k:'Episodio 01'},
-  {id:'29g1ng6XhMs',t:'En defensa de la vida silvestre',by:'Movimiento Animalista EC',d:'57:26',k:'Episodio 02'},
-  {id:'IQyvc1qivhY',t:'Rescate de animales silvestres',by:'Ecuaterra · Ecuavisa',d:'4:53',k:'Episodio 03'},
-  {id:'9lLk9cB1zJw',t:'Crías de especies silvestres en rehabilitación',by:'El Universo',d:'2:43',k:'Episodio 04'}
+  {id:'9lLk9cB1zJw',t:'Crías de especies silvestres en rehabilitación',by:'El Universo',hd:1},
+  {id:'IQyvc1qivhY',t:'Rescate de animales silvestres',by:'Ecuaterra, Ecuavisa'},
+  {id:'Md1QB3DbdmA',t:'Centro de Conservación de Vida Silvestre de Guayaquil',by:'Movimiento Animalista'},
+  {id:'29g1ng6XhMs',t:'En defensa de la vida silvestre',by:'Movimiento Animalista'}
  ],
  cas:[
-  {id:'zbSVX4I2vsA',t:'Sacha y Zafira',by:'Proyecto Sacha',k:'Caso'},
-  {id:'xXsrLXpKaSQ',t:'Liberación de Horus',by:'Proyecto Sacha',k:'Liberación'},
-  {id:'Z1FzceT_8Fc',t:'Lupe, la tamandúa',by:'Proyecto Sacha',k:'Caso'},
-  {id:'13o128qfFmM',t:'Caribay, el jaguarundi',by:'Proyecto Sacha',k:'Caso'},
-  {id:'w9WaD7-Q8Ig',t:'Julián, el mapache',by:'Proyecto Sacha',k:'Caso'},
-  {id:'Hsg9KcuvNzg',t:'Liberación de Arturo y Poly',by:'Proyecto Sacha',k:'Liberación'},
-  {id:'wnXHlzNrhbE',t:'Zarita, la zarigüeya',by:'Proyecto Sacha',k:'Caso'},
-  {id:'7quoECxURsE',t:'Liberación de una culebrita',by:'Proyecto Sacha',k:'Liberación'}
+  {id:'xXsrLXpKaSQ',t:'Liberación de Horus',by:'Proyecto Sacha',hd:1},
+  {id:'wnXHlzNrhbE',t:'Zarita, la zarigüeya',by:'Proyecto Sacha'},
+  {id:'Z1FzceT_8Fc',t:'Lupe, la tamandúa',by:'Proyecto Sacha'},
+  {id:'13o128qfFmM',t:'Caribay, el jaguarundi',by:'Proyecto Sacha'}
  ]};
-var YP={tab:'pod',i:0};
-function ytFrame(){return /^https?:$/.test(location.protocol)}
+var YP={tab:'pod'};
+function ytA(v){return ' href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener" aria-label="'+esc(v.t)+', de '+esc(v.by)+'. Ver en YouTube, se abre en otra pestaña"'}
 function renderYT(anim){
-  var L=YT[YP.tab],v=L[YP.i];
-  $('#ytpV').innerHTML='<img src="assets/yt/'+v.id+'.jpg" alt=""><span class="ytp-ov"></span><span class="ytp-tag">'+ico(YP.tab==='pod'?'i-mic':'i-yt')+(YP.tab==='pod'?'Entrevista':'Caso en video')+'</span><button class="ytp-play" data-ytplay aria-label="Reproducir: '+esc(v.t)+'">'+ico('i-play')+'</button>';$('#ytpNow').textContent=v.t;
-  $('#ytpList').innerHTML=L.map(function(x,i){return '<li><button data-yti="'+i+'" aria-current="'+(i===YP.i)+'"><span class="ytp-th"><img src="assets/yt/'+x.id+'.jpg" alt="" loading="lazy"><i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></button></li>'}).join('');
+  var L=YT[YP.tab],v=L[0];
+  $('#ytpV').innerHTML='<a class="ytp-a"'+ytA(v)+'><img src="assets/yt/'+(v.hd?'hd/'+v.id+'.webp':v.id+'.jpg')+'" alt="" width="1280" height="720"><span class="ytp-ov"></span><span class="ytp-play" aria-hidden="true">'+ico('i-play')+'</span></a>';
+  $('#ytpNow').textContent=v.t;
+  $('#ytpList').innerHTML=L.slice(1).map(function(x){return '<li><a class="ytp-i"'+ytA(x)+'><span class="ytp-th"><img src="assets/yt/'+x.id+'.jpg" alt="" loading="lazy"><i>'+ico('i-play')+'</i></span><span class="ytp-t"><b>'+esc(x.t)+'</b></span></a></li>'}).join('');
   if(anim&&window.gsap&&!reduced){gsap.fromTo('#ytpV img',{scale:1.12,opacity:.4},{scale:1,opacity:1,duration:.9,ease:'power3.out'});gsap.fromTo('#ytpNow',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'power3.out'});gsap.from('#ytpList li',{x:30,autoAlpha:0,duration:.5,stagger:.04,ease:'power3.out'})}
 }
-function ytPlay(){var v=YT[YP.tab][YP.i],box=$('#ytpV');if($('iframe',box))return;
-  if(!ytFrame()){if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg"><b>El video se reproduce aquí</b><p>Esta vista previa no permite videos incrustados. En el sitio publicado, el video de YouTube se ve en este mismo recuadro.</p><a class="zbtn zbtn-light" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener"><span class="zbtn-t">Abrir en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>');return}
-  box.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0" title="'+esc(v.t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>');box.classList.add('is-live')}
-document.addEventListener('click',function(e){
-  if(e.target.closest('[data-ytplay]')){ytPlay();return}
-  var b=e.target.closest('[data-yti]');if(b){YP.i=+b.getAttribute('data-yti');$('#ytpV').classList.remove('is-live');renderYT(true);ytPlay();return}
-  var t=e.target.closest('[data-pt]');if(t){YP.tab=t.getAttribute('data-pt');YP.i=0;$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');$('#ytpV').classList.remove('is-live');renderYT(true)}
-});
-document.addEventListener('securitypolicyviolation',function(e){if(/youtube/.test(e.blockedURI||'')){var f=$('#ytpV iframe');if(f)f.remove();$('#ytpV').classList.remove('is-live')}});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
 function moveInd(wrap,ind){var b=$(wrap+' [aria-selected="true"]'),i=$(wrap+' '+ind);if(!b||!i)return;var st={x:b.offsetLeft,width:b.offsetWidth};if(window.gsap&&!reduced)gsap.to(i,Object.assign({duration:.5,ease:'power3.out'},st));else{i.style.transform='translateX('+st.x+'px)';i.style.width=st.width+'px'}}
 
 /* ---------- conócelos: fotos que se deslizan; cada una abre la ficha de la especie ----------

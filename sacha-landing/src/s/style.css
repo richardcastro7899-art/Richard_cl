@@ -239,9 +239,29 @@
 #tmain p button{padding:12px 8px;margin:-12px -4px}
 @media (max-width:899px){.imm-static .imm-ctl .imm-snd,.imm-static .imm-ctl .imm-fs{width:46px;height:46px}}
 
-/* cajón de apadrinar y visor de reels */
+/* cajón de apadrinar */
 #apDr .fld{margin-top:6px}
-#stPause,.st-head div>b+span{display:none!important}
+
+/* el título de cada paso recibe el foco para lectores de pantalla; no es un control */
+.tq:focus,.tq:focus-visible{outline:none;box-shadow:none}
+
+/* reels y videos: portadas que abren la publicación original */
+a.reel{text-decoration:none}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.001);transition:transform 4.5s linear}
+.reel.is-on img{transform:scale(1.07)}
+.reel-b em .ic{fill:none;stroke:currentColor;font-size:18px}
+.reel:focus-visible{outline:3px solid var(--zarena);outline-offset:4px}
+.krl-f{display:flex;justify-content:center;padding-top:22px}
+.ytp-a{position:absolute;inset:0;display:block;color:inherit}
+.ytp-a:hover .ytp-play{background:#fff;scale:1}
+.ytp-a:focus-visible{outline:3px solid var(--zarena);outline-offset:-5px;border-radius:18px}
+.ytp-l{max-height:none;overflow:visible;padding:0}
+.ytp-list{gap:12px}
+.ytp-i{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:background-color .3s}
+.ytp-i:hover{background:rgba(255,255,255,.1)}
+.ytp-i:focus-visible{outline:3px solid var(--zarena);outline-offset:2px}
+.ytp-l>.zbtn{margin-top:22px}
+@media (max-width:560px){.ytp-i{grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:12px}}
 
 /* ---------- barra de acción en celulares ---------- */
 .mbar{display:none}

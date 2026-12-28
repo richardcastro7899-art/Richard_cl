@@ -143,9 +143,10 @@
 <!-- REELS -->
 <section class="zsec zsec-dark" id="reels" aria-labelledby="reelsT">
   <div class="zwrap">
-    <div class="sh"><div><p class="lbl light">Reels</p><h2 class="zt light" id="reelsT">Un minuto para conocerlos</h2></div><p class="sh-p">Videos cortos para reconocer a la fauna que vive cerca de ti y saber qué hacer si la encuentras. También están en TikTok e Instagram.</p></div>
+    <div class="sh"><div><p class="lbl light">Reels</p><h2 class="zt light" id="reelsT">Un minuto para conocerlos</h2></div><p class="sh-p">Escenas reales de nuestro centro y de los rescates. Toca un video para verlo en Instagram o YouTube.</p></div>
   </div>
   <div class="krl" id="krl" aria-roledescription="carrusel" aria-label="Reels en video"><div class="krl-t" id="reelsT2"></div></div>
+  <div class="krl-f"><a class="zbtn zbtn-light" href="https://www.instagram.com/proyectosacha/" target="_blank" rel="noopener" data-follow="instagram"><span class="zbtn-t">Ver más en Instagram</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a></div>
 </section>
 
 <!-- NUESTRA HISTORIA: línea de tiempo que avanza con el scroll -->
@@ -183,7 +184,7 @@
         <h2 class="zt" id="procT">El rescate no termina al llegar</h2>
         <ol class="proc-nav" id="procNav"></ol>
       </div>
-      <div class="proc-r" id="procCards"></div>
+      <div class="proc-r" id="procCards" tabindex="0" role="group" aria-label="Etapas del rescate"></div>
     </div>
   </div>
 </section>
@@ -195,11 +196,11 @@
       <div class="podx-pat" aria-hidden="true"></div>
       <div class="podx-h">
         <div><p class="lbl light">Podcast y casos</p><h2 class="zt light" id="podT">Protegiendo a la fauna silvestre</h2><p class="podx-sub">Conversaciones y casos reales para entender qué pasa con un animal desde que lo rescatamos.</p></div>
-        <div class="podx-h-r"><div class="ptabs" id="ptabs" role="tablist" aria-label="Tipo de video"><button role="tab" aria-selected="true" data-pt="pod">Podcast y entrevistas</button><button role="tab" aria-selected="false" data-pt="cas">Casos en video</button><i class="ptabs-i" aria-hidden="true"></i></div><a class="zbtn zbtn-light" href="#" data-follow="youtube"><span class="zbtn-t">Ver más en YouTube</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a></div>
+        <div class="podx-h-r"><div class="ptabs" id="ptabs" role="tablist" aria-label="Tipo de video"><button role="tab" aria-selected="true" data-pt="pod">Podcast y entrevistas</button><button role="tab" aria-selected="false" data-pt="cas">Casos en video</button><i class="ptabs-i" aria-hidden="true"></i></div></div>
       </div>
       <div class="ytp" id="ytp">
         <div class="ytp-m"><div class="ytp-v" id="ytpV"></div><p class="ytp-now" id="ytpNow" aria-live="polite"></p></div>
-        <div class="ytp-l"><ol class="ytp-list" id="ytpList"></ol></div>
+        <div class="ytp-l"><ol class="ytp-list" id="ytpList"></ol><a class="zbtn zbtn-light" href="https://www.youtube.com/@proyectosacha467" target="_blank" rel="noopener" data-follow="youtube"><span class="zbtn-t">Ver más en YouTube</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a></div>
       </div>
     </div>
   </div>
@@ -303,7 +304,7 @@
 </div>
 
 <!-- BARRA DE ACCIÓN EN CELULARES -->
-<div class="mbar" id="mbar"><button type="button" class="mbar-r" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Reportar un animal</button><a class="mbar-d" href="#ayuda" data-go="ayuda">Donar</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Acciones rápidas"><button type="button" class="mbar-r" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Reportar un animal</button><a class="mbar-d" href="#ayuda" data-go="ayuda">Donar</a></div>
 
 <!-- CAJONES: ficha, guía de reporte, apadrinar -->
 <div class="ficha-bg" id="fichaBg" hidden></div>
@@ -316,14 +317,6 @@
   <div class="drw-h"><div><span class="k">Apadrinar</span><h3 id="apDrT">Apadrina a un paciente</h3></div><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
   <div class="ap" id="ap"></div>
 </aside>
-
-<!-- VISOR DE REELS -->
-<div class="story" id="story-v" role="dialog" aria-modal="true" aria-label="Reel en video" hidden>
-  <button class="st-nav" id="stPrev" aria-label="Reel anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
-  <div class="st-frame" id="stFrame"></div>
-  <button class="st-nav" id="stNext" aria-label="Reel siguiente"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
-  <button class="st-close" id="stClose" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-</div>
 
 <div class="toast" id="toast" role="status"></div>
 <!-- mapa oculto: el módulo de reporte lo usa -->

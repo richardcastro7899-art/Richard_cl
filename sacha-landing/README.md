@@ -134,3 +134,11 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **Lectura**: entradas que terminan antes de llegar a la zona de lectura, secciones fijas más cortas, texto de 15 px o más, zonas táctiles de 44 px o más, foco visible, enlace «Saltar al contenido».
 - **Fotos**: copias livianas en `assets/photos/web/` (`-s` miniatura, `-m` tarjeta, sin sufijo para ver en grande). El pie usa el manglar de `banda.jpg` (David Kaposi, CC BY-NC, iNaturalist).
 - **Código**: `src/s/` (`body.html`, `_page.js`, `_motion.js`, `style.css` como capa sobre `src/r/style.css`). Tras editar los `.js`: `python3 tools/armar_app.py s` y luego `python3 build.py`.
+
+**Reels y videos desde las redes (diciembre 2026).** La web ya no lleva clips de referencia: muestra la portada de publicaciones reales y, al tocarlas, abre el original en Instagram o YouTube.
+- **Añadir uno**: pega el enlace y escribe un título en `src/s/redes.json`, luego ejecuta `python3 tools/actualizar_redes.py`. El programa descarga la portada a `assets/redes/` y arma la página. No hace falta subir el video.
+- **Ver los últimos videos cortos del canal**: `python3 tools/actualizar_redes.py --canal`. Para volver a descargar todas las portadas: `--todas`.
+- Si Instagram no entrega la portada, usa el campo `"portada"` con una imagen propia. `"corte_abajo"` recorta texto que venga escrito en la portada.
+- **Cuentas**: Instagram `@proyectosacha`, YouTube `@proyectosacha467` (el canal enlazado desde proyectosacha.org; `@proyectosacha3474` es uno antiguo con 3 videos de 2018), TikTok `@proyectosacha`.
+- **Podcast y casos**: un video destacado y tres más por pestaña, sin repetir; todos abren YouTube. Se editan en `YT` (`src/s/_page.js`).
+- **Celular**: el carrusel ya no se queda detenido después de tocar un reel o de bajar la página con el dedo encima.
