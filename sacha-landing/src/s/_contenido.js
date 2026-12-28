@@ -1,14 +1,14 @@
 /* ======================  CONTENIDO EDITABLE  ======================
-   Cada sección editable declara aquí su contenido original con CT.def(). Si alguien la cambió desde el editor
-   (s/_editor.js), se usa lo guardado. Todo lo guardado pasa por CT.limpia antes de mostrarse. */
-var CT={base:{},now:{},pinta:{},med:{},mem:{},IA:!!(window.claude&&window.claude.use)};
+   Cada sección editable declara aquí su contenido original con CT.def(). Si el equipo de Sacha la cambió desde el
+   panel (panel/editor.js), se usa lo guardado. Todo lo guardado pasa por CT.limpia antes de mostrarse. */
+var CT={base:{},now:{},pinta:{},g:{},mem:{},IA:!!(window.claude&&window.claude.use),panel:!!window.SACHA_PANEL||/^#panel\b/.test(location.hash)};
 /* última copia vista, para que la página abra directamente con tus cambios */
-if(CT.IA)try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
+try{CT.mem=JSON.parse(localStorage.getItem('sacha-contenido'))||{}}catch(e){CT.mem={}}
 var SECS=['animales','pacientes','videos','reels'];
 
-/* referencias a archivos subidos: a:<id> (Claude), l:<clave> (este navegador) o una ruta dentro de assets/ */
-function esRef(v){return typeof v==='string'&&v.indexOf('..')<0&&(/^a:[\w-]{8,80}$/.test(v)||/^l:[\w-]{4,40}$/.test(v)||/^assets\/[\w\/.-]+\.(webp|jpe?g|png|mp4|webm)$/i.test(v))}
-function med(v){if(!esRef(v))return '';if(v.charAt(0)==='a'&&v.charAt(1)===':')return '/_blob/'+v.slice(2);if(v.charAt(1)===':')return CT.med[v.slice(2)]||'';return v}
+/* referencias a archivos subidos: a:<id> (Claude) o una ruta dentro de assets/ */
+function esRef(v){return typeof v==='string'&&v.indexOf('..')<0&&(/^a:[\w-]{8,80}$/.test(v)||/^assets\/[\w\/.-]+\.(webp|jpe?g|png|mp4|webm)$/i.test(v))}
+function med(v){return !esRef(v)?'':v.charAt(1)===':'?'/_blob/'+v.slice(2):v}
 function ytId(s){s=String(s||'').trim();var m=/^[\w-]{11}$/.exec(s)||/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(s);return m?m[1]||m[0]:''}
 function igId(s){var m=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]{5,40})/.exec(String(s||'').trim());return m?m[1]:''}
 
@@ -24,7 +24,7 @@ function igId(s){var m=/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/(?:[\w.]+
     animales:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,60).map(ob).map(function(x){return {f:clave(x.f),t:tx(x.t,40),sci:tx(x.sci,60),k:tx(x.k,160),d:tx(x.d,420),do:lin(x.do),dont:lin(x.dont),ani:clave(x.ani)||'nose',pos:pos(x.pos),foto:esRef(x.foto)?x.foto:'',cred:tx(x.cred,120)}}).filter(function(x){return x.t})})},
     pacientes:function(c){return {lista:arr(c.lista,40).map(ob).map(function(x){return {n:tx(x.n,40),sp:tx(x.sp,40),story:tx(x.story,260),pos:pos(x.pos),foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.n})}},
     videos:function(c,b){var u={};return Object.assign(cab(c,b),{grupos:arr(c.grupos,4).map(ob).map(function(g,i){var n=tx(g.n,30)||'Lista '+(i+1);while(u[n])n+=' ';u[n]=1;return {n:n,l:arr(g.l,24).map(ob).map(function(x){return {id:ytId(x.id),t:tx(x.t,120)||'Video',foto:esRef(x.foto)?x.foto:''}}).filter(function(x){return x.id})}})})},
-    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:''}}).filter(function(x){return x.id})})}
+    reels:function(c,b){return Object.assign(cab(c,b),{lista:arr(c.lista,30).map(ob).map(function(x){var id=igId(x.url);return {id:id,url:id?'https://www.instagram.com/reel/'+id+'/':'',t:tx(x.t,90)||'Reel de Proyecto Sacha',foto:esRef(x.foto)?x.foto:'',vid:esRef(x.vid)?x.vid:'',solo:x.solo===true}}).filter(function(x){return x.id})})}
   };
 })();
 CT.def=function(k,base,pinta){CT.base[k]=CT.limpia[k](base,base);CT.pinta[k]=pinta;CT.now[k]=CT.mem[k]?CT.limpia[k](CT.mem[k],CT.base[k]):CT.base[k];return CT.now[k]};

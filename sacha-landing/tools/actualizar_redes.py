@@ -6,7 +6,8 @@
 
 Reels: guarda en assets/redes/ un fragmento corto y sin sonido, que se reproduce al pasar por el centro,
 su portada y una copia completa con sonido (completo/), que se ve donde no se puede abrir el reproductor de Instagram. Campos opcionales, en segundos:
-"desde" (inicio del fragmento), "dura" (8 si no se indica) y "portada_en" (momento de la portada).
+"desde" (inicio del fragmento), "dura" (8 si no se indica), "portada_en" (momento de la portada) y
+"quita" ([desde, hasta] dentro del fragmento: una parte que se salta, por ejemplo un destello).
 "corte_arriba" y "corte_abajo" recortan una parte de la imagen, de 0 a 1.
 Si Instagram no entrega el video, guarda el archivo original como originales/<código del reel>.mp4.
 
@@ -60,7 +61,9 @@ def reel(r, id, vid, img, todo):
         if fuente:
             ajuste = f'crop=iw:ih*{1 - ar - ab}:0:ih*{ar},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1'
             desde = r.get('desde', 0)
-            ffmpeg('-ss', str(desde), '-i', fuente, '-t', str(r.get('dura', 8)), '-an', '-vf', ajuste + ',fps=30',
+            q = r.get('quita')
+            salto = f",select='not(between(t,{q[0]},{q[1]}))',setpts=N/30/TB" if q else ''
+            ffmpeg('-ss', str(desde), '-t', str(r.get('dura', 8)), '-i', fuente, '-an', '-vf', ajuste + ',fps=30' + salto,
                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', vid)
             cuadro = os.path.join(tmp, 'c.png')
             ffmpeg('-ss', str(desde + r.get('portada_en', 0)), '-i', fuente, '-frames:v', '1', '-vf', ajuste, cuadro)

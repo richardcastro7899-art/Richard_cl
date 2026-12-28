@@ -142,10 +142,13 @@ Misma identidad que la versión II (que se conserva intacta), con cambios de exp
 - **Ver los últimos videos del canal**: `python3 tools/actualizar_redes.py --canal`. Para volver a descargar todo: `--todas`.
 - **Cuentas**: Instagram `@proyectosacha`, YouTube `@proyectosacha467` (el canal enlazado desde proyectosacha.org; `@proyectosacha3474` es uno antiguo con 3 videos de 2018), TikTok `@proyectosacha`.
 
-**Editar sin tocar código (diciembre 2026).** Animales, pacientes, videos y reels tienen un botón «Editar» en su sección. Se puede cambiar, añadir, quitar y ordenar; los cambios se ven al momento y quedan al pulsar «Guardar».
-- **Quién ve los botones**: en Claude, el dueño y los editores del enlace; en el computador, quien abre el archivo o `localhost`; en la web publicada, quien añade `#editar` a la dirección. `#editar` no es una contraseña: lo que se edita así se guarda solo en ese navegador y no cambia la web de los demás.
-- **Dónde se guarda**: en Claude, en la base de datos del enlace (`sitio/<sección>`); fuera de Claude, en el navegador.
-- **Pasar los cambios a la web publicada**: «Descargar los cambios» entrega `contenido-sacha.zip` con `contenido.json` y `assets/editor/`. Se descomprime dentro de la carpeta del sitio. La página lee `contenido.json` al abrir desde una dirección http(s); `{}` significa contenido original.
-- **Código**: `src/s/_contenido.js` (datos y limpieza), `src/s/_editor.js` (panel).
+**Panel privado del equipo (diciembre 2026).** La página pública no tiene botones ni código de edición. El equipo de Sacha entra a un panel con usuario y contraseña, ve la misma web y toca lo que quiere cambiar: animales, pacientes, videos y reels.
+- **Entrar**: `https://<dirección de la web>/panel.php`. La página pública no enlaza al panel.
+- **Instalar**: `python3 tools/armar_sitio.py <carpeta> --zip` prepara todo lo que se sube al hosting. Necesita PHP 7.4 o superior, sin base de datos (el WordPress actual de la fundación ya usa PHP). La primera vez, `panel.php` pide el código que él mismo escribe en `panel/datos/codigo.php`: solo puede leerlo quien tiene acceso al hosting. Con ese código se crea la primera cuenta.
+- **Equipo**: desde el panel se añaden personas, se cambian contraseñas y se quitan accesos (la persona queda fuera al instante). Si nadie recuerda la contraseña, se borra `panel/datos/usuarios.php` en el hosting y se vuelve a crear la primera cuenta.
+- **Pegar el enlace basta**: el panel trae el título de YouTube y el título, la portada y el video del reel. Si el reel usa música comercial, Instagram no deja verlo fuera de su app: el panel lo avisa y pide el archivo original. Los videos pueden pesar hasta 30 MB.
+- **Dónde se guarda**: textos y orden en `contenido.json`, fotos y videos en `assets/editor/`, cuentas en `panel/datos/` (contraseñas cifradas; no se pueden abrir desde la web ni se suben a este repositorio). Al actualizar la web, el paquete no toca esos archivos.
+- **En Claude**: el enlace del artifact con `#panel` abre el mismo editor solo a quien puede editar el artifact. Ahí se guarda en la base de datos del artifact, y «Descargar los cambios» entrega un zip para la web de la fundación.
+- **Código**: `panel.php` (acceso, equipo, guardado y archivos), `panel/editor.js` y `panel/editor.css` (editor), `src/s/_contenido.js` (datos y limpieza), `src/s/_carga.js` (lee lo guardado).
 
 - **Celular**: el carrusel ya no se queda detenido después de tocar un reel o de bajar la página con el dedo encima.

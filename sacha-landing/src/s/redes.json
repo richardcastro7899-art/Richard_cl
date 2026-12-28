@@ -5,10 +5,11 @@
     "tiktok": "https://www.tiktok.com/@proyectosacha"
   },
   "reels": [
-    {"enlace": "https://www.instagram.com/reel/ChhfCvXj5zw/", "titulo": "Curamos a un ocelote herido en Bucay", "desde": 19.2, "dura": 7.5, "portada_en": 0.4},
-    {"enlace": "https://www.instagram.com/reel/CY6aKp5qkU0/", "titulo": "Un cuchucho rescatado en la terminal terrestre", "desde": 0, "dura": 4.6, "portada_en": 3.1},
+    {"enlace": "https://www.instagram.com/reel/Dg6Wo-fofyD/", "titulo": "Bebés que se recuperan en la incubadora", "desde": 30.15, "dura": 4.55, "portada_en": 3.35, "quita": [2.1, 3.1]},
     {"enlace": "https://www.instagram.com/reel/DhVROurs6fj/", "titulo": "Volvimos a Mamey, en la parroquia Progreso", "desde": 14.2, "dura": 8.5, "portada_en": 0.6},
-    {"enlace": "https://www.instagram.com/reel/Cj716YmDNKZ/", "titulo": "Un ave rapaz rescatada en Matilde Esther", "desde": 17.4, "dura": 7.8, "portada_en": 6.6},
+    {"enlace": "https://www.instagram.com/reel/DgYzwF0xODj/", "titulo": "¿Qué hacer si encuentras un volantón?", "desde": 69.0, "dura": 7.8, "portada_en": 0.25},
+    {"enlace": "https://www.instagram.com/reel/Dg5jylioW-w/", "titulo": "Más de 3 km de lodo para llegar a los animales", "desde": 25.25, "dura": 3.7, "portada_en": 0.45},
+    {"enlace": "https://www.instagram.com/reel/ChhfCvXj5zw/", "titulo": "Curamos a un ocelote herido en Bucay", "desde": 19.2, "dura": 7.5, "portada_en": 0.4},
     {"enlace": "https://www.instagram.com/reel/C68pvS0tc30/", "titulo": "Un mono afectado por los cambios de temperatura", "desde": 0, "dura": 5.2, "portada_en": 3.0}
   ],
   "videos": {

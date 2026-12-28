@@ -3,7 +3,7 @@
    Los videos son el eje: portada en video, video institucional que se abre con el scroll, reels en carrusel
    continuo, videos del canal de YouTube. Alrededor: historia en línea de tiempo, proceso por etapas, galería,
    donar y apadrinar, y la guía para quien encuentra un animal.
-   Animales, pacientes, videos y reels se cambian desde la propia página, con los botones «Editar» (s/_editor.js).
+   Animales, pacientes, videos y reels los cambia el equipo de Sacha desde el panel (panel.php, panel/editor.js).
    Aquí quedan TL (línea de tiempo), CAUSES y DAMT (donación), PLANS (apadrinamiento) y el contenido original. */
 /* Las redes y los reels salen de REDES (src/s/redes.json + tools/actualizar_redes.py) */
 Object.keys(REDES.cuentas).forEach(function(k){NETS[k].url=REDES.cuentas[k]});
@@ -18,7 +18,7 @@ function nf(n){return Math.round(n).toLocaleString('es-EC')}
 var PRE={done:false,cbs:[]};
 function onPreDone(f){if(PRE.done)f();else PRE.cbs.push(f)}
 (function(){var el=$('#pre'),de=document.documentElement,t0=0,MIN=900,MAX=3800,loaded=document.readyState==='complete',out=false;
-  if(!el){PRE.done=true;return}
+  if(!el||CT.panel){PRE.done=true;if(el)el.remove();return}
   de.classList.add('pre-on');addEventListener('load',function(){loaded=true});
   function finish(){if(out)return;out=true;
     var done=function(){PRE.done=true;PRE.cbs.splice(0).forEach(function(f){f()})},end=function(){de.classList.remove('pre-on');el.hidden=true};
@@ -179,15 +179,17 @@ function reelTo(target){if(window.gsap&&!reduced){R.tw=gsap.to(R,{pos:target,dur
 })();
 
 /* ---------- visor de reels: el reproductor oficial de Instagram dentro de la página ----------
-   Donde no se permite incrustar Instagram (la vista previa de Claude), se ve nuestra copia del video. */
+   Donde no se permite incrustar Instagram (la vista previa de Claude), se ve nuestra copia del video.
+   «solo»: Instagram no deja reproducirlo fuera de su app (usa música comercial). */
 var RV=-1,rvLast=null;
 function rvPlay(x){
+  if(x.solo){rvOwn();return}
   var im=rImg(x);$('#rv').classList.remove('is-own');
   $('#rvV').innerHTML=(im?'<img src="'+esc(im)+'" alt="">':'')+'<iframe src="https://www.instagram.com/p/'+x.id+'/embed/" title="Reel de Instagram: '+esc(x.t)+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling="no"></iframe>';
   var f=$('#rvV iframe');f.addEventListener('load',function(){f.classList.add('is-on')})}
 function rvOwn(){
-  if(RV<0||!$('#rvV iframe'))return;var x=R.list[RV],b=RB[x.id]||{},v=med(x.vid)||b.full||b.vid,im=rImg(x);$('#rv').classList.add('is-own');
-  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<p class="igv-msg">El reproductor de Instagram no se pudo abrir aquí.</p>'}
+  var x=R.list[RV],b=RB[x.id]||{},v=med(x.vid)||b.full||b.vid,im=rImg(x);$('#rv').classList.add('is-own');
+  $('#rvV').innerHTML=v?'<video controls autoplay playsinline loop src="'+esc(v)+'"'+(im?' poster="'+esc(im)+'"':'')+'></video>':(im?'<img src="'+esc(im)+'" alt="">':'')+'<p class="igv-msg">'+(x.solo?'Este reel se ve en Instagram.':'El reproductor de Instagram no se pudo abrir aquí.')+'</p>'}
 function openRv(i){
   var was=RV<0,n=R.list.length;if(!n)return;RV=(i+n)%n;var x=R.list[RV];if(was)rvLast=document.activeElement;
   $('#rvT').textContent=x.t;$('#rvIg').href=x.url;$$('#rv [data-rv]').forEach(function(b){b.hidden=n<2});rvPlay(x);
@@ -229,7 +231,7 @@ function ytPlay(v){
 }
 /* donde no se permite incrustar YouTube (archivo abierto sin servidor o vista previa), queda el enlace directo */
 function ytMsg(){var box=$('#ytpV'),f=$('iframe',box);if(f)f.remove();YP.on=false;if(!$('.ytp-msg',box))box.insertAdjacentHTML('beforeend','<div class="ytp-msg" role="status"><p>El reproductor de YouTube no se pudo abrir aquí.</p><a class="zbtn zbtn-light" href="'+ytUrl(YP.v)+'" target="_blank" rel="noopener"><span class="zbtn-t">Ver en YouTube</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></a></div>')}
-document.addEventListener('securitypolicyviolation',function(e){var u=e.blockedURI||'';if(!/frame|child|default/.test(e.effectiveDirective||e.violatedDirective||'frame'))return;if(/youtube/.test(u))ytMsg();if(/instagram/.test(u))rvOwn()});
+document.addEventListener('securitypolicyviolation',function(e){var u=e.blockedURI||'';if(!/frame|child|default/.test(e.effectiveDirective||e.violatedDirective||'frame'))return;if(/youtube/.test(u))ytMsg();if(/instagram/.test(u)&&RV>=0&&$('#rvV iframe'))rvOwn()});
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-yt]');if(a){var id=a.getAttribute('data-yt');YP.g.some(function(g){return g.l.some(function(x){if(x.id===id){ytPlay(x);return true}})});return}
   var t=e.target.closest('[data-pt]');if(!t)return;YP.tab=+t.getAttribute('data-pt');$$('#ptabs [data-pt]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});moveInd('#ptabs','.ptabs-i');renderYT(true)});
@@ -367,7 +369,6 @@ $('#zSoc').innerHTML=Object.keys(NETS).map(function(k){var n=NETS[k];return '<a 
 renderReels();renderVideos();renderDon();onScroll();
 document.addEventListener('click',function(e){var b=e.target.closest('[data-loc]');if(!b)return;var k=b.getAttribute('data-loc');$$('#locMap [data-loc]').forEach(function(x){x.setAttribute('aria-selected',String(x.getAttribute('data-loc')===k))});if(b.classList.contains('loc-see')&&innerWidth<900)$('#locMap').scrollIntoView({behavior:'smooth',block:'center'});$$('#locMap .loc-layer').forEach(function(l){l.classList.toggle('is-on',l.getAttribute('data-layer')===k)})});
 (function(){var m=$('#locMap');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(m)})();
-window.__sacha={R:R,gal:row1,pat:patLoop,CT:CT};
 addEventListener('load',function(){layoutReels();moveInd('#ptabs','.ptabs-i');moveInd('#atabs','i')});
 var rz2=0;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(function(){moveInd('#ptabs','.ptabs-i');moveInd('#atabs','i')},150)});
 
