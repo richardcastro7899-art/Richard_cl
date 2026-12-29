@@ -29,6 +29,8 @@ const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 const corta = (t, n) => [...t].slice(0, n).join('');
 const txt = (v, n) => typeof v === 'string' ? corta(v.replace(/\s+/g, ' ').trim(), n) : '';
 const json = (d, c = 200) => new Response(JSON.stringify(d), { status: c, headers: { ...GENERALES, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+/* de qué conexión viene: en IPv6 cuenta la red entera de una casa u oficina, que puede cambiar de dirección cuantas veces quiera */
+function conexion(r) { const ip = r.headers.get('CF-Connecting-IP') || ''; if (!ip.includes(':')) return ip; const [a, b] = ip.split('::'), x = a.split(':').filter(Boolean), y = (b || '').split(':').filter(Boolean); return [...x, ...Array(Math.max(0, 8 - x.length - y.length)).fill('0'), ...y].slice(0, 4).join(':'); }
 /* compara sin revelar por el tiempo cuánto se parecen */
 async function iguales(a, b) { const [x, y] = await Promise.all([huella(String(a)), huella(String(b))]); let d = 0; for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i); return d === 0; }
 
@@ -37,7 +39,8 @@ function entrega(r, tam, tipo, cabeceras, lee) {
   const h = new Headers({ ...GENERALES, ...cabeceras, 'Content-Type': tipo, 'Accept-Ranges': 'bytes' });
   let a = 0, b = tam - 1, c = 200;
   const m = /^bytes=(\d*)-(\d*)$/.exec(r.headers.get('Range') || '');
-  if (m && (m[1] || m[2])) {
+  const igual = r.headers.get('If-Range');   // si el archivo cambió mientras se veía, se envía entero
+  if (m && (m[1] || m[2]) && (!igual || igual === h.get('ETag'))) {
     if (m[1]) { a = +m[1]; if (m[2]) b = Math.min(+m[2], b); } else a = Math.max(0, tam - +m[2]);
     if (a > b) { h.set('Content-Range', 'bytes */' + tam); return new Response(null, { status: 416, headers: h }); }
     c = 206; h.set('Content-Range', `bytes ${a}-${b}/${tam}`);
@@ -60,9 +63,9 @@ function noEsta(r, env) { return new Response(r.method === 'HEAD' ? null : TEXTO
 async function publico(r, env, u, ruta) {
   const n = ruta === '/' ? 'index.html' : ruta.slice(1), x = Object.hasOwn(ARCHIVOS, n) ? ARCHIVOS[n] : null;
   if (!x || n === '404.html') return noEsta(r, env);
-  const [marca, tam, tipo] = x, sello = `"${marca}"`;
+  const [marca, tam, tipo] = x, sello = (/^(text|image\/svg)/.test(tipo) ? 'W/' : '') + `"${marca}"`;   // «W/»: al comprimir un texto, Cloudflare solo conserva así la marca
   const cab = { ...prueba(env), ETag: sello, 'Cache-Control': n === 'index.html' ? 'no-cache' : u.searchParams.has('v') || n.endsWith('.woff2') ? 'public, max-age=31536000, immutable' : 'public, max-age=86400, stale-while-revalidate=2592000' };
-  if ((r.headers.get('If-None-Match') || '').replace(/W\//g, '').split(/\s*,\s*/).includes(sello)) return new Response(null, { status: 304, headers: { ...GENERALES, ...cab } });
+  if ((r.headers.get('If-None-Match') || '').replace(/W\//g, '').split(/\s*,\s*/).includes(`"${marca}"`)) return new Response(null, { status: 304, headers: { ...GENERALES, ...cab } });
   if (Object.hasOwn(TEXTOS, n)) return new Response(r.method === 'HEAD' ? null : TEXTOS[n], { headers: { ...GENERALES, ...cab, 'Content-Type': tipo } });
   return entrega(r, tam, tipo, cab, async en => { const i = Math.floor(en / TROZO), b = await env.WEB.get(`f:${marca}:${i}`, { type: 'arrayBuffer', cacheTtl: 86400 }); return b && [b, i * TROZO]; });
 }
@@ -201,12 +204,12 @@ export class Sacha extends DurableObject {
     return this.va('', `sacha=${c}; Path=/${this.env.ENTRADA}; HttpOnly; Secure; SameSite=Lax`);
   }
   va(a = '', galleta) { const h = new Headers({ Location: `/${this.env.ENTRADA}${a}`, 'Cache-Control': 'no-store' }); if (galleta) h.append('Set-Cookie', galleta); return new Response(null, { status: 303, headers: h }); }
-  /* intentos: 6 por persona y 20 por conexión cada 15 minutos. Se cuentan antes de comprobar, para que varios a la vez no se cuelen */
+  /* intentos cada 15 minutos: 6 por persona y conexión, 20 por conexión y 40 por persona desde cualquier parte. Se cuentan antes de comprobar, para que varios a la vez no se cuelen */
   async frena(r, u) {
-    const ip = r.headers.get('CF-Connecting-IP') || '', k = [await huella(ip + '|' + u), await huella(ip)]; this.sql.exec('DELETE FROM intentos WHERE t<?', ahora() - 900);
-    if (this.uno('SELECT count(*) AS n FROM intentos WHERE k=?', k[0]).n >= 6 || this.uno('SELECT count(*) AS n FROM intentos WHERE k=?', k[1]).n >= 20) throw new Aviso('Demasiados intentos. Espera 15 minutos y vuelve a probar.');
+    const ip = conexion(r), k = [await huella(ip + '|' + u), await huella(ip), await huella('|' + u)], n = [6, 20, 40]; this.sql.exec('DELETE FROM intentos WHERE t<?', ahora() - 900);
+    if (k.some((x, i) => this.uno('SELECT count(*) AS n FROM intentos WHERE k=?', x).n >= n[i])) throw new Aviso('Demasiados intentos. Espera 15 minutos y vuelve a probar.');
     for (const x of k) this.sql.exec('INSERT INTO intentos(k,t) VALUES(?,?)', x, ahora());
-    return () => { this.sql.exec('DELETE FROM intentos WHERE k=?', k[0]); this.sql.exec('DELETE FROM intentos WHERE i=(SELECT max(i) FROM intentos WHERE k=?)', k[1]); };   // acertó: se olvidan
+    return () => { for (const x of [k[0], k[2]]) this.sql.exec('DELETE FROM intentos WHERE k=?', x); this.sql.exec('DELETE FROM intentos WHERE i=(SELECT max(i) FROM intentos WHERE k=?)', k[1]); };   // acertó: se olvidan
   }
   porVer() { return this.uno("SELECT count(*) AS n FROM mensajes WHERE ok=0 AND aut<>'van'").n; }   // mensajes sin atender
 
@@ -274,7 +277,7 @@ export class Sacha extends DurableObject {
     try {
       if (ruta === '/contenido.json') {
         const v = this.uno("SELECT v FROM ajustes WHERE k='version'")?.v, d = this.contenido(); if (!v || !Object.keys(d).length) return new Response(null, { status: 204, headers: { ...GENERALES, 'Cache-Control': 'no-cache' } });
-        const h = { ...GENERALES, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: `"${v}"` };
+        const h = { ...GENERALES, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: `W/"${v}"` };
         return (r.headers.get('If-None-Match') || '').includes(`"${v}"`) ? new Response(null, { status: 304, headers: h }) : new Response(JSON.stringify(d), { headers: h });
       }
       if (ruta.startsWith('/assets/editor/')) return this.sirve(r, ruta.slice(1), { 'Cache-Control': 'public, max-age=31536000, immutable' }) || new Response(null, { status: 404 });
@@ -311,7 +314,7 @@ export class Sacha extends DurableObject {
       const t = tel(), x = parseInt(f.get('monto'), 10) || 0; if (x < 1 || x > 99999) throw new Aviso('Elige un monto.');
       Object.assign(m, { tipo: 'apadrina', paciente: pide(txt(f.get('paciente'), 40), 'Elige a un paciente.'), especie: txt(f.get('especie'), 40), monto: x, tel: t });
     } else throw new Aviso('Petición no válida.');
-    const ip = await huella(r.headers.get('CF-Connecting-IP') || '');
+    const ip = await huella(conexion(r));
     this.junto(() => {   // contra el abuso: 8 envíos por conexión cada 15 minutos y 200 al día en total
       this.sql.exec('DELETE FROM envios WHERE t<?', ahora() - 86400); const n = (q, ...v) => this.uno('SELECT count(*) AS n FROM ' + q, ...v).n;
       if (n('envios WHERE k=? AND t>?', ip, ahora() - 900) >= POR_PERSONA || n('envios') >= POR_DIA) throw new Aviso('Recibimos muchos mensajes seguidos desde tu conexión. Escríbenos por WhatsApp, por favor.');
@@ -382,7 +385,7 @@ export class Sacha extends DurableObject {
         const f = await forma(), q = String(f?.get('que') ?? ''), w = txt(f?.get('usuario'), 80).toLowerCase(), jefa = gente[0].u;
         if (q === 'nueva') { const n = await personaNueva(f, true); if (this.uno('SELECT 1 FROM usuarios WHERE u=?', n.u)) throw new Aviso('Ese usuario ya existe.'); this.sql.exec('INSERT INTO usuarios(u,n,c,sello,tmp) VALUES(?,?,?,?,1)', n.u, n.n, n.c, azar(16)); }
         else if (q === 'quita') { if (w === yo.u) throw new Aviso(yo.jefa ? 'La cuenta de la administradora no se puede quitar.' : 'No puedes quitarte a ti. Pídeselo a otra persona del equipo.'); if (w === jefa) throw new Aviso('Nadie puede quitar a la administradora.'); this.junto(() => { this.sql.exec('DELETE FROM usuarios WHERE u=?', w); this.sql.exec('DELETE FROM sesiones WHERE u=?', w); }); }
-        else if (q === 'clave') { if (w === jefa && !yo.jefa) throw new Aviso('Solo la administradora puede cambiar su contraseña.'); const p = this.uno('SELECT * FROM usuarios WHERE u=?', w); if (!p) throw new Aviso('Esa persona ya no tiene acceso.'); const suya = w === yo.u; this.cambiaClave(p, await cifra(claveBien(f.get('clave'))), suya ? 0 : 1, suya ? yo.id : ''); }
+        else if (q === 'clave') { if (w === jefa && !yo.jefa) throw new Aviso('Solo la administradora puede cambiar su contraseña.'); const p = this.uno('SELECT * FROM usuarios WHERE u=?', w); if (!p) throw new Aviso('Esa persona ya no tiene acceso.'); const suya = w === yo.u; this.cambiaClave(p, await cifra(claveBien(f.get('clave'))), suya && f.get('temporal') !== '1' ? 0 : 1, suya ? yo.id : ''); }
         else if (post) throw new Aviso('Petición no válida.');
         return json({ dicho: { nueva: 'Persona añadida. Pásale la dirección de esta página, su usuario y su contraseña: al entrar elegirá una propia.', quita: 'Acceso quitado.', clave: w === yo.u ? 'Contraseña cambiada.' : 'Contraseña cambiada. Al entrar elegirá una propia.' }[q] || '', gente: this.gente().map((x, i) => ({ u: x.u, n: x.n, yo: x.u === yo.u, adm: i === 0 })) });
       }
