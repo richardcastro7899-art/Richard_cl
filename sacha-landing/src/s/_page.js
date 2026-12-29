@@ -8,7 +8,7 @@
 /* Las redes y los reels salen de REDES (src/s/redes.json + tools/actualizar_redes.py) */
 Object.keys(REDES.cuentas).forEach(function(k){NETS[k].url=REDES.cuentas[k]});
 function openStory(){go('reels')}
-var BANK=[['Banco','Banco Internacional'],['Cuenta corriente','1400625249'],['A nombre de','Fundación Proyecto Sacha'],['Comprobante a','donaciones.tc@proyectosacha.org']];
+var BANK=[['Banco','Banco Internacional'],['Cuenta corriente','1400625249'],['A nombre de','Fundación Proyecto Sacha'],['Correo','donaciones.tc@proyectosacha.org']];
 /* fotos livianas (webp): -s para miniaturas, -m para tarjetas, sin sufijo para verlas en grande */
 function web(k,z){return 'assets/photos/web/'+k+(z?'-'+z:'')+'.webp'}
 function nf(n){return Math.round(n).toLocaleString('es-EC')}
@@ -246,7 +246,7 @@ document.addEventListener('click',function(e){
 function moveInd(wrap,ind){var b=$(wrap+' [aria-selected="true"]'),i=$(wrap+' '+ind);if(!b||!i)return;var st={x:b.offsetLeft,width:b.offsetWidth};if(window.gsap&&!reduced)gsap.to(i,Object.assign({duration:.5,ease:'power3.out'},st));else{i.style.transform='translateX('+st.x+'px)';i.style.width=st.width+'px'}}
 
 /* ---------- conócelos: fotos que se deslizan; cada una abre la ficha de la especie ----------
-   Solo especies identificadas en la foto. Los pasos «Haz esto / No hagas esto» salen de FICHAS (n/_tool.js) o de do/dont. */
+   Solo especies identificadas en la foto. Los pasos «Haz esto / No hagas esto» salen de FICHAS (s/_tool.js) o de do/dont. */
 var SP=[];
 CT.def('animales',{titulo:$('#galT').textContent,texto:$('#galP').textContent,lista:[
  {id:'zarigueya',t:'Zarigüeya',sci:'Didelphis marsupialis',k:'No es una amenaza: casi siempre se va sola de noche.',d:'Come insectos, frutas y carroña. Ayuda a controlar plagas y a dispersar semillas.'},
@@ -255,10 +255,10 @@ CT.def('animales',{titulo:$('#galT').textContent,texto:$('#galP').textContent,li
  {id:'serpiente',t:'Boa',sci:'Boa imperator',k:'No es venenosa, pero a simple vista no puedes saberlo. Aléjate.',d:'Atrapa a sus presas apretándolas, sobre todo roedores y aves.'},
  {id:'perezoso',t:'Perezoso',sci:'Bradypus variegatus',k:'En el suelo corre peligro. Mantén lejos a perros y personas.',d:'Pasa casi toda su vida en los árboles. Los cables, las vías y los perros son sus mayores riesgos.'},
  {id:'aves',t:'Loro',sci:'Pionus menstruus',k:'Muchos loros son víctimas del tráfico. No los compres.',d:'Su lugar es en libertad, con su bandada. Comprar uno alimenta el negocio.'},
- {id:'mono',t:'Mono aullador',sci:'Alouatta palliata',k:'Si está en el suelo o en la ciudad, algo le pasó. Avísanos.',d:'Se oye mucho antes de verse. Hemos atendido a varios con desnutrición y lesiones.'},
- {id:'ocelote',t:'Ocelote',sci:'Leopardus pardalis',k:'Aléjate despacio, sin correr, y avísanos.',d:'Es un felino nocturno, la especie de Sacha. La mascotización y los perros sueltos lo ponen en riesgo.'},
+ {id:'mono',t:'Mono aullador',sci:'Alouatta palliata',k:'Si está en el suelo o en la ciudad, algo le pasó. Llama al 911.',d:'Se oye mucho antes de verse. Hemos atendido a varios con desnutrición y lesiones.'},
+ {id:'ocelote',t:'Ocelote',sci:'Leopardus pardalis',k:'Aléjate despacio, sin correr, y llama al 911.',d:'Es un felino nocturno, la especie de Sacha. La mascotización y los perros sueltos lo ponen en riesgo.'},
  {id:'tamandua',t:'Oso hormiguero',sci:'Tamandua mexicana',k:'Si se para en dos patas, se está defendiendo. Dale espacio.',d:'Come hormigas y termitas, y trepa con ayuda de su cola. Los perros de la ciudad suelen herirlo.',ani:'grande',
-  do:['Mantén lejos a los perros: son su mayor peligro en la ciudad.','Avisa al equipo con una foto y la ubicación exacta.'],dont:['No intentes cargarlo: tiene garras fuertes.','No le des comida.']},
+  do:['Mantén lejos a los perros: son su mayor peligro en la ciudad.','Llama al 911 y di dónde está, con una calle y una referencia.'],dont:['No intentes cargarlo: tiene garras fuertes.','No le des comida.']},
  {id:'cocodrilo',t:'Cocodrilo',sci:'Crocodylus acutus',k:'Es peligroso. Mantente lejos del agua y de la orilla.',d:'Vive en los manglares y esteros del golfo de Guayaquil. Siempre estuvo aquí: la ciudad llegó después.'},
  {id:'sapo',t:'Sapo',sci:'Rhinella marina',k:'Déjalo seguir su camino y aleja a tus mascotas.',d:'Aparece en patios y jardines cuando llueve. Su piel tiene toxinas: no lo toques.'},
  {id:'caiman',t:'Caimán',sci:'Caiman crocodilus',k:'Puede morder. Obsérvalo siempre a distancia.',d:'Vive en ríos, lagunas y pantanos. Es más pequeño que el cocodrilo.'}
@@ -278,7 +278,7 @@ function renderSP(){
 }
 var FX=-1,fxLast=null;
 function lst(a,ic){return '<ul class="'+ic[1]+'">'+a.map(function(x){return '<li>'+ico(ic[0])+'<span>'+esc(x)+'</span></li>'}).join('')+'</ul>'}
-function fxHTML(g){return '<h2 id="fxT">'+esc(g.t)+'</h2>'+(g.sci?'<p class="fx-sci">'+esc(g.sci)+'</p>':'')+(g.k?'<p class="fx-k">'+esc(g.k)+'</p>':'')+(g.d?'<p class="fx-d">'+esc(g.d)+'</p>':'')+(g.do.length+g.dont.length?'<div class="fx-c">'+(g.do.length?'<div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div>':'')+(g.dont.length?'<div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div>':'')+'</div>':'')+'<p class="fx-911">Si hay riesgo para personas, llama al <a href="tel:911">911</a>.</p>'}
+function fxHTML(g){return '<h2 id="fxT">'+esc(g.t)+'</h2>'+(g.sci?'<p class="fx-sci">'+esc(g.sci)+'</p>':'')+(g.k?'<p class="fx-k">'+esc(g.k)+'</p>':'')+(g.d?'<p class="fx-d">'+esc(g.d)+'</p>':'')+(g.do.length+g.dont.length?'<div class="fx-c">'+(g.do.length?'<div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div>':'')+(g.dont.length?'<div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div>':'')+'</div>':'')+'<p class="fx-911">Si está herido o hay riesgo para personas, llama primero al <a href="tel:911">911</a>. En Guayaquil, si no es urgente, al <a href="tel:181">181</a>.</p>'}
 function openFx(i,dir){var was=FX<0;FX=(i+SP.length)%SP.length;var g=SP[FX],im=$('#fxImg'),u=spImg(g);
   if(was)fxLast=document.activeElement;
   im.hidden=!u;if(u)im.src=u;im.alt=g.t+(g.sci?' ('+g.sci+')':'');im.style.objectPosition=g.pos;$('#fxCred').textContent=g.cred;$('#fxCred').hidden=!g.cred;
@@ -294,7 +294,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-sp-no]')){openTool(-1,aniIdx('nose'));return}
   if(FX<0)return;
   var n=e.target.closest('[data-fx]');if(n){openFx(FX+ +n.getAttribute('data-fx'));return}
-  if(e.target.closest('#fxRep')){var a=aniIdx(SP[FX].ani);closeFx();openTool(-1,a);return}
+  if(e.target.closest('#fxRep')){var g=SP[FX];closeFx();openTool(-1,aniIdx(g.ani));T.sp=g.t;renderTool(false);return}
   if(e.target.closest('#fxX')||e.target===$('#fx'))closeFx()});
 document.addEventListener('keydown',function(e){if(FX<0)return;if(e.key==='Escape')closeFx();if(e.key==='ArrowRight')openFx(FX+1);if(e.key==='ArrowLeft')openFx(FX-1);
   if(e.key==='Tab'){var els=$$('#fx button,#fx a').filter(function(x){return x.offsetParent!==null}),a=els[0],z=els[els.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -327,7 +327,7 @@ document.addEventListener('click',function(e){
 });
 $('#donOther').addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,5);D.other=this.value;renderDon()});
 function bancoHTML(){return '<dl>'+BANK.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'<button class="cpy" type="button" data-copyv="'+esc(r[1])+'" aria-label="Copiar '+esc(r[0])+'">'+ico('i-copy')+'</button></dd></div>'}).join('')+'</dl><button class="bank-all" type="button" data-bank-all>'+ico('i-copy')+'Copiar todos los datos</button>'}
-$('#donGo').addEventListener('click',function(){var b=$('#donBank');b.innerHTML='<p class="bank-h">Recibimos donaciones por transferencia bancaria.</p>'+bancoHTML()+'<p class="bank-n">Al enviar el comprobante, cuéntanos tu nombre y a qué destinaste tu donación.</p>';if(b.hidden){b.hidden=false;if(window.gsap&&!reduced)gsap.from(b,{height:0,autoAlpha:0,duration:.6,ease:'power3.out',clearProps:'height',onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh()}})}});
+$('#donGo').addEventListener('click',function(){var b=$('#donBank');b.innerHTML='<p class="bank-h">Recibimos donaciones por transferencia bancaria.</p>'+bancoHTML()+'<p class="bank-n">Si quieres, envíanos el comprobante por <a href="'+WA.h+'?text='+encodeURIComponent('Hola, Sacha. Hice una donación y les envío el comprobante.')+'" target="_blank" rel="noopener">WhatsApp</a> y cuéntanos a qué la destinas.</p>';if(b.hidden){b.hidden=false;if(window.gsap&&!reduced)gsap.from(b,{height:0,autoAlpha:0,duration:.6,ease:'power3.out',clearProps:'height',onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh()}})}});
 function setTab(t){$$('#atabs [data-at]').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-at')===t))});var don=t==='don',show=don?$('#paneDon'):$('#panePad'),hide=don?$('#panePad'):$('#paneDon');moveInd('#atabs','i');if(!show.hidden)return;
   var done=function(){if(!don&&patLoop)patLoop.refill()};
   if(window.gsap&&!reduced){gsap.to(hide,{autoAlpha:0,y:-20,duration:.3,ease:'power2.in',onComplete:function(){hide.hidden=true;gsap.set(hide,{clearProps:'all'});show.hidden=false;done();gsap.fromTo(show,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.6,ease:'power3.out'})}})}
@@ -348,7 +348,7 @@ CT.def('pacientes',{lista:[
  {n:'Coco',sp:'Iguana verde',foto:'assets/photos/web/iguana-m.webp',pos:PH.iguana.pos,story:'La rescataron de un techo durante las lluvias. Se recupera con sol, alimento y espacio.'}
 ].map(function(x){x.pos=x.pos||'50% 30%';return x})},renderPats);
 var PLANS=[{a:10,t:'Alimentación',d:'Ayuda con su comida.'},{a:20,t:'Atención médica',d:'Medicinas y controles.'},{a:50,t:'Rehabilitación',d:'Alimento, medicinas y cuidado diario.'}];
-var AP={i:0,plan:1,other:'',name:'',mail:'',tried:false,ok:'',busy:false};
+var AP={i:0,plan:1,other:'',name:'',tel:'',tried:false,ok:'',busy:false};
 function apAmt(){var o=parseInt(AP.other,10);return o>0?o:PLANS[AP.plan].a}
 function paPic(p,at){var u=med(p.foto);return u?'<img src="'+esc(u)+'" alt="" '+at+' style="object-position:'+p.pos+'">':''}
 var patLoop=null;
@@ -361,18 +361,18 @@ function renderPats(){
 renderPats();
 function renderAp(){
   var p=PATS[AP.i],a=apAmt(),el=$('#ap');$('#apDrT').textContent='Apadrina a '+p.n;
-  if(AP.ok){el.innerHTML='<div class="ap-ok"><h3 id="apOk" tabindex="-1">Gracias, '+esc(AP.name.trim().split(/\s+/)[0])+'</h3><p>Para completar tu aporte de $'+a+' para <b>'+esc(p.n)+'</b>, haz una transferencia a esta cuenta.</p><div class="bank">'+bancoHTML()+'</div><p>Envía el comprobante a ese correo y escribe el nombre de '+esc(p.n)+' en el mensaje.'+(AP.ok==='equipo'?' El equipo ya sabe que quieres apadrinar.':'')+'</p>'+(AP.ok==='equipo'?'':'<p class="ap-note">'+(AP.ok==='muestra'?'Vista previa: tu apadrinamiento ya aparece en la intranet, en «Mensajes».':AP.ok==='nadie'?'Vista previa: estos datos no le llegan a nadie. En la web de la fundación los recibe el equipo de Sacha.':'No pudimos avisar al equipo desde aquí: escribe también tu nombre en el correo del comprobante.')+'</p>')+'<button class="zbtn" type="button" data-drclose><span class="zbtn-t">Volver a la web</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div>';return}
+  if(AP.ok){el.innerHTML='<div class="ap-ok"><h3 id="apOk" tabindex="-1">Gracias, '+esc(AP.name.trim().split(/\s+/)[0])+'</h3><p>Para completar tu aporte de $'+a+' para <b>'+esc(p.n)+'</b>, haz una transferencia a esta cuenta.</p><div class="bank">'+bancoHTML()+'</div><p>Cuando la hagas, envíanos el comprobante.'+(AP.ok==='equipo'?' El equipo ya sabe que quieres apadrinar.':'')+'</p><p><a class="btn line" href="'+WA.h+'?text='+encodeURIComponent('Hola, Sacha. Soy '+AP.name.trim()+' y quiero apadrinar a '+p.n+' con $'+a+'. Les envío el comprobante.')+'" target="_blank" rel="noopener">'+ico('i-wa')+'Enviarlo por WhatsApp</a></p>'+(AP.ok==='equipo'?'':'<p class="ap-note">'+(AP.ok==='muestra'?'Vista previa: tu apadrinamiento ya aparece en la intranet, en «Mensajes».':AP.ok==='nadie'?'Vista previa: estos datos no le llegan a nadie. En la web de la fundación los recibe el equipo de Sacha.':'No pudimos avisar al equipo desde aquí: envíanos el comprobante por WhatsApp y lo sabremos.')+'</p>')+'<button class="zbtn" type="button" data-drclose><span class="zbtn-t">Volver a la web</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div>';return}
   el.innerHTML='<div class="ap-h">'+paPic(p,'')+'<div><small>'+esc(p.sp)+'</small><b>'+esc(p.n)+'</b><p>'+esc(p.story)+'</p></div></div>'+
    '<p class="ap-k">¿Con cuánto quieres ayudar?</p><div class="ap-plans" role="radiogroup" aria-label="Monto del apadrinamiento">'+PLANS.map(function(x,i){return '<button role="radio" aria-checked="'+(!AP.other&&i===AP.plan)+'" data-plan="'+i+'"><b>$'+x.a+'</b><span>'+esc(x.t)+'</span><em>'+esc(x.d)+'</em></button>'}).join('')+'</div>'+
    '<label class="other ap-other"><span>Otro monto</span><input id="apOther" inputmode="numeric" placeholder="$" autocomplete="off" value="'+esc(AP.other)+'"></label>'+
-   '<form id="apForm" novalidate><div class="fields">'+fld('apName','Tu nombre *','<input id="apName" autocomplete="name" value="'+esc(AP.name)+'">',AP.tried&&!AP.name.trim(),'Escribe tu nombre')+fld('apMail','Tu correo *','<input id="apMail" type="email" autocomplete="email" value="'+esc(AP.mail)+'">',AP.tried&&!validMail(AP.mail),'Escribe un correo válido, por ejemplo nombre@correo.com')+'</div><input class="t-web" id="apWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+   '<form id="apForm" novalidate><div class="fields">'+fld('apName','Tu nombre *','<input id="apName" autocomplete="name" value="'+esc(AP.name)+'">',AP.tried&&!AP.name.trim(),'Escribe tu nombre')+fld('apTel','Tu WhatsApp o teléfono *','<input id="apTel" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" value="'+esc(AP.tel)+'">',AP.tried&&!validPhone(AP.tel),'Escribe un teléfono, por ejemplo 099 123 4567')+'</div><input class="t-web" id="apWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
    '<button class="zbtn ap-go" type="submit"'+(AP.busy?' disabled':'')+'><span class="zbtn-t">'+(AP.busy?'Enviando…':'Apadrinar a '+esc(p.n)+' con $'+a)+'</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button><p class="ap-note">El apadrinamiento es simbólico: '+esc(p.n)+' sigue en el centro y no se puede visitar. Tu aporte ayuda a cubrir su cuidado. Tus datos solo los ve el equipo de Sacha.</p></form>';
 }
 function openAp(i){AP.i=i;AP.ok='';AP.tried=false;renderAp();openDr('apDr')}
 document.addEventListener('input',function(e){if(e.target.id!=='apOther')return;var v=e.target.value.replace(/[^0-9]/g,'').slice(0,5);e.target.value=v;AP.other=v;$$('#ap [data-plan]').forEach(function(b){b.setAttribute('aria-checked',String(!v&&+b.getAttribute('data-plan')===AP.plan))});var t=$('#ap .ap-go .zbtn-t');if(t)t.textContent='Apadrinar a '+PATS[AP.i].n+' con $'+apAmt()});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(b){openAp(+b.getAttribute('data-ap'));return}var pl=e.target.closest('[data-plan]');if(pl){AP.name=($('#apName')||{}).value||AP.name;AP.mail=($('#apMail')||{}).value||AP.mail;AP.plan=+pl.getAttribute('data-plan');AP.other='';renderAp();var n=$('[data-plan="'+AP.plan+'"]');if(n)n.focus()}});
-document.addEventListener('submit',async function(e){if(e.target.id!=='apForm')return;e.preventDefault();if(AP.busy)return;var p=PATS[AP.i],i=AP.i,web=$('#apWeb').value;AP.name=$('#apName').value;AP.mail=$('#apMail').value;AP.other=($('#apOther')||{}).value||AP.other;AP.tried=true;if(!AP.name.trim()||!validMail(AP.mail)){renderAp();var bad=!AP.name.trim()?$('#apName'):$('#apMail');if(bad)bad.focus();return}
-  AP.busy=true;renderAp();var ok;try{ok=await manda({tipo:'apadrina',paciente:p.n,especie:p.sp,monto:apAmt(),nombre:AP.name.trim(),correo:AP.mail.trim(),web:web})}catch(x){ok='no'}   /* sin conexión con el equipo, igual puede completar su aporte */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(b){openAp(+b.getAttribute('data-ap'));return}var pl=e.target.closest('[data-plan]');if(pl){AP.name=($('#apName')||{}).value||AP.name;AP.tel=($('#apTel')||{}).value||AP.tel;AP.plan=+pl.getAttribute('data-plan');AP.other='';renderAp();var n=$('[data-plan="'+AP.plan+'"]');if(n)n.focus()}});
+document.addEventListener('submit',async function(e){if(e.target.id!=='apForm')return;e.preventDefault();if(AP.busy)return;var p=PATS[AP.i],i=AP.i,web=$('#apWeb').value;AP.name=$('#apName').value;AP.tel=$('#apTel').value;AP.other=($('#apOther')||{}).value||AP.other;AP.tried=true;if(!AP.name.trim()||!validPhone(AP.tel)){renderAp();var bad=!AP.name.trim()?$('#apName'):$('#apTel');if(bad)bad.focus();return}
+  AP.busy=true;renderAp();var ok;try{ok=await manda({tipo:'apadrina',paciente:p.n,especie:p.sp,monto:apAmt(),nombre:AP.name.trim(),tel:AP.tel.trim(),web:web})}catch(x){ok='no'}   /* sin conexión con el equipo, igual puede completar su aporte */
   AP.busy=false;if(AP.i!==i)return;AP.ok=ok;renderAp();var t=$('#apOk');if(t)t.focus({preventScroll:true});$('#apDr').scrollTop=0});
 
 /* ---------- redes ---------- */

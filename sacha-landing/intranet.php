@@ -92,7 +92,7 @@ function reel(string $id): array {
     return ['t' => txt(rtrim($t, '.'), 90), 'foto' => $foto, 'video' => $p['video_url'] ?? ''];
 }
 
-function porVer(): int { return count(array_filter(lee('mensajes'), fn($x) => !$x['ok'])); }   // mensajes sin atender
+function porVer(): int { return count(array_filter(lee('mensajes'), 'pendiente')); }   // mensajes sin atender
 
 /* ---------- versiones anteriores: antes de cada cambio se guarda cómo estaba la web ---------- */
 function copias(): array { $l = array_map(fn($f) => 'copias/' . basename($f, '.php'), glob(DATOS . '/copias/[0-9]*.php') ?: []); rsort($l); return $l; }

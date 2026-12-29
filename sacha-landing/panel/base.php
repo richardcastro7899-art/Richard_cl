@@ -13,6 +13,8 @@ function escribe(string $f, string $txt): void {
 }
 function lee(string $n): array { $x = @file_get_contents(DATOS . "/$n.php"); $d = $x ? json_decode(substr($x, strlen(TAPA)), true) : null; return is_array($d) ? $d : []; }
 function anota(string $n, array $d): void { escribe(DATOS . "/$n.php", TAPA . json_encode($d, JSON_UNESCAPED_UNICODE)); }
+/* necesita al equipo: ni atendido, ni solo informativo (la autoridad ya va por el animal) */
+function pendiente(array $m): bool { return !$m['ok'] && ($m['aut'] ?? '') !== 'van'; }
 function turno(callable $f) { $c = fopen(DATOS . '/cerrojo', 'c'); if (!$c) throw new RuntimeException('El hosting no deja escribir en panel/datos.'); flock($c, LOCK_EX); try { return $f(); } finally { flock($c, LOCK_UN); fclose($c); } }
 function prepara(): bool {
     if (!is_dir(DATOS) && !@mkdir(DATOS, 0755, true)) return false;

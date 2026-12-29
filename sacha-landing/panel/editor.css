@@ -75,6 +75,8 @@
 .ed-tabs{display:flex;gap:8px;margin:0 0 18px}
 .ed-tabs button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16.5px;cursor:pointer;transition:background-color .2s,color .2s}
 .ed-tabs button span{margin-left:5px;font-weight:400}
+.ed .ed-tabs+.ed-nota{margin:0 0 16px}.ed .ed-mj dl+.ed-nota{margin:14px 0 16px;font-weight:600;color:var(--zink)}
+@media (max-width:480px){.ed-tabs{gap:6px}.ed-tabs button{flex:1 1 auto;padding:0 8px;font-size:15.5px;white-space:nowrap}}
 .ed-tabs button:hover{background:#fff}.ed-tabs [aria-pressed="true"],.ed-tabs [aria-pressed="true"]:hover{background:var(--zink);box-shadow:none;color:#fff}
 .ed-mj{max-width:920px;gap:26px 40px}.ed-mj.con-foto{grid-template-columns:minmax(0,1fr) minmax(220px,320px)}
 .ed-mj dl{display:grid;gap:18px;margin:0 0 24px}.ed-mj dt{font-family:var(--font-display);font-weight:600;font-size:16px;color:var(--zpar)}.ed-mj dd{margin:2px 0 0;font-size:19px;line-height:1.45;overflow-wrap:anywhere}

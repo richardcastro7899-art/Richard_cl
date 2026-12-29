@@ -41,7 +41,7 @@ ver = lambda t: hashlib.sha256(t.encode()).hexdigest()[:10]
 pon('web.css', css); pon('web.js', js)
 des = re.search(r'<meta name="description" content="([^"]+)">', s).group(1)
 redes = [u for u in dict.fromkeys(re.findall(r'https://(?:www\.)?(?:instagram|tiktok|youtube|facebook)\.com/@?[\w.-]+/?(?=[\'"])', js)) if re.search(r'proyecto\.?sacha', u, re.I)]
-datos = {'@context': 'https://schema.org', '@type': 'NGO', 'name': 'Fundación Proyecto Sacha', 'alternateName': 'Proyecto Sacha', 'url': URL + '/', 'logo': URL + '/apple-touch-icon.png', 'image': URL + '/assets/og/sacha.jpg', 'description': des, 'telephone': '+593990236203', 'email': 'info@proyectosacha.org',
+datos = {'@context': 'https://schema.org', '@type': 'NGO', 'name': 'Fundación Proyecto Sacha', 'alternateName': 'Proyecto Sacha', 'url': URL + '/', 'logo': URL + '/apple-touch-icon.png', 'image': URL + '/assets/og/sacha.jpg', 'description': des, 'telephone': '+593990236203',
   'address': {'@type': 'PostalAddress', 'streetAddress': 'Bálsamos Sur 418 y Ébanos, Urdesa Central', 'addressLocality': 'Guayaquil', 'addressCountry': 'EC'}, 'areaServed': ['Guayaquil', 'Santa Elena'], **({'sameAs': redes} if redes else {})}
 csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com; object-src 'none'; base-uri 'none'; form-action 'self'"
 cab = f'''<meta http-equiv="Content-Security-Policy" content="{csp}">

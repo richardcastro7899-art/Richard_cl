@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sacha Zaizoo III</title>
-<meta name="claude:search" content="Sitio de la Fundación Proyecto Sacha, que rescata y rehabilita fauna silvestre en Guayaquil y Santa Elena, Ecuador. Tiene fichas de doce especies con lo que se debe y no se debe hacer, una guía para reportar un animal, reels, videos, historia, donaciones, apadrinamiento y mapas de sus sedes.">
+<meta name="claude:search" content="Sitio de la Fundación Proyecto Sacha, que rescata y rehabilita fauna silvestre en Guayaquil y Santa Elena, Ecuador. Tiene fichas de doce especies con lo que se debe y no se debe hacer, una guía para saber a quién llamar si encuentras un animal, reels, videos, historia, donaciones, apadrinamiento y mapas de sus sedes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="image" href="assets/photos/ocelote-hero-2k.webp" media="(min-width:900px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/photos/ocelote-hero-m.webp" media="(max-width:899px)" fetchpriority="high">
@@ -2846,9 +2846,9 @@ button.reel{font:inherit}
 .t-tel>.ic{flex:none;font-size:20px;color:var(--zgold-t)}.t-tel span{flex:1;padding:8px 0;line-height:1.4}
 .t-tel a::after{content:"";position:absolute;inset:-11px -8px}
 .t-tel a{position:relative;font-family:var(--font-display);font-weight:600;color:var(--zink);text-underline-offset:3px;white-space:nowrap}
-.safety a{font-weight:700;color:inherit;padding:10px 4px;margin:-10px 0}
+.safety a{font-weight:700;color:inherit;padding:10px 6px;margin:-10px -6px}
 .t-ok{margin:0;font-size:17.5px;color:var(--zpar)}
-.t-gps{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:10px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;cursor:pointer;transition:background-color .25s,color .25s}
+.t-gps{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:10px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;cursor:pointer;transition:background-color .25s,color .25s}
 .t-gps:hover{background:var(--zink);color:#fff}.t-gps.is-on{background:var(--zgreen);box-shadow:none;color:#fff}
 .t-err{margin-top:16px;padding:14px 18px;border-radius:14px;background:#F8E9E1;color:#7E3417}.t-err p{margin:0;color:inherit}
 #repForm .consent{margin-top:16px}#repForm .ract{margin-top:18px}
@@ -2863,7 +2863,7 @@ button.reel{font:inherit}
 .t-up input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:0;cursor:pointer}
 .t-up>span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:16px;transition:background-color .25s,color .25s}
 .t-up:hover>span{background:var(--zink);color:#fff}.t-up input:focus-visible+span{outline:3px solid var(--zgold);outline-offset:2px}
-.tq small{display:block;margin-top:2px;font-family:var(--font-text);font-weight:400;font-size:17px;letter-spacing:0;color:var(--zpar)}
+.tq small{display:block;margin-top:6px;font-family:var(--font-text);font-weight:400;font-size:17px;letter-spacing:0;color:var(--zpar)}
 
 /* ---------- contraste sobre la trama y botones de texto dentro de un párrafo ---------- */
 .mcard-don .mcard-pat::after{background:linear-gradient(180deg,rgba(20,33,27,.94) 0%,rgba(20,33,27,.86) 52%,rgba(20,33,27,.3) 100%)}
@@ -2890,6 +2890,41 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* avisos y errores: el naranja de la marca, más oscuro para que se lea bien sobre blanco */
 .fld .err,.urgtag,.consent.bad,.consent.bad label,.consent.bad span{color:#9C4327}
 .fld .err{margin-top:6px;font-size:15px;line-height:1.35;font-weight:600}
+
+/* ---------- a quién llamar: primero la autoridad, después Sacha ---------- */
+.enc-tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.enc-tel a{display:flex;align-items:center;gap:16px;min-height:84px;padding:14px 20px;border-radius:18px;background:var(--zsmoke);color:var(--zink);text-decoration:none;transition:background-color .25s,color .25s}
+.enc-tel b{font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1;letter-spacing:-.02em}
+.enc-tel span{font-size:16px;line-height:1.35;color:var(--zpar);transition:color .25s}
+.enc-tel a:first-child,.enc-tel a:hover{background:var(--zink);color:#fff}.enc-tel a:first-child span,.enc-tel a:hover span{color:#DCE6DF}
+.enc-tel a:first-child:hover{background:var(--zgreen)}
+@media (max-width:420px){.enc-tel a{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:16px}}
+
+.t-nums{display:grid;gap:10px;margin-top:4px}
+.t-num{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:16px 18px;border-radius:16px;background:var(--zsmoke);color:var(--zink)}
+.t-num>div{flex:1 1 210px}.t-num b{display:block;font-family:var(--font-display);font-weight:600;font-size:18.5px;line-height:1.25}
+.t-num p{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--zpar)}
+.t-num a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.35);color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:17px;white-space:nowrap;text-decoration:none;transition:background-color .25s,color .25s}
+.t-num a:hover{background:var(--zink);color:#fff}.t-num a .ic{font-size:18px}
+.t-num.is-main{background:var(--zink);color:#fff;padding:20px}.t-num.is-main p{color:#DCE6DF}
+.t-num.is-main a{background:var(--zarena);box-shadow:none;color:var(--zink);min-height:56px;font-size:19px}.t-num.is-main a:hover{background:#fff}
+.t-note{margin:0;font-size:16px;color:var(--zpar)}
+.t-gu{margin-top:16px;padding:16px 18px;border-radius:16px;border:1px solid var(--zline)}
+.drw .t-gu h4,.drw .t-sa h4{margin:0;font-family:var(--font-display);font-weight:600;font-size:17.5px!important;line-height:1.3;color:var(--zink)}
+.t-gu p{margin:6px 0 0;font-size:18px;line-height:1.5;color:var(--zink);overflow-wrap:anywhere}
+.t-sa{padding-top:20px;border-top:1px solid var(--zline)}.t-sa>p{margin:4px 0 0;font-size:16.5px;color:var(--zpar)}.t-sa .ract{margin-top:14px}
+.t-bien{display:flex;align-items:center;gap:12px;margin:0;padding:14px 18px;border-radius:16px;background:#E6F1E8;color:var(--zink);font-family:var(--font-display);font-weight:600;font-size:18px}.t-bien .ic{flex:none;font-size:22px;color:var(--zgreen)}
+.urgtag.is-ok{color:var(--zgreen)}
+.t-rs{margin:22px 0 18px;padding:0;border:0;min-width:0}.t-rs legend{padding:0;margin-bottom:10px;font-size:15px;color:var(--zpar)}
+.t-rs>div{display:flex;flex-wrap:wrap;gap:10px}
+.drw .t-rs label{position:relative;display:block;margin:0}
+.t-rs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.t-rs label span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(31,50,40,.28);background:#fff;color:var(--zink);font-weight:600;font-size:16.5px;transition:background-color .2s,color .2s}
+.t-rs label:hover span{background:var(--zsmoke)}.t-rs input:checked+span{background:var(--zink);color:#fff;box-shadow:none}
+.t-rs input:focus-visible+span{outline:3px solid var(--zgold);outline-offset:2px}
+.t-rs.bad label span{box-shadow:inset 0 0 0 1.5px #9C4327}.t-rs .err{display:block;margin-top:8px;font-size:15px;color:#9C4327}.t-rs .err:empty{display:none}
+.ap-ok .btn .ic,.t-sa .btn .ic,.tbody .btn .ic{font-size:18px}
+@media (max-width:350px){.mbar button{padding-inline:10px;font-size:15px}.mbar button .ic{display:none}.drw .tsteps button{font-size:14px;padding-inline:2px}}
 
 </style>
 </head>
@@ -3001,6 +3036,7 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V10H8v3h2.5v6h3v-6H16l.5-3h-3V8.6c0-.4.2-.6.5-.6z"/></symbol>
@@ -3032,7 +3068,7 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
       <a href="#galeria" data-go="galeria">Conócelos</a><a href="#reels" data-go="reels">Reels</a><a href="#nosotros" data-go="nosotros">Historia</a><a href="#proceso" data-go="proceso">Cómo trabajamos</a><a href="#podcast" data-go="podcast">Videos</a><a href="#prensa" data-go="prensa">Noticias</a><a href="#ubicacion" data-go="ubicacion">Dónde estamos</a>
     </nav>
     <div class="zh-r">
-      <button class="zh-rep" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Reportar un animal</span></button>
+      <button class="zh-rep" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Encontré un animal</span></button>
       <a class="zh-don" href="#ayuda" data-go="ayuda">Donar</a>
       <button class="zh-burger" id="zBurger" aria-expanded="false" aria-controls="zMenu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
     </div>
@@ -3092,15 +3128,19 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <div class="enc">
       <div class="enc-l">
         <p class="lbl">Si encuentras un animal</p>
-        <h2 class="zt" id="encT">Reconócelo, protégelo y avísanos</h2>
-        <p class="enc-lead">Una zarigüeya en el patio o una iguana en el techo no son una amenaza: casi siempre solo necesitan espacio. Si ves un animal herido, atrapado o en peligro, haz esto.</p>
+        <h2 class="zt" id="encT">Reconócelo, protégelo y avisa</h2>
+        <p class="enc-lead">Una zarigüeya en el patio o una iguana en el techo no son una amenaza: casi siempre solo necesitan espacio. Si está herido, atrapado o en peligro, haz esto.</p>
         <ol class="enc-steps" id="encSteps">
           <li><i aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></i><div><b>Obsérvalo desde lejos</b><p>¿Está herido, atrapado o es una cría sola? Una cría puede tener a su madre cerca.</p></div></li>
-          <li><i aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></i><div><b>Protégelo sin tocarlo</b><p>Aleja a perros, gatos y niños. Si te lo indicamos, cúbrelo con una caja con agujeros.</p></div></li>
+          <li><i aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></i><div><b>Protégelo sin tocarlo</b><p>Aleja a perros, gatos y niños. No lo muevas: solo personal autorizado puede trasladarlo.</p></div></li>
           <li><i aria-hidden="true"><svg class="ic"><use href="#i-nofood"/></svg></i><div><b>No le des comida ni agua</b><p>Tampoco leche ni pan: puede ahogarse o enfermar.</p></div></li>
-          <li><i aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></i><div><b>Avísanos</b><p>Envíanos una foto tomada desde lejos y la ubicación. Si hay riesgo para personas, llama al 911.</p></div></li>
+          <li><i aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></i><div><b>Llama a quien puede ir por él</b><p>Di dónde está, con una calle y una referencia. La autoridad lo rescata y decide a qué centro va, como el nuestro.</p></div></li>
         </ol>
-        <div class="enc-act"><a class="zbtn" href="#" data-open-tool><span class="zbtn-t">Reportar un animal</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a><span class="enc-ph"><a href="tel:+593990236203"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>099 023 6203</a><button class="cpy" type="button" data-copy-num="099 023 6203" aria-label="Copiar el número"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></span></div>
+        <div class="enc-tel">
+          <a href="tel:911"><b>911</b><span>Si es urgente, en todo el Ecuador</span></a>
+          <a href="tel:181"><b>181</b><span>Si no es urgente, en Guayaquil</span></a>
+        </div>
+        <div class="enc-act"><a class="zbtn" href="#" data-open-tool><span class="zbtn-t">Encontré un animal</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a></div>
       </div>
       <figure class="mcard mcard-enc" id="encR">
         <div class="mcard-pat" aria-hidden="true"></div>
@@ -3205,7 +3245,7 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
           <p class="don-sum" id="donSum"></p>
           <button class="zbtn don-go" id="donGo" type="button"><span class="zbtn-t" id="donGoT">Ver cómo donar</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></button>
           <div class="don-bank" id="donBank" hidden></div>
-          <p class="mats">¿Prefieres donar materiales? Para los encierros del refugio de Santa Elena usamos mallas, alambre, tablones y herramientas. Escríbenos a <a class="lnk" href="mailto:donaciones.tc@proyectosacha.org">donaciones.tc@proyectosacha.org</a></p>
+          <p class="mats">¿Prefieres donar materiales? Para los encierros del refugio de Santa Elena usamos mallas, alambre, tablones y herramientas. Escríbenos por <a class="lnk" href="https://wa.me/593963518737" target="_blank" rel="noopener">WhatsApp al 096 351 8737</a></p>
         </div>
       </div>
     </div>
@@ -3227,7 +3267,7 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
         <dl class="loc-dl">
           <div><dt>Punto de recepción en Guayaquil</dt><dd>Consultorio veterinario Mansión Mascota<br>Bálsamos Sur 418 y Ébanos, Urdesa Central<button class="loc-see" type="button" data-loc="gye"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Ver en el mapa</button></dd></div>
           <div><dt>Refugio en Santa Elena</dt><dd>Sector Chanduy. Aquí los animales se recuperan hasta que pueden volver a su hábitat.<button class="loc-see" type="button" data-loc="se"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Ver en el mapa</button></dd></div>
-          <div><dt>Antes de venir</dt><dd>Llámanos al <a class="lnk" href="tel:+593990236203">099 023 6203</a>. Te diremos si hace falta mover al animal.</dd></div>
+          <div><dt>Si encontraste un animal</dt><dd>No lo traigas por tu cuenta. Llama primero al <a class="lnk" href="tel:911">911</a>: la autoridad coordina su traslado.</dd></div>
         </dl>
         <p class="loc-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Por la seguridad de los animales, el refugio no recibe visitas.</p>
         <a class="zbtn" href="https://www.google.com/maps/search/?api=1&amp;query=-2.1719423%2C-79.9090026" target="_blank" rel="noopener"><span class="zbtn-t">Cómo llegar a la recepción</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
@@ -3262,11 +3302,11 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="zfoot-cols">
       <div><h3>Fundación</h3><ul><li><a href="#nosotros" data-go="nosotros">Nuestra historia</a></li><li><a href="#video" data-go="video">Video institucional</a></li><li><a href="#galeria" data-go="galeria">Conócelos</a></li><li><a href="#prensa" data-go="prensa">Noticias</a></li><li><a href="#ubicacion" data-go="ubicacion">Dónde estamos</a></li></ul></div>
-      <div><h3>Ayuda</h3><ul><li><a href="#ayuda" data-go="ayuda">Donar</a></li><li><a href="#ayuda" data-go="ayuda" data-at-go="pad">Apadrinar</a></li><li><button class="lnk" data-open-tool>Reportar un animal</button></li></ul></div>
-      <div><h3>Contacto</h3><ul><li><a href="tel:+593990236203">099 023 6203</a></li><li><a class="lnk" href="mailto:info@proyectosacha.org">info@proyectosacha.org</a></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
+      <div><h3>Ayuda</h3><ul><li><a href="#ayuda" data-go="ayuda">Donar</a></li><li><a href="#ayuda" data-go="ayuda" data-at-go="pad">Apadrinar</a></li><li><button class="lnk" data-open-tool>Encontré un animal</button></li></ul></div>
+      <div><h3>Contacto</h3><ul><li><a href="https://wa.me/593963518737" target="_blank" rel="noopener">WhatsApp 096 351 8737</a></li><li><a href="tel:+593990236203">Teléfono 099 023 6203</a></li><li><a href="#ubicacion" data-go="ubicacion">Urdesa Central, Guayaquil</a></li><li><a href="#ubicacion" data-go="ubicacion">Chanduy, Santa Elena</a></li></ul></div>
       <div><h3>Síguenos</h3><div class="zsoc" id="zSoc"></div></div>
     </div>
-    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p><button type="button" class="lnk" data-ck-mas>Privacidad y cookies</button><p>Diseño web: <a href="https://amurek.com" target="_blank" rel="noopener">amurek.com</a></p></div>
+    <div class="zfoot-bot"><p>© 2026 Fundación Proyecto Sacha</p><button type="button" class="lnk" data-ck-mas>Privacidad y cookies</button><p lang="en">Designed by <a href="https://amurek.com" target="_blank" rel="noopener">amurek.com</a></p></div>
   </div>
 </footer>
 <!-- FICHA DE LA ESPECIE: foto grande y qué hacer si la encuentras -->
@@ -3275,7 +3315,7 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <div class="fx-img"><img id="fxImg" alt=""><small id="fxCred"></small></div>
     <div class="fx-b">
       <div class="fx-s" id="fxS"></div>
-      <div class="fx-f"><button class="zbtn" type="button" id="fxRep"><span class="zbtn-t">Reportar este animal</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></button><div class="fx-nav"><button type="button" data-fx="-1" aria-label="Animal anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-fx="1" aria-label="Animal siguiente"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+      <div class="fx-f"><button class="zbtn" type="button" id="fxRep"><span class="zbtn-t">Encontré uno así</span><span class="zbtn-c"><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg><svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></button><div class="fx-nav"><button type="button" data-fx="-1" aria-label="Animal anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-fx="1" aria-label="Animal siguiente"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
     </div>
     <button class="fx-x" type="button" id="fxX" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
@@ -3311,13 +3351,13 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </div>
 
 <!-- BARRA DE ACCIÓN EN CELULARES -->
-<div class="mbar" id="mbar" role="region" aria-label="Acciones rápidas"><button type="button" class="mbar-r" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Reportar un animal</button><a class="mbar-d" href="#ayuda" data-go="ayuda">Donar</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Acciones rápidas"><button type="button" class="mbar-r" data-open-tool><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Encontré un animal</button><a class="mbar-d" href="#ayuda" data-go="ayuda">Donar</a></div>
 
 <!-- CAJONES: ficha, guía de reporte, apadrinar -->
 <div class="ficha-bg" id="fichaBg" hidden></div>
 <aside class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fTitle" hidden></aside>
-<aside class="ficha drw" id="toolDr" role="dialog" aria-modal="true" aria-label="Guía de reporte" hidden>
-  <div class="drw-h"><div><span class="k">Reportar</span><h3>Responde dos preguntas y te decimos qué hacer</h3></div><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
+<aside class="ficha drw" id="toolDr" role="dialog" aria-modal="true" aria-label="Encontré un animal: qué hacer y a quién llamar" hidden>
+  <div class="drw-h"><div><span class="k">Encontré un animal</span><h3>Responde dos preguntas y te decimos qué hacer y a quién llamar</h3></div><button class="fclose" data-drclose aria-label="Cerrar">&times;</button></div>
   <div class="tool" id="tool"><div class="tmain" id="tmain"></div><aside class="aside" aria-label="Ayuda"><div class="guide" id="guide"></div></aside></div>
 </aside>
 <aside class="ficha drw" id="apDr" role="dialog" aria-modal="true" aria-label="Apadrinar a un paciente" hidden>
@@ -3340,9 +3380,9 @@ a.lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
     <p>El reproductor de YouTube puede guardar cookies y otros datos en tu equipo. Si no lo permites, te preguntamos antes de abrir cada video. Los reels se ven desde nuestra web, sin cookies; si alguno solo está en Instagram, se aplica esta misma elección.</p>
     <p>Sus políticas: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">YouTube</a> e <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram</a>. Para borrar lo que ya guardaron, usa la configuración de tu navegador.</p>
     <h4>Los datos que escribes</h4>
-    <p>Te pedimos tu nombre y un contacto solo para atender tu reporte o tu apadrinamiento. Los recibe el equipo de Sacha en una bandeja privada. Si el caso es de tráfico de fauna, la fundación puede informarlo a las autoridades. Para ver, corregir o borrar tus datos, escríbenos.</p>
+    <p>Te pedimos tu nombre y un contacto solo para atender tu mensaje o tu apadrinamiento. Los recibe el equipo de Sacha en una bandeja privada. Si el caso es de tráfico de fauna, la fundación puede informarlo a las autoridades. Para ver, corregir o borrar tus datos, escríbenos.</p>
     <h4>¿Tienes una duda?</h4>
-    <p>Escríbenos a <a class="lnk" href="mailto:info@proyectosacha.org">info@proyectosacha.org</a>.</p>
+    <p>Escríbenos por <a href="https://wa.me/593963518737" target="_blank" rel="noopener">WhatsApp al 096 351 8737</a>.</p>
     <h4>Fotografías</h4>
     <p>La foto del pie de página es de <a href="https://www.inaturalist.org/observations/40709335" target="_blank" rel="noopener">Frank Dietze</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY</a>), adaptada.</p>
   </div>
@@ -3609,13 +3649,51 @@ function Player(root,o){
 }
 function srcTags(a){return a.map(function(u){return '<source src="'+esc(u)+'" type="video/'+(/\.webm$/.test(u)?'webm':'mp4')+'">'}).join('')}
 setInterval(function(){PLAYERS.forEach(function(p){p.tick()})},100);
-/* ======================  REPORTAR UN ANIMAL (guía de acción y formulario)  ======================
-   Versión propia de la web III: el reporte llega de verdad al equipo. Lo recibe enviar.php y se lee en la intranet, en «Mensajes». */
-var TEL={n:'099 023 6203',h:'tel:+593990236203'};
-var T;function resetTool(){T={step:0,sit:-1,ani:-1,chk:{},tried:false,sent:false,busy:false,err:'',f:{type:'',sit:'',where:'',gps:'',desc:'',name:'',phone:'',ok:false,photo:'',file:null}}}resetTool();
+/* ======================  ENCONTRÉ UN ANIMAL (guía de acción y a quién llamar)  ======================
+   Versión propia de la web III. El orden es el del proceso oficial: primero la autoridad, después Sacha.
+   · 911 (ECU 911): emergencias en todo el país. Avisa a la Policía de Medio Ambiente (UPMA) y al Ministerio de Ambiente y Energía.
+   · 181 (Municipio de Guayaquil): casos que no son urgentes, solo en la ciudad.
+   · Sacha: orienta por WhatsApp si no contestan. El mensaje de la web es lo último: lo recibe enviar.php y se lee en la intranet, en «Mensajes».
+   Mover un animal silvestre sin autorización es una infracción (Código Orgánico del Ambiente, art. 317 y 318). */
+var WA={n:'096 351 8737',h:'https://wa.me/593963518737'};   /* WhatsApp de Sacha; también está escrito en body.html */
+SITS=[
+ {id:'herido',ic:'i-med',c:'#D17A5B',title:'Está herido o en peligro',sub:'Atropellado, atrapado, sangrando o con dificultad para moverse.',urg:'Urgente',sos:true,g:function(q){return 'Hay '+q+' con heridas o en peligro.'},
+  do:['Mantén la distancia y no lo persigas: el estrés puede empeorar sus lesiones.','Aleja a perros, gatos y niños, y baja el ruido.','Toma una foto desde lejos y fíjate bien dónde estás: una calle y una referencia.','Llama al 911 y espera a una distancia segura, sin perderlo de vista.'],
+  dont:['No le des comida, agua ni leche.','No lo cargues: por miedo puede morder o arañar.','No lo lleves a casa ni intentes curarlo.','No lo traslades por tu cuenta: solo puede hacerlo personal autorizado.']},
+ {id:'cria',ic:'i-baby',c:'#AF7409',title:'Es una cría y está sola',sub:'Sin pelo o plumas completas, o llorando, y no ves a la madre.',urg:'Observa antes de llamar',g:function(q){return 'Hay una cría sola. Es '+q+'.'},
+  do:['Obsérvala desde lejos un buen rato: su madre puede estar cerca y no se acerca si hay personas.','Aleja a perros, gatos y niños, y evita los ruidos.','Si sigue sola después de un buen rato, llama.','Si está herida o corre peligro (calle, lluvia, perros), llama de inmediato al 911.'],
+  dont:['No la alimentes: ni leche, ni agua, ni comida de mascotas.','No la tomes en brazos ni la lleves a casa: muchas veces no está abandonada.','No la conviertas en mascota: la ley lo prohíbe.']},
+ {id:'casa',ic:'i-home',c:'#3F5A4F',title:'Entró a mi casa, patio o techo',sub:'Está en un lugar donde no debería estar.',urg:'Evalúa con calma',g:function(q){return 'En mi casa hay '+q+' y no sale.'},
+  do:['Dale espacio: casi siempre quiere salir tanto como tú quieres que salga.','Encierra a las mascotas y saca a los niños de la habitación.','Abre puertas o ventanas hacia el exterior, baja el ruido y deja un camino libre.','Si no sale por su cuenta, llama para que vayan por él.'],
+  dont:['No lo acorrales ni lo golpees.','No uses insecticidas, humo ni trampas de pegamento.','No lo agarres con las manos.']},
+ {id:'trafico',ic:'i-cart',c:'#24362E',title:'Alguien lo tiene o lo vende',sub:'Está en una casa, un local o un anuncio como mascota o producto.',urg:'Denuncia',sos:true,g:function(q){return 'Quiero denunciar tráfico de fauna: alguien tiene o vende '+q+'.'},
+  do:['Cuida tu seguridad: no confrontes a la persona.','Si puedes sin riesgo, guarda fotos o capturas: enlace del anuncio, lugar y fecha.','Si está pasando ahora, llama al 911.'],
+  dont:['No compres al animal: comprar alimenta el tráfico.','No intentes quitárselo a la persona.','No publiques los datos de la persona.']},
+ {id:'libre',ic:'i-eye',c:'#3F5A4F',title:'Lo vi y parece estar bien',sub:'Camina, vuela o descansa, y no está atrapado.',urg:'Sin urgencia',g:function(q){return 'Hay '+q+' cerca de la gente.'},
+  do:['Obsérvalo desde lejos y déjalo seguir su camino.','Mantén lejos a tus perros y gatos.','Cuéntales a tus vecinos que no hace falta hacerle daño.'],
+  dont:['No lo persigas ni intentes atraparlo.','No le des comida: se acostumbra a las personas.']}
+];
+ANIS=[
+ {id:'mamifero',ic:'i-paw',c:'#AF7409',title:'Mamífero',eg:'zarigüeya, ardilla, murciélago',q:'un mamífero silvestre',do:['Si es una zarigüeya, casi siempre se va sola de noche: déjale un camino libre hacia afuera.'],dont:['No la mates: es inofensiva para las personas.']},
+ {id:'ave',ic:'i-leaf',c:'#3F5A4F',title:'Ave',eg:'garrapatero, lechuza, loro',q:'un ave silvestre',do:['Si tiene plumas y salta, sus padres suelen cuidarla desde cerca.'],dont:['No le des agua con jeringa ni pan: puede ahogarse.']},
+ {id:'reptil',ic:'i-paw',c:'#AF7409',title:'Iguana o tortuga',eg:'iguana, lagartija, tortuga',q:'un reptil silvestre',do:['Si es una iguana tomando sol, déjala: es normal.'],dont:['No la levantes: puede arañar y morder.']},
+ {id:'peligroso',ic:'i-alert',c:'#D17A5B',title:'Serpiente, cocodrilo o caimán',eg:'también si no sabes si es peligroso',q:'un reptil que puede ser peligroso',danger:true,do:['Aléjate y no lo pierdas de vista desde un lugar seguro.','Si está en una habitación, sal y cierra la puerta.'],dont:['No intentes capturar ni matar a una serpiente: no puedes saber si es venenosa.','No te acerques a un cocodrilo ni a la orilla donde está.']},
+ {id:'grande',ic:'i-paw',c:'#24362E',title:'Animal grande',eg:'felino, venado, mono, oso hormiguero',q:'un animal silvestre grande',danger:true,do:['Aléjate sin darle la espalda ni correr, y mantén lejos a otras personas.'],dont:['No intentes tocarlo ni acorralarlo: un animal asustado puede defenderse.']},
+ {id:'anfibio',ic:'i-leaf',c:'#3F5A4F',title:'Rana o sapo',eg:'casi siempre sigue su camino',q:'un anfibio silvestre',do:['Obsérvalo sin tocarlo: su piel es delicada y puede tener toxinas.'],dont:['No lo lleves a otro lugar.']},
+ {id:'nose',ic:'i-info',c:'#AF7409',title:'No sé qué es',eg:'una foto desde lejos ayuda a identificarlo',q:'un animal silvestre',do:['No hace falta saberlo: descríbelo por teléfono o toma una foto desde lejos.'],dont:[]}
+];
+/* lo que contestó la autoridad: si ya van, el mensaje es solo informativo; si no, el equipo de Sacha lo ve por atender */
+var AUT=[['van','Ya van a venir'],['nocontestan','No contestan'],['nopueden','No pueden venir']];
+var T;function resetTool(){T={step:0,sit:-1,ani:-1,sp:'',chk:{},msg:false,tried:false,sent:false,busy:false,err:'',f:{type:'',sit:'',aut:'',where:'',gps:'',desc:'',name:'',phone:'',ok:false,photo:'',file:null}}}resetTool();
 function reach(){return T.sit<0?0:(T.ani<0?1:3)}
 function validPhone(p){return /^[\d\s()+.-]+$/.test(String(p).trim())&&String(p).replace(/\D/g,'').length>=7}
 function lookup(l,id){return l.filter(function(x){return x.id===id})[0]||l[0]}
+/* ¿911 primero? Con heridas, tráfico o un animal peligroso, sí. Lo demás, en Guayaquil, es para el 181 */
+function sos(){return !!(SITS[T.sit].sos||ANIS[T.ani].danger)}
+function donde(){return T.f.where.trim().replace(/[.\s]+$/,'')}
+function guion(){var s=SITS[T.sit],f=T.f,l=donde(),q=T.sp?'un animal silvestre ('+T.sp.toLowerCase()+')':ANIS[T.ani].q;
+  return s.g(q)+(l?' Está en '+l+'.':'')+(f.gps?' Las coordenadas son '+f.gps.replace(',',', ')+'.':'')+(sos()?' ¿Pueden avisar a la Policía de Medio Ambiente?':' ¿Pueden enviar ayuda?')}
+function waTxt(){var f=T.f,s=SITS[T.sit];return WA.h+'?text='+encodeURIComponent('Hola, Sacha. '+s.g(T.sp?'un animal silvestre ('+T.sp.toLowerCase()+')':ANIS[T.ani].q)+(donde()?' Está en '+donde()+'.':'')+(f.gps?' https://www.google.com/maps?q='+f.gps:'')+' Necesito orientación.')}
 
 /* entrega un formulario al equipo. En la vista previa de Claude no hay servidor: llega solo a la intranet de muestra */
 async function manda(d){
@@ -3623,74 +3701,91 @@ async function manda(d){
   var f=new FormData(),r,j={};for(var k in d)if(d[k]){if(k==='foto')f.append(k,d[k],'foto.jpg');else f.append(k,d[k])}
   try{r=await fetch('enviar.php',{method:'POST',body:f})}catch(e){throw {t:'No hay conexión.'}}
   try{j=await r.json()}catch(e){}if(!r.ok||!j.ok)throw {t:r.status===422&&j.error||'No se pudo enviar.'};return 'equipo'}
-/* la foto se reduce antes de enviarla: con datos móviles, un reporte no puede tardar minutos */
+/* la foto se reduce antes de enviarla: con datos móviles, un mensaje no puede tardar minutos */
 async function reduce(f){
   try{var b=await createImageBitmap(f),e=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*e);c.height=Math.round(b.height*e);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
     return await new Promise(function(ok){c.toBlob(ok,'image/jpeg',.82)})}catch(x){return null}}
 
-function stepper(){var L=['Situación','Animal','Qué hacer','Avisar'],r=reach();return '<ol class="tsteps">'+L.map(function(l,i){var cur=T.step===i,done=i<T.step||(T.sent&&i===3);return '<li><button class="'+(done?'done':'')+'" '+(cur?'aria-current="step" ':'')+(i>r||T.busy||T.sent&&i<3?'disabled ':'')+'data-tstep="'+i+'"><span class="n">'+(done?ico('i-check'):(i+1))+'</span><span>'+l+'</span></button></li>'}).join('')+'</ol>'}
+function stepper(){var L=['Situación','Animal','Qué hacer','Llamar'],r=reach();return '<ol class="tsteps">'+L.map(function(l,i){var cur=T.step===i,done=i<T.step||(T.sent&&i===3);return '<li><button class="'+(done?'done':'')+'" '+(cur?'aria-current="step" ':'')+(i>r||T.busy||T.sent&&i<3?'disabled ':'')+'data-tstep="'+i+'"><span class="n">'+(done?ico('i-check'):(i+1))+'</span><span>'+l+'</span></button></li>'}).join('')+'</ol>'}
 function opt(attr,i,o,sub){return '<button class="opt" '+attr+'="'+i+'" style="--c:'+o.c+'"><span class="oi">'+ico(o.ic)+'</span><span><b>'+o.title+'</b><span class="s">'+sub+'</span></span>'+ico('i-arrow')+'</button>'}
-function safety(t){return '<div class="safety">'+ico('i-alert')+'<p>'+(t||'Tu seguridad va primero. Si hay riesgo para personas (un animal agresivo, una serpiente cerca de niños, un cocodrilo en la vía pública), llama al')+' <a href="tel:911">911</a>.</p></div>'}
+function safety(t){return '<div class="safety">'+ico('i-alert')+'<p>'+t+' <a href="tel:911">911</a>.</p></div>'}
 function fld(id,label,inner,bad,err,wide){inner=inner.replace(/<(input|textarea) /,'<$1 aria-describedby="'+id+'E"'+(bad?' aria-invalid="true"':'')+' ');return '<div class="fld'+(bad?' bad':'')+(wide?' wide':'')+'"><label for="'+id+'">'+label+'</label>'+inner+'<span class="err" id="'+id+'E" role="alert">'+(bad?err:'')+'</span></div>'}
-function llama(t){return '<p class="t-tel">'+ico('i-phone')+'<span>'+t+' <a href="'+TEL.h+'">'+TEL.n+'</a></span><button class="cpy" type="button" data-copy-num="'+TEL.n+'" aria-label="Copiar el número">'+ico('i-copy')+'</button></p>'}
+function lugar(bad){var f=T.f;return fld('rWhere','¿Dónde está el animal?'+(T.msg?' *':''),'<input id="rWhere" maxlength="200" autocomplete="off" placeholder="Calle, sector o referencia" value="'+esc(f.where)+'">'+(navigator.geolocation&&!CT.IA&&window.isSecureContext?'<button type="button" class="t-gps'+(f.gps?' is-on':'')+'" data-gps aria-pressed="'+!!f.gps+'">'+ico(f.gps?'i-check':'i-pin')+'<span>'+(f.gps?'Ubicación añadida':'Usar mi ubicación')+'</span></button>':''),bad,'Indica dónde está el animal',true)}
+function num(n,t,d,main){return '<div class="t-num'+(main?' is-main':'')+'"><div><b>'+t+'</b><p>'+d+'</p></div><a href="tel:'+n+'">'+ico('i-phone')+'<span>Llamar al '+n+'</span></a></div>'}
+function waBtn(c){return '<a class="btn '+c+'" data-wa href="'+esc(waTxt())+'" target="_blank" rel="noopener">'+ico('i-wa')+'WhatsApp '+WA.n+'</a>'}
 function dato(k,v){return v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':''}
-function toolBody(){
-  if(T.step===0)return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">¿Qué está pasando?</h3>'+(T.ani>=0?'<p class="small">Tipo de animal elegido: <b>'+ANIS[T.ani].title+'</b>. <button class="linkbtn" data-tstep="1">Cambiar</button></p>':'')+'<div class="opts">'+SITS.map(function(s,i){return opt('data-sit',i,s,s.sub)}).join('')+'</div>'+llama('¿Es una emergencia? Llama al equipo:')+safety()+'</div>';
-  if(T.step===1)return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">¿Qué tipo de animal es?</h3><div class="opts">'+ANIS.map(function(a,i){return opt('data-ani',i,a,a.eg)}).join('')+'</div><div class="ract"><button class="linkbtn" data-tstep="0">Cambiar la situación</button></div></div>';
-  var s=SITS[T.sit],a=ANIS[T.ani],f=T.f,t=T.tried;
-  if(T.step===2){var d=s.do.concat(a.do),n=s.dont.concat(a.dont);return '<div class="tbody"><span class="urgtag">'+s.urg.replace(' · ',': ')+'</span><h3 class="tq" id="tq" tabindex="-1">'+s.title+' <small>'+a.title+'</small></h3>'+(a.danger?safety('Si hay riesgo para personas, llama primero al'):'')+'<div class="rcols"><div class="rbox"><h4>Haz esto</h4>'+d.map(function(x,i){return '<button class="chk" role="checkbox" aria-checked="'+!!T.chk['d'+i]+'" data-chk="d'+i+'"><i>'+ico('i-check')+'</i><span>'+esc(x)+'</span></button>'}).join('')+'</div><div class="rbox dont"><h4>No hagas esto</h4><ul class="nox">'+n.map(function(x){return '<li>'+ico('i-x')+'<span>'+esc(x)+'</span></li>'}).join('')+'</ul></div></div><div class="ract"><button class="btn urg" data-tstep="3">Reportar este caso '+ico('i-arrow')+'</button><button class="btn line" data-copyguide>Copiar guía</button><button class="linkbtn" data-treset>Empezar de nuevo</button></div></div>'}
-  if(T.sent)return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">Gracias por avisar, '+esc(f.name.trim().split(/\s+/)[0])+'</h3><p class="t-ok">'+(T.sent==='equipo'?'Tu reporte ya está con el equipo de Sacha. Usarán tu teléfono si necesitan más datos.':T.sent==='muestra'?'Vista previa: el reporte ya aparece en la intranet, en «Mensajes». En la web de la fundación le llega así al equipo.':'Vista previa: este reporte no le llega a nadie. En la web de la fundación lo recibe el equipo de Sacha.')+'</p>'+llama('Si es urgente, llama también al')+
-    '<dl class="sumbox">'+dato('Situación',esc(lookup(SITS,f.sit).title))+dato('Animal',esc(lookup(ANIS,f.type).title))+dato('Ubicación',esc(f.where)||'La de tu teléfono')+dato('Descripción',esc(f.desc.trim()))+dato('Contacto',esc(f.name)+', '+esc(f.phone))+'</dl>'+(f.photo?'<img class="photo-prev on" src="'+f.photo+'" alt="La foto que enviaste">':'')+'<div class="ract"><button class="btn line" data-copyrep>'+ico('i-copy')+'Copiar reporte</button><button class="linkbtn" data-treset>Hacer otro reporte</button></div></div>';
-  var lugar=t&&!f.where.trim()&&!f.gps;
-  return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">Avisa al equipo</h3><p class="small">Llena lo que sepas. Lo mínimo es dónde está y cómo contactarte.</p><form id="repForm" novalidate><div class="fgrid">'+
-   fld('rWhere','¿Dónde está? *','<input id="rWhere" maxlength="200" autocomplete="off" placeholder="Calle, sector o referencia" value="'+esc(f.where)+'">'+(navigator.geolocation&&!CT.IA&&window.isSecureContext?'<button type="button" class="t-gps'+(f.gps?' is-on':'')+'" data-gps aria-pressed="'+!!f.gps+'">'+ico(f.gps?'i-check':'i-pin')+'<span>'+(f.gps?'Ubicación añadida':'Usar mi ubicación')+'</span></button>':''),lugar,'Indica dónde está el animal',true)+
+function llamar(){
+  var s=SITS[T.sit],u=sos(),tr=s.id==='trafico',cel='Gratis, a toda hora y en todo el Ecuador. ';
+  return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">'+(tr?'Denúncialo al 911':u?'Llama primero al 911':'¿Estás en Guayaquil? Llama al 181')+'</h3><p class="small">'+(tr?'Ellos avisan a la Policía de Medio Ambiente, que puede actuar en el momento.':'Solo la autoridad puede rescatar y trasladar a un animal silvestre. Después decide a qué centro va, como el nuestro.')+'</p>'+
+   '<div class="t-nums">'+(u?num('911','Emergencias',cel+'Avisan a la Policía de Medio Ambiente.',1)+(tr?'':num('181','Si estás en Guayaquil','También puedes llamar al Municipio. La línea es gratuita.')):num('181','En Guayaquil','La línea gratuita del Municipio, que atiende casos de animales silvestres.',1)+num('911','En otro lugar, o si corre peligro',cel))+'</div>'+
+   (tr?'<p class="t-note">¿Es un anuncio o ya pasó? Denúncialo en la Fiscalía o en la oficina del Ministerio de Ambiente y Energía de tu provincia.</p>':'')+
+   '<div class="t-di">'+lugar(false)+'<div class="t-gu"><h4>Puedes decir esto</h4><p id="rGuion">'+esc(guion())+'</p></div></div>'+
+   '<div class="t-sa"><h4>¿No te contestan o tienes dudas?</h4><p>Escríbenos y te orientamos mientras consigues ayuda.</p><div class="ract">'+waBtn('line')+'<button class="linkbtn" type="button" data-tmsg>Dejar un mensaje en la web</button></div></div>'+
+   '<div class="ract"><button class="linkbtn" type="button" data-treset>Empezar de nuevo</button></div></div>'}
+function enviado(){var f=T.f,van=f.aut==='van';
+  return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">Gracias por avisar, '+esc(f.name.trim().split(/\s+/)[0])+'</h3><p class="t-ok">'+(T.sent==='equipo'?(van?'El equipo de Sacha ya lo sabe. Quédate a distancia del animal hasta que lleguen.':'Tu mensaje ya está con el equipo de Sacha. Si pueden orientarte, te escribirán o te llamarán. Mientras tanto, vuelve a intentar con el '+(sos()?'911':'181')+'.'):T.sent==='muestra'?'Vista previa: el mensaje ya aparece en la intranet, en «Mensajes». En la web de la fundación le llega así al equipo.':'Vista previa: este mensaje no le llega a nadie. En la web de la fundación lo recibe el equipo de Sacha.')+'</p>'+
+   (van?'':'<div class="ract"><a class="btn urg" href="tel:'+(sos()?'911':'181')+'">'+ico('i-phone')+'Llamar al '+(sos()?'911':'181')+'</a>'+waBtn('line')+'</div>')+
+   '<dl class="sumbox">'+dato('Situación',esc(lookup(SITS,f.sit).title))+dato('Animal',esc(T.sp||lookup(ANIS,f.type).title))+dato('Ubicación',esc(f.where)||'La de tu teléfono')+dato('Descripción',esc(f.desc.trim()))+dato('Contacto',esc(f.name)+', '+esc(f.phone))+'</dl>'+(f.photo?'<img class="photo-prev on" src="'+f.photo+'" alt="La foto que enviaste">':'')+'<div class="ract"><button class="linkbtn" data-treset>Empezar de nuevo</button></div></div>'}
+function formu(){var f=T.f,t=T.tried,n=sos()?'911':'181';
+  return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">Deja un mensaje al equipo</h3>'+safety('Este mensaje no reemplaza la llamada y puede que tardemos en leerlo. Si no has llamado, llama primero al').replace(/911/g,n)+'<form id="repForm" novalidate>'+
+   '<fieldset class="t-rs'+(t&&!f.aut?' bad':'')+'"><legend>¿Qué te dijeron en el 911 o en el 181? *</legend><div>'+AUT.map(function(a){return '<label><input type="radio" name="rAut" value="'+a[0]+'"'+(f.aut===a[0]?' checked':'')+' aria-describedby="rAutE"><span>'+a[1]+'</span></label>'}).join('')+'</div><span class="err" id="rAutE" role="alert">'+(t&&!f.aut?'Elige una respuesta':'')+'</span></fieldset><div class="fgrid">'+
+   lugar(t&&!f.where.trim()&&!f.gps)+
    fld('rDesc','Descripción (opcional)','<textarea id="rDesc" maxlength="1000" placeholder="Cómo se ve, cuántos son, hace cuánto lo viste">'+esc(f.desc)+'</textarea>',false,'',true)+
    fld('rPhoto','Foto (opcional)','<span class="t-up"><input id="rPhoto" type="file" accept="image/*"><span aria-hidden="true">'+ico('i-camera')+'<span id="rPhotoT">'+(f.photo?'Cambiar foto':'Elegir foto')+'</span></span></span><img class="photo-prev'+(f.photo?' on':'')+'" id="photoPrev" alt="La foto que elegiste"'+(f.photo?' src="'+f.photo+'"':'')+'>',false,'',true)+
    fld('rName','Tu nombre *','<input id="rName" maxlength="80" autocomplete="name" value="'+esc(f.name)+'">',t&&!f.name.trim(),'Escribe tu nombre')+
    fld('rPhone','Tu teléfono *','<input id="rPhone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" value="'+esc(f.phone)+'">',t&&!validPhone(f.phone),'Escribe un teléfono, por ejemplo 099 123 4567')+
    '</div><input class="t-web" id="rWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent'+(t&&!f.ok?' bad':'')+'"><input type="checkbox" id="rOk"'+(f.ok?' checked':'')+'><span>Acepto que la fundación use estos datos solo para atender este caso.</span></label>'+
-   (T.err?'<div class="t-err" role="alert"><p><b>'+esc(T.err)+'</b> Tus datos siguen aquí. Vuelve a intentarlo o llama al equipo.</p></div>':'')+
-   '<div class="ract"><button class="btn urg" type="submit"'+(T.busy?' disabled':'')+'>'+(T.busy?'Enviando…':T.err?'Volver a enviar':'Enviar reporte')+'</button><button class="linkbtn" type="button" data-tstep="2"'+(T.busy?' disabled':'')+'>Volver a la guía</button></div></form>'+llama('¿Es urgente? Llama al')+'</div>'}
-var SAY=[['Primero, respira.','Cuéntame qué está pasando y te explico qué hacer.'],['Ya casi.','Con el tipo de animal ajusto las indicaciones.'],['Con calma.','Sigue los pasos y marca los que ya hiciste.'],['Un último paso.','Con estos datos el equipo te ubica más rápido.']];
-function renderTool(focus){$('#tmain').innerHTML=stepper()+toolBody();var m=T.sent?['¡Gracias por avisar!','Ya hiciste lo más importante. Mantén la distancia hasta que alguien te indique qué hacer.']:SAY[T.step];$('#guide').innerHTML=sacha(T.sent?'gracias':['curiosa','curiosa','cuidadora','alerta'][T.step],{alt:''})+'<p><b>'+m[0]+'</b>'+m[1]+'</p>';if(focus){var q=$('#tq');if(q)q.focus({preventScroll:true});var d=$('#toolDr');if(d)d.scrollTop=0}}
+   (T.err?'<div class="t-err" role="alert"><p><b>'+esc(T.err)+'</b> Tus datos siguen aquí. Vuelve a intentarlo o escríbenos por WhatsApp.</p></div>':'')+
+   '<div class="ract"><button class="btn urg" type="submit"'+(T.busy?' disabled':'')+'>'+(T.busy?'Enviando…':T.err?'Volver a enviar':'Enviar mensaje')+'</button><button class="linkbtn" type="button" data-tstep="3"'+(T.busy?' disabled':'')+'>Volver a los números</button></div></form></div>'}
+function toolBody(){
+  if(T.step===0)return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">¿Qué está pasando?</h3>'+safety('¿Hay personas en riesgo o es una emergencia? Llama ya al')+(T.ani>=0?'<p class="small">Animal elegido: <b>'+esc(T.sp||ANIS[T.ani].title)+'</b>. <button class="linkbtn" data-tstep="1">Cambiar</button></p>':'')+'<div class="opts">'+SITS.map(function(s,i){return opt('data-sit',i,s,s.sub)}).join('')+'</div></div>';
+  if(T.step===1)return '<div class="tbody"><h3 class="tq" id="tq" tabindex="-1">¿Qué tipo de animal es?</h3><div class="opts">'+ANIS.map(function(a,i){return opt('data-ani',i,a,a.eg)}).join('')+'</div><div class="ract"><button class="linkbtn" data-tstep="0">Cambiar la situación</button></div></div>';
+  if(T.step===2){var s=SITS[T.sit],a=ANIS[T.ani],d=s.do.concat(a.do),n=s.dont.concat(a.dont),u=sos(),bien=s.id==='libre'&&!u;
+    return '<div class="tbody"><span class="urgtag'+(u||s.id==='cria'?'':' is-ok')+'">'+(u&&!s.sos?'Mantén la distancia':s.urg)+'</span><h3 class="tq" id="tq" tabindex="-1">'+s.title+' <small>'+esc(T.sp||a.title)+'</small></h3>'+
+     (bien?'<p class="t-bien">'+ico('i-check')+'<span>No hace falta llamar a nadie: vive cerca de ti.</span></p>':u&&!s.sos?safety(s.id==='libre'?'Si está cerca de casas o de gente, llama al':'Puede ser peligroso. Aléjate y llama al'):'')+
+     '<div class="rcols"><div class="rbox"><h4>Haz esto</h4>'+d.map(function(x,i){return '<button class="chk" role="checkbox" aria-checked="'+!!T.chk['d'+i]+'" data-chk="d'+i+'"><i>'+ico('i-check')+'</i><span>'+esc(x)+'</span></button>'}).join('')+'</div><div class="rbox dont"><h4>No hagas esto</h4><ul class="nox">'+n.map(function(x){return '<li>'+ico('i-x')+'<span>'+esc(x)+'</span></li>'}).join('')+'</ul></div></div><div class="ract">'+(bien?'<button class="btn urg" type="button" data-drclose>Entendido</button><button class="linkbtn" data-tstep="3">Ver a quién llamar si algo cambia</button>':'<button class="btn urg" data-tstep="3">A quién llamar '+ico('i-arrow')+'</button><button class="btn line" data-copyguide>Copiar guía</button><button class="linkbtn" data-treset>Empezar de nuevo</button>')+'</div></div>'}
+  return T.sent?enviado():T.msg?formu():llamar()}
+var SAY=[['Primero, respira.','Cuéntame qué está pasando y te explico qué hacer.'],['Ya casi.','Con el tipo de animal ajusto las indicaciones.'],['Con calma.','Sigue los pasos y marca los que ya hiciste.'],['Que te ubiquen rápido.','Di dónde está con una calle y una referencia.']];
+function renderTool(focus){$('#tmain').innerHTML=stepper()+toolBody();var m=T.sent?['¡Gracias por avisar!','Mantén la distancia hasta que alguien te indique qué hacer.']:T.step===3&&T.msg?['Cuéntanos.','Lo leeremos para orientarte.']:SAY[T.step];$('#guide').innerHTML=sacha(T.sent?'gracias':['curiosa','curiosa','cuidadora','alerta'][T.step],{alt:''})+'<p><b>'+m[0]+'</b>'+m[1]+'</p>';if(focus){var q=$('#tq');if(q)q.focus({preventScroll:true});var d=$('#toolDr');if(d)d.scrollTop=0}}
+/* lo que se escribe entra al momento en «Puedes decir esto» y en el mensaje de WhatsApp */
+function alDia(){var g=$('#rGuion');if(g)g.textContent=guion();$$('#tmain [data-wa]').forEach(function(a){a.href=waTxt()})}
 document.addEventListener('click',function(e){if(T.sent&&e.target.closest('[data-open-tool]'))resetTool()},true);   /* al volver a abrirlo empieza uno nuevo */
 document.addEventListener('click',function(e){var el;
-  if((el=e.target.closest('[data-sit]'))){T.sit=+el.getAttribute('data-sit');T.chk={};T.sent=false;T.step=T.ani>=0?2:1;renderTool(true);return}
-  if((el=e.target.closest('[data-ani]'))){T.ani=+el.getAttribute('data-ani');T.chk={};T.sent=false;T.step=2;renderTool(true);return}
-  if((el=e.target.closest('[data-tstep]'))){var n=+el.getAttribute('data-tstep');if(n<=reach()&&!T.busy){T.step=n;if(n===3){T.f.type=ANIS[T.ani].id;T.f.sit=SITS[T.sit].id}renderTool(true)}return}
+  if((el=e.target.closest('[data-sit]'))){T.sit=+el.getAttribute('data-sit');T.chk={};T.sent=T.msg=false;T.step=T.ani>=0?2:1;renderTool(true);return}
+  if((el=e.target.closest('[data-ani]'))){T.ani=+el.getAttribute('data-ani');T.sp='';T.chk={};T.sent=T.msg=false;T.step=2;renderTool(true);return}
+  if((el=e.target.closest('[data-tstep]'))){var n=+el.getAttribute('data-tstep');if(n<=reach()&&!T.busy){T.step=n;T.msg=false;T.err='';renderTool(true)}return}
+  if(e.target.closest('[data-tmsg]')){T.msg=true;T.tried=false;T.f.type=ANIS[T.ani].id;T.f.sit=SITS[T.sit].id;renderTool(true);return}
   if((el=e.target.closest('[data-chk]'))){var k=el.getAttribute('data-chk');T.chk[k]=!T.chk[k];el.setAttribute('aria-checked',!!T.chk[k]);return}
   if(e.target.closest('[data-treset]')){resetTool();renderTool(true);return}
-  if((el=e.target.closest('[data-gps]'))){if(T.f.gps){T.f.gps='';el.classList.remove('is-on');el.setAttribute('aria-pressed','false');el.innerHTML=ico('i-pin')+'<span>Usar mi ubicación</span>';return}
-    var tx=$('span',el);tx.textContent='Buscando…';navigator.geolocation.getCurrentPosition(function(p){T.f.gps=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);el=$('[data-gps]');if(el){el.classList.add('is-on');el.setAttribute('aria-pressed','true');el.innerHTML=ico('i-check')+'<span>Ubicación añadida</span>';var lb=el.closest('.fld.bad');if(lb)limpio(lb)}},function(){tx.textContent='Usar mi ubicación';toast('No se pudo leer tu ubicación. Escríbela, por favor.')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});return}
-  if(e.target.closest('[data-copyguide]')){var s=SITS[T.sit],a=ANIS[T.ani];copy(['Qué hacer si encuentras un animal silvestre: '+s.title+', '+a.title,'','HAZ ESTO'].concat(s.do.concat(a.do).map(function(x){return '- '+x}),['','NO HAGAS ESTO'],s.dont.concat(a.dont).map(function(x){return '- '+x}),['','Equipo de Sacha: '+TEL.n,'Si hay riesgo para personas, llama al 911.']).join('\n'),'Guía copiada');return}
-  if(e.target.closest('[data-copyrep]')){var f=T.f;copy(['Reporte de fauna silvestre para Proyecto Sacha','Fecha: '+new Date().toLocaleString('es-EC'),'Situación: '+lookup(SITS,f.sit).title,'Animal: '+lookup(ANIS,f.type).title,'Ubicación: '+[f.where.trim(),f.gps&&'https://www.google.com/maps?q='+f.gps].filter(Boolean).join(' '),f.desc.trim()&&'Descripción: '+f.desc.trim(),'Contacto: '+f.name.trim()+', '+f.phone.trim()].filter(Boolean).join('\n'),'Reporte copiado');return}
+  if((el=e.target.closest('[data-gps]'))){if(T.f.gps){T.f.gps='';el.classList.remove('is-on');el.setAttribute('aria-pressed','false');el.innerHTML=ico('i-pin')+'<span>Usar mi ubicación</span>';alDia();return}
+    var tx=$('span',el);tx.textContent='Buscando…';navigator.geolocation.getCurrentPosition(function(p){T.f.gps=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);el=$('[data-gps]');if(el){el.classList.add('is-on');el.setAttribute('aria-pressed','true');el.innerHTML=ico('i-check')+'<span>Ubicación añadida</span>';var lb=el.closest('.fld.bad');if(lb)limpio(lb)}alDia()},function(){tx.textContent='Usar mi ubicación';toast('No se pudo leer tu ubicación. Escríbela, por favor.')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});return}
+  if(e.target.closest('[data-copyguide]')){var s=SITS[T.sit],a=ANIS[T.ani];copy(['Qué hacer si encuentras un animal silvestre: '+s.title+', '+(T.sp||a.title),'','HAZ ESTO'].concat(s.do.concat(a.do).map(function(x){return '- '+x}),['','NO HAGAS ESTO'],s.dont.concat(a.dont).map(function(x){return '- '+x}),['','A QUIÉN LLAMAR','- 911: emergencias, en todo el Ecuador.','- 181: Municipio de Guayaquil, si no es urgente.','- Si no te contestan, WhatsApp de Proyecto Sacha: '+WA.n+'.']).join('\n'),'Guía copiada');return}
 });
-document.addEventListener('input',function(e){var m={rWhere:'where',rDesc:'desc',rName:'name',rPhone:'phone'}[e.target.id];if(m)T.f[m]=e.target.value;var b=e.target.closest('.fld.bad');if(b&&e.target.value.trim()&&(m!=='phone'||validPhone(T.f.phone))&&(e.target.id!=='apMail'||validMail(e.target.value)))limpio(b)});
+document.addEventListener('input',function(e){var m={rWhere:'where',rDesc:'desc',rName:'name',rPhone:'phone'}[e.target.id];if(m)T.f[m]=e.target.value;if(m==='where')alDia();var b=e.target.closest('.fld.bad');if(b&&e.target.value.trim()&&(m!=='phone'||validPhone(T.f.phone))&&(e.target.id!=='apTel'||validPhone(e.target.value)))limpio(b)});
 function limpio(b){b.classList.remove('bad');var i=$('[aria-invalid]',b),x=$('.err',b);if(i)i.removeAttribute('aria-invalid');if(x)x.textContent=''}   /* el error se va apenas se corrige */
-document.addEventListener('change',function(e){if(e.target.id==='rOk'){T.f.ok=e.target.checked;if(T.f.ok)e.target.closest('.consent').classList.remove('bad')}if(e.target.id==='rPhoto'){var file=e.target.files&&e.target.files[0],pv=$('#photoPrev');if(T.f.photo)URL.revokeObjectURL(T.f.photo);T.f.file=null;if(file&&file.type.indexOf('image/')===0){T.f.file=file;T.f.photo=URL.createObjectURL(file);pv.src=T.f.photo;pv.classList.add('on')}else{T.f.photo='';pv.classList.remove('on');pv.removeAttribute('src');if(file){toast('Elige una foto JPG o PNG');e.target.value=''}}$('#rPhotoT').textContent=T.f.photo?'Cambiar foto':'Elegir foto'}});
+document.addEventListener('change',function(e){if(e.target.name==='rAut'){T.f.aut=e.target.value;var rb=e.target.closest('.bad');if(rb)limpio(rb)}if(e.target.id==='rOk'){T.f.ok=e.target.checked;if(T.f.ok)e.target.closest('.consent').classList.remove('bad')}if(e.target.id==='rPhoto'){var file=e.target.files&&e.target.files[0],pv=$('#photoPrev');if(T.f.photo)URL.revokeObjectURL(T.f.photo);T.f.file=null;if(file&&file.type.indexOf('image/')===0){T.f.file=file;T.f.photo=URL.createObjectURL(file);pv.src=T.f.photo;pv.classList.add('on')}else{T.f.photo='';pv.classList.remove('on');pv.removeAttribute('src');if(file){toast('Elige una foto JPG o PNG');e.target.value=''}}$('#rPhotoT').textContent=T.f.photo?'Cambiar foto':'Elegir foto'}});
 document.addEventListener('submit',async function(e){if(e.target.id!=='repForm')return;e.preventDefault();if(T.busy)return;var f=T.f,yo=T,web=$('#rWeb').value;
-  if(!((f.where.trim()||f.gps)&&f.name.trim()&&validPhone(f.phone)&&f.ok)){T.tried=true;T.err='';renderTool(false);var b=$('#repForm .bad input');if(b)b.focus();return}
+  if(!(f.aut&&(f.where.trim()||f.gps)&&f.name.trim()&&validPhone(f.phone)&&f.ok)){T.tried=true;T.err='';renderTool(false);var b=$('#repForm .bad input');if(b)b.focus();return}
   T.tried=false;T.err='';T.busy=true;renderTool(false);
   try{
-    var foto=f.file?await reduce(f.file):null;if(f.file&&!foto){f.file=null;f.photo='';toast('La foto no se pudo leer: enviamos el reporte sin ella')}
-    T=yo;yo.sent=await manda({tipo:'reporte',situacion:lookup(SITS,f.sit).title,animal:lookup(ANIS,f.type).title,lugar:f.where.trim(),gps:f.gps,detalle:f.desc.trim(),nombre:f.name.trim(),tel:f.phone.trim(),foto:foto,web:web})
+    var foto=f.file?await reduce(f.file):null;if(f.file&&!foto){f.file=null;f.photo='';toast('La foto no se pudo leer: enviamos el mensaje sin ella')}
+    T=yo;yo.sent=await manda({tipo:'reporte',situacion:lookup(SITS,f.sit).title,animal:yo.sp||lookup(ANIS,f.type).title,aut:f.aut,lugar:f.where.trim(),gps:f.gps,detalle:f.desc.trim(),nombre:f.name.trim(),tel:f.phone.trim(),foto:foto,web:web})
   }catch(x){yo.err=x&&x.t||'No se pudo enviar.'}
   yo.busy=false;if(T!==yo)return;renderTool(!yo.err);if(yo.err){var z=$('#repForm [type=submit]');if(z){z.focus({preventScroll:true});z.scrollIntoView({block:'center'})}}});
 
-/* consejos por especie: los usa la ficha de cada animal (s/_page.js) */
+/* consejos por especie: los usa la ficha de cada animal (s/_page.js). «ani» la enlaza con la guía */
 var FICHAS=[
- {id:'zarigueya',do:['Déjale un camino libre hacia afuera: casi siempre se aleja sola de noche.','Aleja a perros, gatos y niños.','Si está herida o es una cría sola en peligro, avisa al equipo.'],dont:['No la mates: es inofensiva para las personas.','No la alimentes ni la lleves a casa.']},
- {id:'iguana',do:['Obsérvala desde lejos: tomar sol es normal.','Si está herida o en la vía, avisa con una foto y la ubicación.'],dont:['No la persigas ni la agarres: puede arañar y morder.','No la alimentes ni la lleves a casa.']},
- {id:'serpiente',do:['Mantente a distancia y no la pierdas de vista hasta que llegue el equipo.','Aleja a niños y mascotas.','Avisa de inmediato con una foto desde lejos.'],dont:['No intentes capturarla ni matarla: no puedes saber si es venenosa.','No te acerques a mirarla de cerca.']},
- {id:'cocodrilo',do:['Mantén distancia del agua y de la orilla.','Avisa de inmediato: es un animal peligroso. Si hay riesgo para personas, llama al 911.'],dont:['No te acerques ni intentes moverlo.','No lo cargues ni te tomes fotos con él.']},
- {id:'mono',do:['Aléjate sin darle la espalda ni correr, y mantén lejos a otras personas.','Avisa al equipo con una foto y la ubicación exacta.'],dont:['No intentes tocarlo ni acorralarlo: un animal asustado puede defenderse.','No le des comida.']},
- {id:'ocelote',do:['Aléjate sin darle la espalda ni correr.','Avisa de inmediato al equipo.'],dont:['No intentes tocarlo ni acorralarlo.','No lo conviertas en mascota: la tenencia de fauna silvestre está regulada.']},
- {id:'rana',do:['Obsérvala sin tocarla.','Si está en un lugar peligroso, avisa al equipo.'],dont:['No la agarres con las manos secas ni la lleves a otro lugar.']},
- {id:'aves',do:['Si tiene plumas y salta, sus padres suelen cuidarla desde cerca: observa de lejos.','Si no tiene plumas o está herida, avisa.'],dont:['No le des agua con jeringa ni pan: puede ahogarse.','No compres aves silvestres.']},
- {id:'perezoso',do:['Si está en el suelo o en la vía, mantén lejos a perros y personas.','Avisa al equipo con una foto y la ubicación exacta.'],dont:['No lo cargues ni lo subas a un árbol por tu cuenta: tiene garras fuertes.','No te tomes fotos con él ni lo alimentes.']},
- {id:'lechuza',do:['Si está en el suelo y no vuela, cúbrela con una tela y avisa al equipo.','Mantén lejos a gatos y perros.'],dont:['No la persigas ni la asustes con luz o ruido.','No le des comida ni agua.']},
- {id:'caiman',do:['Aléjate del agua y de la orilla.','Avisa al equipo. Si hay riesgo para personas, llama al 911.'],dont:['No intentes atraparlo ni moverlo.','No lo tengas como mascota: es fauna silvestre protegida.']},
- {id:'sapo',do:['Déjalo seguir su camino: suele irse solo.','Aleja a perros y gatos: pueden intoxicarse si lo muerden.'],dont:['No lo agarres con las manos.','No lo lastimes ni le eches sal o químicos.']}
+ {id:'zarigueya',ani:'mamifero',do:['Déjale un camino libre hacia afuera: casi siempre se aleja sola de noche.','Aleja a perros, gatos y niños.','Si está herida o es una cría sola en peligro, llama al 911.'],dont:['No la mates: es inofensiva para las personas.','No la alimentes ni la lleves a casa.']},
+ {id:'iguana',ani:'reptil',do:['Obsérvala desde lejos: tomar sol es normal.','Si está herida o en la vía, llama al 911.'],dont:['No la persigas ni la agarres: puede arañar y morder.','No la alimentes ni la lleves a casa.']},
+ {id:'serpiente',ani:'peligroso',do:['Mantente a distancia y no la pierdas de vista.','Aleja a niños y mascotas.','Llama de inmediato al 911.'],dont:['No intentes capturarla ni matarla: no puedes saber si es venenosa.','No te acerques a mirarla de cerca.']},
+ {id:'cocodrilo',ani:'peligroso',do:['Mantén distancia del agua y de la orilla.','Si está cerca de casas o de gente, llama de inmediato al 911.'],dont:['No te acerques ni intentes moverlo.','No lo alimentes ni te tomes fotos con él.']},
+ {id:'mono',ani:'grande',do:['Aléjate sin darle la espalda ni correr, y mantén lejos a otras personas.','Llama al 911 y di dónde está, con una calle y una referencia.'],dont:['No intentes tocarlo ni acorralarlo: un animal asustado puede defenderse.','No le des comida.']},
+ {id:'ocelote',ani:'grande',do:['Aléjate sin darle la espalda ni correr.','Llama de inmediato al 911.'],dont:['No intentes tocarlo ni acorralarlo.','No lo conviertas en mascota: la ley lo prohíbe.']},
+ {id:'aves',ani:'ave',do:['Si tiene plumas y salta, sus padres suelen cuidarla desde cerca: observa de lejos.','Si no tiene plumas o está herida, llama al 911. En Guayaquil, también al 181.'],dont:['No le des agua con jeringa ni pan: puede ahogarse.','No compres aves silvestres.']},
+ {id:'perezoso',ani:'grande',do:['Si está en el suelo o en la vía, mantén lejos a perros y personas.','Llama al 911 y di dónde está, con una calle y una referencia.'],dont:['No lo cargues ni lo subas a un árbol por tu cuenta: tiene garras fuertes.','No te tomes fotos con él ni lo alimentes.']},
+ {id:'lechuza',ani:'ave',do:['Si está en el suelo y no vuela, llama al 911. En Guayaquil, también al 181.','Mantén lejos a gatos y perros.'],dont:['No la persigas ni la asustes con luz o ruido.','No le des comida ni agua.']},
+ {id:'caiman',ani:'peligroso',do:['Aléjate del agua y de la orilla.','Si está cerca de casas o de gente, llama al 911.'],dont:['No intentes atraparlo ni moverlo.','No lo tengas como mascota: es fauna silvestre protegida.']},
+ {id:'sapo',ani:'anfibio',do:['Déjalo seguir su camino: suele irse solo.','Aleja a perros y gatos: pueden intoxicarse si lo muerden.'],dont:['No lo agarres con las manos.','No lo lastimes ni le eches sal o químicos.']}
 ];
 var FI=-1;function closeFicha(){}
 /* ======================  CAJONES (guía de reporte y mapa)  ====================== */
@@ -3851,7 +3946,7 @@ CT.texto=function(h,p,c){
 /* Las redes y los reels salen de REDES (src/s/redes.json + tools/actualizar_redes.py) */
 Object.keys(REDES.cuentas).forEach(function(k){NETS[k].url=REDES.cuentas[k]});
 function openStory(){go('reels')}
-var BANK=[['Banco','Banco Internacional'],['Cuenta corriente','1400625249'],['A nombre de','Fundación Proyecto Sacha'],['Comprobante a','donaciones.tc@proyectosacha.org']];
+var BANK=[['Banco','Banco Internacional'],['Cuenta corriente','1400625249'],['A nombre de','Fundación Proyecto Sacha'],['Correo','donaciones.tc@proyectosacha.org']];
 /* fotos livianas (webp): -s para miniaturas, -m para tarjetas, sin sufijo para verlas en grande */
 function web(k,z){return 'assets/photos/web/'+k+(z?'-'+z:'')+'.webp'}
 function nf(n){return Math.round(n).toLocaleString('es-EC')}
@@ -4089,7 +4184,7 @@ document.addEventListener('click',function(e){
 function moveInd(wrap,ind){var b=$(wrap+' [aria-selected="true"]'),i=$(wrap+' '+ind);if(!b||!i)return;var st={x:b.offsetLeft,width:b.offsetWidth};if(window.gsap&&!reduced)gsap.to(i,Object.assign({duration:.5,ease:'power3.out'},st));else{i.style.transform='translateX('+st.x+'px)';i.style.width=st.width+'px'}}
 
 /* ---------- conócelos: fotos que se deslizan; cada una abre la ficha de la especie ----------
-   Solo especies identificadas en la foto. Los pasos «Haz esto / No hagas esto» salen de FICHAS (n/_tool.js) o de do/dont. */
+   Solo especies identificadas en la foto. Los pasos «Haz esto / No hagas esto» salen de FICHAS (s/_tool.js) o de do/dont. */
 var SP=[];
 CT.def('animales',{titulo:$('#galT').textContent,texto:$('#galP').textContent,lista:[
  {id:'zarigueya',t:'Zarigüeya',sci:'Didelphis marsupialis',k:'No es una amenaza: casi siempre se va sola de noche.',d:'Come insectos, frutas y carroña. Ayuda a controlar plagas y a dispersar semillas.'},
@@ -4098,10 +4193,10 @@ CT.def('animales',{titulo:$('#galT').textContent,texto:$('#galP').textContent,li
  {id:'serpiente',t:'Boa',sci:'Boa imperator',k:'No es venenosa, pero a simple vista no puedes saberlo. Aléjate.',d:'Atrapa a sus presas apretándolas, sobre todo roedores y aves.'},
  {id:'perezoso',t:'Perezoso',sci:'Bradypus variegatus',k:'En el suelo corre peligro. Mantén lejos a perros y personas.',d:'Pasa casi toda su vida en los árboles. Los cables, las vías y los perros son sus mayores riesgos.'},
  {id:'aves',t:'Loro',sci:'Pionus menstruus',k:'Muchos loros son víctimas del tráfico. No los compres.',d:'Su lugar es en libertad, con su bandada. Comprar uno alimenta el negocio.'},
- {id:'mono',t:'Mono aullador',sci:'Alouatta palliata',k:'Si está en el suelo o en la ciudad, algo le pasó. Avísanos.',d:'Se oye mucho antes de verse. Hemos atendido a varios con desnutrición y lesiones.'},
- {id:'ocelote',t:'Ocelote',sci:'Leopardus pardalis',k:'Aléjate despacio, sin correr, y avísanos.',d:'Es un felino nocturno, la especie de Sacha. La mascotización y los perros sueltos lo ponen en riesgo.'},
+ {id:'mono',t:'Mono aullador',sci:'Alouatta palliata',k:'Si está en el suelo o en la ciudad, algo le pasó. Llama al 911.',d:'Se oye mucho antes de verse. Hemos atendido a varios con desnutrición y lesiones.'},
+ {id:'ocelote',t:'Ocelote',sci:'Leopardus pardalis',k:'Aléjate despacio, sin correr, y llama al 911.',d:'Es un felino nocturno, la especie de Sacha. La mascotización y los perros sueltos lo ponen en riesgo.'},
  {id:'tamandua',t:'Oso hormiguero',sci:'Tamandua mexicana',k:'Si se para en dos patas, se está defendiendo. Dale espacio.',d:'Come hormigas y termitas, y trepa con ayuda de su cola. Los perros de la ciudad suelen herirlo.',ani:'grande',
-  do:['Mantén lejos a los perros: son su mayor peligro en la ciudad.','Avisa al equipo con una foto y la ubicación exacta.'],dont:['No intentes cargarlo: tiene garras fuertes.','No le des comida.']},
+  do:['Mantén lejos a los perros: son su mayor peligro en la ciudad.','Llama al 911 y di dónde está, con una calle y una referencia.'],dont:['No intentes cargarlo: tiene garras fuertes.','No le des comida.']},
  {id:'cocodrilo',t:'Cocodrilo',sci:'Crocodylus acutus',k:'Es peligroso. Mantente lejos del agua y de la orilla.',d:'Vive en los manglares y esteros del golfo de Guayaquil. Siempre estuvo aquí: la ciudad llegó después.'},
  {id:'sapo',t:'Sapo',sci:'Rhinella marina',k:'Déjalo seguir su camino y aleja a tus mascotas.',d:'Aparece en patios y jardines cuando llueve. Su piel tiene toxinas: no lo toques.'},
  {id:'caiman',t:'Caimán',sci:'Caiman crocodilus',k:'Puede morder. Obsérvalo siempre a distancia.',d:'Vive en ríos, lagunas y pantanos. Es más pequeño que el cocodrilo.'}
@@ -4121,7 +4216,7 @@ function renderSP(){
 }
 var FX=-1,fxLast=null;
 function lst(a,ic){return '<ul class="'+ic[1]+'">'+a.map(function(x){return '<li>'+ico(ic[0])+'<span>'+esc(x)+'</span></li>'}).join('')+'</ul>'}
-function fxHTML(g){return '<h2 id="fxT">'+esc(g.t)+'</h2>'+(g.sci?'<p class="fx-sci">'+esc(g.sci)+'</p>':'')+(g.k?'<p class="fx-k">'+esc(g.k)+'</p>':'')+(g.d?'<p class="fx-d">'+esc(g.d)+'</p>':'')+(g.do.length+g.dont.length?'<div class="fx-c">'+(g.do.length?'<div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div>':'')+(g.dont.length?'<div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div>':'')+'</div>':'')+'<p class="fx-911">Si hay riesgo para personas, llama al <a href="tel:911">911</a>.</p>'}
+function fxHTML(g){return '<h2 id="fxT">'+esc(g.t)+'</h2>'+(g.sci?'<p class="fx-sci">'+esc(g.sci)+'</p>':'')+(g.k?'<p class="fx-k">'+esc(g.k)+'</p>':'')+(g.d?'<p class="fx-d">'+esc(g.d)+'</p>':'')+(g.do.length+g.dont.length?'<div class="fx-c">'+(g.do.length?'<div><h3>Haz esto</h3>'+lst(g.do,['i-check','yes'])+'</div>':'')+(g.dont.length?'<div><h3>No hagas esto</h3>'+lst(g.dont,['i-x','no'])+'</div>':'')+'</div>':'')+'<p class="fx-911">Si está herido o hay riesgo para personas, llama primero al <a href="tel:911">911</a>. En Guayaquil, si no es urgente, al <a href="tel:181">181</a>.</p>'}
 function openFx(i,dir){var was=FX<0;FX=(i+SP.length)%SP.length;var g=SP[FX],im=$('#fxImg'),u=spImg(g);
   if(was)fxLast=document.activeElement;
   im.hidden=!u;if(u)im.src=u;im.alt=g.t+(g.sci?' ('+g.sci+')':'');im.style.objectPosition=g.pos;$('#fxCred').textContent=g.cred;$('#fxCred').hidden=!g.cred;
@@ -4137,7 +4232,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-sp-no]')){openTool(-1,aniIdx('nose'));return}
   if(FX<0)return;
   var n=e.target.closest('[data-fx]');if(n){openFx(FX+ +n.getAttribute('data-fx'));return}
-  if(e.target.closest('#fxRep')){var a=aniIdx(SP[FX].ani);closeFx();openTool(-1,a);return}
+  if(e.target.closest('#fxRep')){var g=SP[FX];closeFx();openTool(-1,aniIdx(g.ani));T.sp=g.t;renderTool(false);return}
   if(e.target.closest('#fxX')||e.target===$('#fx'))closeFx()});
 document.addEventListener('keydown',function(e){if(FX<0)return;if(e.key==='Escape')closeFx();if(e.key==='ArrowRight')openFx(FX+1);if(e.key==='ArrowLeft')openFx(FX-1);
   if(e.key==='Tab'){var els=$$('#fx button,#fx a').filter(function(x){return x.offsetParent!==null}),a=els[0],z=els[els.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -4170,7 +4265,7 @@ document.addEventListener('click',function(e){
 });
 $('#donOther').addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,5);D.other=this.value;renderDon()});
 function bancoHTML(){return '<dl>'+BANK.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'<button class="cpy" type="button" data-copyv="'+esc(r[1])+'" aria-label="Copiar '+esc(r[0])+'">'+ico('i-copy')+'</button></dd></div>'}).join('')+'</dl><button class="bank-all" type="button" data-bank-all>'+ico('i-copy')+'Copiar todos los datos</button>'}
-$('#donGo').addEventListener('click',function(){var b=$('#donBank');b.innerHTML='<p class="bank-h">Recibimos donaciones por transferencia bancaria.</p>'+bancoHTML()+'<p class="bank-n">Al enviar el comprobante, cuéntanos tu nombre y a qué destinaste tu donación.</p>';if(b.hidden){b.hidden=false;if(window.gsap&&!reduced)gsap.from(b,{height:0,autoAlpha:0,duration:.6,ease:'power3.out',clearProps:'height',onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh()}})}});
+$('#donGo').addEventListener('click',function(){var b=$('#donBank');b.innerHTML='<p class="bank-h">Recibimos donaciones por transferencia bancaria.</p>'+bancoHTML()+'<p class="bank-n">Si quieres, envíanos el comprobante por <a href="'+WA.h+'?text='+encodeURIComponent('Hola, Sacha. Hice una donación y les envío el comprobante.')+'" target="_blank" rel="noopener">WhatsApp</a> y cuéntanos a qué la destinas.</p>';if(b.hidden){b.hidden=false;if(window.gsap&&!reduced)gsap.from(b,{height:0,autoAlpha:0,duration:.6,ease:'power3.out',clearProps:'height',onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh()}})}});
 function setTab(t){$$('#atabs [data-at]').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-at')===t))});var don=t==='don',show=don?$('#paneDon'):$('#panePad'),hide=don?$('#panePad'):$('#paneDon');moveInd('#atabs','i');if(!show.hidden)return;
   var done=function(){if(!don&&patLoop)patLoop.refill()};
   if(window.gsap&&!reduced){gsap.to(hide,{autoAlpha:0,y:-20,duration:.3,ease:'power2.in',onComplete:function(){hide.hidden=true;gsap.set(hide,{clearProps:'all'});show.hidden=false;done();gsap.fromTo(show,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.6,ease:'power3.out'})}})}
@@ -4191,7 +4286,7 @@ CT.def('pacientes',{lista:[
  {n:'Coco',sp:'Iguana verde',foto:'assets/photos/web/iguana-m.webp',pos:PH.iguana.pos,story:'La rescataron de un techo durante las lluvias. Se recupera con sol, alimento y espacio.'}
 ].map(function(x){x.pos=x.pos||'50% 30%';return x})},renderPats);
 var PLANS=[{a:10,t:'Alimentación',d:'Ayuda con su comida.'},{a:20,t:'Atención médica',d:'Medicinas y controles.'},{a:50,t:'Rehabilitación',d:'Alimento, medicinas y cuidado diario.'}];
-var AP={i:0,plan:1,other:'',name:'',mail:'',tried:false,ok:'',busy:false};
+var AP={i:0,plan:1,other:'',name:'',tel:'',tried:false,ok:'',busy:false};
 function apAmt(){var o=parseInt(AP.other,10);return o>0?o:PLANS[AP.plan].a}
 function paPic(p,at){var u=med(p.foto);return u?'<img src="'+esc(u)+'" alt="" '+at+' style="object-position:'+p.pos+'">':''}
 var patLoop=null;
@@ -4204,18 +4299,18 @@ function renderPats(){
 renderPats();
 function renderAp(){
   var p=PATS[AP.i],a=apAmt(),el=$('#ap');$('#apDrT').textContent='Apadrina a '+p.n;
-  if(AP.ok){el.innerHTML='<div class="ap-ok"><h3 id="apOk" tabindex="-1">Gracias, '+esc(AP.name.trim().split(/\s+/)[0])+'</h3><p>Para completar tu aporte de $'+a+' para <b>'+esc(p.n)+'</b>, haz una transferencia a esta cuenta.</p><div class="bank">'+bancoHTML()+'</div><p>Envía el comprobante a ese correo y escribe el nombre de '+esc(p.n)+' en el mensaje.'+(AP.ok==='equipo'?' El equipo ya sabe que quieres apadrinar.':'')+'</p>'+(AP.ok==='equipo'?'':'<p class="ap-note">'+(AP.ok==='muestra'?'Vista previa: tu apadrinamiento ya aparece en la intranet, en «Mensajes».':AP.ok==='nadie'?'Vista previa: estos datos no le llegan a nadie. En la web de la fundación los recibe el equipo de Sacha.':'No pudimos avisar al equipo desde aquí: escribe también tu nombre en el correo del comprobante.')+'</p>')+'<button class="zbtn" type="button" data-drclose><span class="zbtn-t">Volver a la web</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div>';return}
+  if(AP.ok){el.innerHTML='<div class="ap-ok"><h3 id="apOk" tabindex="-1">Gracias, '+esc(AP.name.trim().split(/\s+/)[0])+'</h3><p>Para completar tu aporte de $'+a+' para <b>'+esc(p.n)+'</b>, haz una transferencia a esta cuenta.</p><div class="bank">'+bancoHTML()+'</div><p>Cuando la hagas, envíanos el comprobante.'+(AP.ok==='equipo'?' El equipo ya sabe que quieres apadrinar.':'')+'</p><p><a class="btn line" href="'+WA.h+'?text='+encodeURIComponent('Hola, Sacha. Soy '+AP.name.trim()+' y quiero apadrinar a '+p.n+' con $'+a+'. Les envío el comprobante.')+'" target="_blank" rel="noopener">'+ico('i-wa')+'Enviarlo por WhatsApp</a></p>'+(AP.ok==='equipo'?'':'<p class="ap-note">'+(AP.ok==='muestra'?'Vista previa: tu apadrinamiento ya aparece en la intranet, en «Mensajes».':AP.ok==='nadie'?'Vista previa: estos datos no le llegan a nadie. En la web de la fundación los recibe el equipo de Sacha.':'No pudimos avisar al equipo desde aquí: envíanos el comprobante por WhatsApp y lo sabremos.')+'</p>')+'<button class="zbtn" type="button" data-drclose><span class="zbtn-t">Volver a la web</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button></div>';return}
   el.innerHTML='<div class="ap-h">'+paPic(p,'')+'<div><small>'+esc(p.sp)+'</small><b>'+esc(p.n)+'</b><p>'+esc(p.story)+'</p></div></div>'+
    '<p class="ap-k">¿Con cuánto quieres ayudar?</p><div class="ap-plans" role="radiogroup" aria-label="Monto del apadrinamiento">'+PLANS.map(function(x,i){return '<button role="radio" aria-checked="'+(!AP.other&&i===AP.plan)+'" data-plan="'+i+'"><b>$'+x.a+'</b><span>'+esc(x.t)+'</span><em>'+esc(x.d)+'</em></button>'}).join('')+'</div>'+
    '<label class="other ap-other"><span>Otro monto</span><input id="apOther" inputmode="numeric" placeholder="$" autocomplete="off" value="'+esc(AP.other)+'"></label>'+
-   '<form id="apForm" novalidate><div class="fields">'+fld('apName','Tu nombre *','<input id="apName" autocomplete="name" value="'+esc(AP.name)+'">',AP.tried&&!AP.name.trim(),'Escribe tu nombre')+fld('apMail','Tu correo *','<input id="apMail" type="email" autocomplete="email" value="'+esc(AP.mail)+'">',AP.tried&&!validMail(AP.mail),'Escribe un correo válido, por ejemplo nombre@correo.com')+'</div><input class="t-web" id="apWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+   '<form id="apForm" novalidate><div class="fields">'+fld('apName','Tu nombre *','<input id="apName" autocomplete="name" value="'+esc(AP.name)+'">',AP.tried&&!AP.name.trim(),'Escribe tu nombre')+fld('apTel','Tu WhatsApp o teléfono *','<input id="apTel" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" value="'+esc(AP.tel)+'">',AP.tried&&!validPhone(AP.tel),'Escribe un teléfono, por ejemplo 099 123 4567')+'</div><input class="t-web" id="apWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
    '<button class="zbtn ap-go" type="submit"'+(AP.busy?' disabled':'')+'><span class="zbtn-t">'+(AP.busy?'Enviando…':'Apadrinar a '+esc(p.n)+' con $'+a)+'</span><span class="zbtn-c">'+ico('i-arrow-ur')+ico('i-arrow-ur')+'</span></button><p class="ap-note">El apadrinamiento es simbólico: '+esc(p.n)+' sigue en el centro y no se puede visitar. Tu aporte ayuda a cubrir su cuidado. Tus datos solo los ve el equipo de Sacha.</p></form>';
 }
 function openAp(i){AP.i=i;AP.ok='';AP.tried=false;renderAp();openDr('apDr')}
 document.addEventListener('input',function(e){if(e.target.id!=='apOther')return;var v=e.target.value.replace(/[^0-9]/g,'').slice(0,5);e.target.value=v;AP.other=v;$$('#ap [data-plan]').forEach(function(b){b.setAttribute('aria-checked',String(!v&&+b.getAttribute('data-plan')===AP.plan))});var t=$('#ap .ap-go .zbtn-t');if(t)t.textContent='Apadrinar a '+PATS[AP.i].n+' con $'+apAmt()});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(b){openAp(+b.getAttribute('data-ap'));return}var pl=e.target.closest('[data-plan]');if(pl){AP.name=($('#apName')||{}).value||AP.name;AP.mail=($('#apMail')||{}).value||AP.mail;AP.plan=+pl.getAttribute('data-plan');AP.other='';renderAp();var n=$('[data-plan="'+AP.plan+'"]');if(n)n.focus()}});
-document.addEventListener('submit',async function(e){if(e.target.id!=='apForm')return;e.preventDefault();if(AP.busy)return;var p=PATS[AP.i],i=AP.i,web=$('#apWeb').value;AP.name=$('#apName').value;AP.mail=$('#apMail').value;AP.other=($('#apOther')||{}).value||AP.other;AP.tried=true;if(!AP.name.trim()||!validMail(AP.mail)){renderAp();var bad=!AP.name.trim()?$('#apName'):$('#apMail');if(bad)bad.focus();return}
-  AP.busy=true;renderAp();var ok;try{ok=await manda({tipo:'apadrina',paciente:p.n,especie:p.sp,monto:apAmt(),nombre:AP.name.trim(),correo:AP.mail.trim(),web:web})}catch(x){ok='no'}   /* sin conexión con el equipo, igual puede completar su aporte */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(b){openAp(+b.getAttribute('data-ap'));return}var pl=e.target.closest('[data-plan]');if(pl){AP.name=($('#apName')||{}).value||AP.name;AP.tel=($('#apTel')||{}).value||AP.tel;AP.plan=+pl.getAttribute('data-plan');AP.other='';renderAp();var n=$('[data-plan="'+AP.plan+'"]');if(n)n.focus()}});
+document.addEventListener('submit',async function(e){if(e.target.id!=='apForm')return;e.preventDefault();if(AP.busy)return;var p=PATS[AP.i],i=AP.i,web=$('#apWeb').value;AP.name=$('#apName').value;AP.tel=$('#apTel').value;AP.other=($('#apOther')||{}).value||AP.other;AP.tried=true;if(!AP.name.trim()||!validPhone(AP.tel)){renderAp();var bad=!AP.name.trim()?$('#apName'):$('#apTel');if(bad)bad.focus();return}
+  AP.busy=true;renderAp();var ok;try{ok=await manda({tipo:'apadrina',paciente:p.n,especie:p.sp,monto:apAmt(),nombre:AP.name.trim(),tel:AP.tel.trim(),web:web})}catch(x){ok='no'}   /* sin conexión con el equipo, igual puede completar su aporte */
   AP.busy=false;if(AP.i!==i)return;AP.ok=ok;renderAp();var t=$('#apOk');if(t)t.focus({preventScroll:true});$('#apDr').scrollTop=0});
 
 /* ---------- redes ---------- */
