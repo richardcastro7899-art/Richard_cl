@@ -20,7 +20,7 @@ from PIL import Image
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 LISTA = os.path.join(RAIZ, 'src/s/redes.json')
 CANAL = 'UCP4-FGsa4UpdOuo0su6NUwA'
-W, H = 540, 960
+W, H = 720, 1280
 TODAS = '--todas' in sys.argv
 
 
@@ -68,9 +68,14 @@ def reel(r, id, vid, img, todo):
             cuadro = os.path.join(tmp, 'c.png')
             ffmpeg('-ss', str(desde + r.get('portada_en', 0)), '-i', fuente, '-frames:v', '1', '-vf', ajuste, cuadro)
             Image.open(cuadro).convert('RGB').save(img, quality=82, method=6)
-            ffmpeg('-i', fuente, '-vf', f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,setsar=1,fps=30',
-                   '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-maxrate', '1300k', '-bufsize', '2600k', '-profile:v', 'main', '-pix_fmt', 'yuv420p',
-                   '-c:a', 'aac', '-b:a', '80k', '-ac', '2', '-movflags', '+faststart', todo)
+            # la copia completa conserva la calidad con la que Instagram la entrega; solo se convierte si algún navegador no la abriría
+            info = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,pix_fmt', '-of', 'csv=p=0', fuente], capture_output=True, text=True).stdout.strip()
+            if info == 'h264,yuv420p':
+                ffmpeg('-i', fuente, '-map', '0:v:0', '-map', '0:a:0?', '-c', 'copy', '-movflags', '+faststart', todo)
+            else:
+                ffmpeg('-i', fuente, '-vf', f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,setsar=1,fps=30',
+                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-maxrate', '2400k', '-bufsize', '4800k', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                       '-c:a', 'aac', '-b:a', '112k', '-ac', '2', '-movflags', '+faststart', todo)
             return True
         if not foto:
             raise RuntimeError('Instagram no entregó nada (¿es privado, se borró o hay que esperar unos minutos?)')

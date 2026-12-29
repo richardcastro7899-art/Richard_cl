@@ -34,6 +34,8 @@ for srcpath, dest in PAGES:
     # la versión III usa la tipografía reparada y más liviana (tools/fuente_web.py)
     f = fonts.replace(b64("assets/fonts/OktahRound-var.woff2"), b64("assets/fonts/OktahRound-web.woff2")) if "zaizoo-3" in srcpath else fonts
     out = src.replace("/*FONTS*/", f).replace("/*TOKENS*/", rd("css/tokens.css")).replace("<!--SYMBOLS-->", sprite)
+    # el video de la fundación (assets/video/presentacion.mp4) reemplaza al institucional apenas exista
+    out = out.replace("<!--presentacion-->", '<source src="assets/video/presentacion.mp4" type="video/mp4">' if os.path.exists(os.path.join(R, "assets/video/presentacion.mp4")) else "")
     if len(sys.argv) > 1:
         open(os.path.join(sys.argv[1], dest.replace(".html", ".artifact.html")), "w", encoding="utf-8").write(out)
     head, body = out.split("</style>", 1)

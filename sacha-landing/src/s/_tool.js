@@ -4,7 +4,7 @@
    · 181 (Municipio de Guayaquil): casos que no son urgentes, solo en la ciudad.
    · Sacha: orienta por WhatsApp si no contestan. El mensaje de la web es lo último: lo recibe enviar.php y se lee en la intranet, en «Mensajes».
    Mover un animal silvestre sin autorización es una infracción (Código Orgánico del Ambiente, art. 317 y 318). */
-var WA={n:'096 351 8737',h:'https://wa.me/593963518737'};   /* WhatsApp de Sacha; también está escrito en body.html */
+var WA={n:'096 351 8737',h:'https://wa.me/593963518737'};   /* WhatsApp de Sacha; el enlace también está en body.html */
 SITS=[
  {id:'herido',ic:'i-med',c:'#D17A5B',title:'Está herido o en peligro',sub:'Atropellado, atrapado, sangrando o con dificultad para moverse.',urg:'Urgente',sos:true,g:function(q){return 'Hay '+q+' con heridas o en peligro.'},
   do:['Mantén la distancia y no lo persigas: el estrés puede empeorar sus lesiones.','Aleja a perros, gatos y niños, y baja el ruido.','Toma una foto desde lejos y fíjate bien dónde estás: una calle y una referencia.','Llama al 911 y espera a una distancia segura, sin perderlo de vista.'],
@@ -61,7 +61,7 @@ function safety(t){return '<div class="safety">'+ico('i-alert')+'<p>'+t+' <a hre
 function fld(id,label,inner,bad,err,wide){inner=inner.replace(/<(input|textarea) /,'<$1 aria-describedby="'+id+'E"'+(bad?' aria-invalid="true"':'')+' ');return '<div class="fld'+(bad?' bad':'')+(wide?' wide':'')+'"><label for="'+id+'">'+label+'</label>'+inner+'<span class="err" id="'+id+'E" role="alert">'+(bad?err:'')+'</span></div>'}
 function lugar(bad){var f=T.f;return fld('rWhere','¿Dónde está el animal?'+(T.msg?' *':''),'<input id="rWhere" maxlength="200" autocomplete="off" placeholder="Calle, sector o referencia" value="'+esc(f.where)+'">'+(navigator.geolocation&&!CT.IA&&window.isSecureContext?'<button type="button" class="t-gps'+(f.gps?' is-on':'')+'" data-gps aria-pressed="'+!!f.gps+'">'+ico(f.gps?'i-check':'i-pin')+'<span>'+(f.gps?'Ubicación añadida':'Usar mi ubicación')+'</span></button>':''),bad,'Indica dónde está el animal',true)}
 function num(n,t,d,main){return '<div class="t-num'+(main?' is-main':'')+'"><div><b>'+t+'</b><p>'+d+'</p></div><a href="tel:'+n+'">'+ico('i-phone')+'<span>Llamar al '+n+'</span></a></div>'}
-function waBtn(c){return '<a class="btn '+c+'" data-wa href="'+esc(waTxt())+'" target="_blank" rel="noopener">'+ico('i-wa')+'WhatsApp '+WA.n+'</a>'}
+function waBtn(c){return '<a class="btn '+c+'" data-wa href="'+esc(waTxt())+'" target="_blank" rel="noopener">'+ico('i-wa')+'Escribir por WhatsApp</a>'}
 function dato(k,v){return v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':''}
 function llamar(){
   var s=SITS[T.sit],u=sos(),tr=s.id==='trafico',cel='Gratis, a toda hora y en todo el Ecuador. ';

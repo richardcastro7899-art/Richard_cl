@@ -157,7 +157,7 @@ setInterval(function(){PLAYERS.forEach(function(p){p.tick()})},100);
    · 181 (Municipio de Guayaquil): casos que no son urgentes, solo en la ciudad.
    · Sacha: orienta por WhatsApp si no contestan. El mensaje de la web es lo último: lo recibe enviar.php y se lee en la intranet, en «Mensajes».
    Mover un animal silvestre sin autorización es una infracción (Código Orgánico del Ambiente, art. 317 y 318). */
-var WA={n:'096 351 8737',h:'https://wa.me/593963518737'};   /* WhatsApp de Sacha; también está escrito en body.html */
+var WA={n:'096 351 8737',h:'https://wa.me/593963518737'};   /* WhatsApp de Sacha; el enlace también está en body.html */
 SITS=[
  {id:'herido',ic:'i-med',c:'#D17A5B',title:'Está herido o en peligro',sub:'Atropellado, atrapado, sangrando o con dificultad para moverse.',urg:'Urgente',sos:true,g:function(q){return 'Hay '+q+' con heridas o en peligro.'},
   do:['Mantén la distancia y no lo persigas: el estrés puede empeorar sus lesiones.','Aleja a perros, gatos y niños, y baja el ruido.','Toma una foto desde lejos y fíjate bien dónde estás: una calle y una referencia.','Llama al 911 y espera a una distancia segura, sin perderlo de vista.'],
@@ -214,7 +214,7 @@ function safety(t){return '<div class="safety">'+ico('i-alert')+'<p>'+t+' <a hre
 function fld(id,label,inner,bad,err,wide){inner=inner.replace(/<(input|textarea) /,'<$1 aria-describedby="'+id+'E"'+(bad?' aria-invalid="true"':'')+' ');return '<div class="fld'+(bad?' bad':'')+(wide?' wide':'')+'"><label for="'+id+'">'+label+'</label>'+inner+'<span class="err" id="'+id+'E" role="alert">'+(bad?err:'')+'</span></div>'}
 function lugar(bad){var f=T.f;return fld('rWhere','¿Dónde está el animal?'+(T.msg?' *':''),'<input id="rWhere" maxlength="200" autocomplete="off" placeholder="Calle, sector o referencia" value="'+esc(f.where)+'">'+(navigator.geolocation&&!CT.IA&&window.isSecureContext?'<button type="button" class="t-gps'+(f.gps?' is-on':'')+'" data-gps aria-pressed="'+!!f.gps+'">'+ico(f.gps?'i-check':'i-pin')+'<span>'+(f.gps?'Ubicación añadida':'Usar mi ubicación')+'</span></button>':''),bad,'Indica dónde está el animal',true)}
 function num(n,t,d,main){return '<div class="t-num'+(main?' is-main':'')+'"><div><b>'+t+'</b><p>'+d+'</p></div><a href="tel:'+n+'">'+ico('i-phone')+'<span>Llamar al '+n+'</span></a></div>'}
-function waBtn(c){return '<a class="btn '+c+'" data-wa href="'+esc(waTxt())+'" target="_blank" rel="noopener">'+ico('i-wa')+'WhatsApp '+WA.n+'</a>'}
+function waBtn(c){return '<a class="btn '+c+'" data-wa href="'+esc(waTxt())+'" target="_blank" rel="noopener">'+ico('i-wa')+'Escribir por WhatsApp</a>'}
 function dato(k,v){return v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':''}
 function llamar(){
   var s=SITS[T.sit],u=sos(),tr=s.id==='trafico',cel='Gratis, a toda hora y en todo el Ecuador. ';
@@ -502,7 +502,7 @@ function autoVid(v,th){if(!v)return;var play=function(){var p=v.play();if(p&&p.c
    Se reproduce cuando la ventana termina de abrirse (lo controla la animación) o al aparecer, si no hay scroll. */
 var iv=$('#immVid'),fr=$('#immFrame');
 /* si está el video de presentación de la fundación, se muestra su primer cuadro en vez de la imagen fija */
-iv.addEventListener('loadedmetadata',function(){if(/presentacion\.mp4/.test(iv.currentSrc||'')){iv.removeAttribute('poster');iv.preload='auto';if(iv.currentTime<.1)try{iv.currentTime=.5}catch(e){}}});
+iv.addEventListener('loadedmetadata',function(){if(/presentacion\.mp4/.test(iv.currentSrc||'')){$('#immSnd').hidden=false;iv.removeAttribute('poster');iv.preload='auto';if(iv.currentTime<.1)try{iv.currentTime=.5}catch(e){}}});
 function ivPaint(){fr.classList.toggle('is-sound',!iv.muted);var b=$('#immSnd');b.innerHTML=ico(iv.muted?'i-mute':'i-vol')+'<span>'+(iv.muted?'Activar sonido':'Silenciar')+'</span>';b.setAttribute('aria-label',iv.muted?'Activar sonido':'Silenciar')}
 function ivPlay(){var p=iv.play();if(p&&p.catch)p.catch(function(){})}
 function ivStop(){iv.pause()}
@@ -756,7 +756,7 @@ function renderDon(){
   $$('#donFreq [data-fq]').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-fq')===D.fq))});
   $('#amts2').innerHTML=DAMT[D.fq].map(function(a){return '<button role="radio" aria-checked="'+(!D.other&&a===D.a)+'" data-amt="'+a+'">$'+a+'</button>'}).join('');
   var a=damt(),c=CAUSES[D.c],min=Math.round(a/YEAR*525600);
-  $('#donSum').innerHTML=a?'Con <b>$'+a+(D.fq==='m'?' al mes':'')+'</b> nos ayudas a <b>'+esc(c.v)+'</b>. Equivale a unos '+nf(min)+' minutos de cuidado para todo el centro.':'Cualquier monto ayuda. Elige uno y te mostramos cuánto cuidado sostiene.';
+  $('#donSum').classList.toggle('is-solo',!a);$('#donSum').innerHTML=a?'Con <b>$'+a+(D.fq==='m'?' al mes':'')+'</b> nos ayudas a <b>'+esc(c.v)+'</b>. Equivale a unos '+nf(min)+' minutos de cuidado para todo el centro.':'Cualquier monto ayuda.';
   $('#donGoT').textContent=a?'Donar $'+a+(D.fq==='m'?' al mes':'')+' por transferencia':'Ver cómo donar';
 }
 document.addEventListener('click',function(e){
@@ -940,6 +940,12 @@ document.addEventListener('click',function(e){
 ckPinta();
 if(!CK.v&&!CT.panel)onPreDone(function(){setTimeout(function(){if(!CK.v)$('#ck').hidden=false},1400)});
 
+/* créditos de las fotos de iNaturalist que usa la web: su licencia pide nombrar a cada autor */
+$('#ckFotos').innerHTML='Fotografías de iNaturalist, adaptadas: '+['ocelote','mono','mono2','tamandua','zarigueya','iguana','lechuza','serpiente','perezoso','aves','cocodrilo','sapo','caiman','manglar','manglar2','pelicano2'].map(function(k){var p=PH[k];return '<a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.by)+'</a> ('+p.lic+')'}).join(', ')+' y <a href="https://www.inaturalist.org/observations/40709335" target="_blank" rel="noopener">Frank Dietze</a> (CC BY, pie de página).';
+
+/* «Teléfono»: en el celular llama; en una computadora, que casi nunca puede llamar, copia el número */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-tel]');if(!a||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();var n=a.getAttribute('data-tel');copy(n,'Número copiado: '+n)});
+
 /* ======================  ANIMACIONES (GSAP + ScrollTrigger + SplitText + Lenis)  ======================
    Cada sección aparece mientras se hace scroll y termina de entrar en el primer tramo de la pantalla: el texto
    nunca queda a medio aparecer donde ya se está leyendo.
@@ -985,7 +991,7 @@ function initMotion(){
     de.classList.add('imm-on');
     var small=wide?'inset(23% 30% 15% 30% round 24px)':'inset(38% 8% 30% 8% round 18px)';
     var playing=false,wi=null;
-    var it=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#video',start:'top top',end:'+=95%',pin:'#immPin',scrub:.6,anticipatePin:1,
+    var it=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#video',start:'top top',end:'+=95%',scrub:.6,
       onUpdate:function(s){if(wi&&s.progress>.01&&wi.progress()<1)wi.progress(1);if(s.progress>.97&&!playing){playing=true;ivPlay()}else if(s.progress<.9&&playing){playing=false;ivStop()}}}});
     it.fromTo('#immFrame',{clipPath:small},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:2,ease:'power1.in'},0)
       .fromTo('#immVid',{scale:1.2},{scale:1,duration:2},0)
@@ -1024,9 +1030,9 @@ function initMotion(){
   /* ---- cómo trabajamos: la sección entra como telón y las etapas se apilan ---- */
   var pcs=$$('.pcard');
   if(M.scrolls&&wide){
-    de.classList.add('proc-on');
+    de.classList.add('proc-on');$('#proceso').style.setProperty('--tramo',pcs.length*42+'vh');
     gsap.set(pcs.slice(1),{yPercent:101});
-    var pt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#proceso',start:'top top',end:'+='+(pcs.length*42)+'%',pin:'#procPin',scrub:.6,anticipatePin:1,
+    var pt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#proceso',start:'top top',end:'+='+(pcs.length*42)+'%',scrub:.6,
       onUpdate:function(s){setProc(Math.min(pcs.length-1,Math.floor(s.progress*pcs.length*0.999)));procFill(s.progress)}}});
     window.__procST=pt.scrollTrigger;
     pcs.forEach(function(c,i){if(!i)return;pt.to(c,{yPercent:0,duration:1,ease:'power2.inOut'},i-1).to(pcs[i-1],{scale:.9,autoAlpha:.4,duration:1},i-1).fromTo($('img',c),{scale:1.25},{scale:1,duration:1},i-1)});

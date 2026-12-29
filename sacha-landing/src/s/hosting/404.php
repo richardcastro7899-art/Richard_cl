@@ -18,6 +18,6 @@ nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}a{display:inline-flex;a
 <img src="assets/logo/sacha-logo-arena.svg" alt="Proyecto Sacha" width="150" height="56">
 <h1>No encontramos esta página</h1>
 <p>Puede que el enlace haya cambiado. Si encontraste un animal silvestre herido o en peligro, llama al 911.</p>
-<nav><a href="./">Ir a la web</a><a href="tel:+593990236203">Llamar al 099 023 6203</a></nav>
+<nav><a href="./">Ir a la web</a><a href="./#ayuda">Encontré un animal</a></nav>
 </body>
 </html>

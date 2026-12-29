@@ -23,3 +23,9 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-ck-ver]')){CK.vis=true;if(RV>=0)rvPlay(R.list[RV]);else ytPlay(YP.v)}});
 ckPinta();
 if(!CK.v&&!CT.panel)onPreDone(function(){setTimeout(function(){if(!CK.v)$('#ck').hidden=false},1400)});
+
+/* créditos de las fotos de iNaturalist que usa la web: su licencia pide nombrar a cada autor */
+$('#ckFotos').innerHTML='Fotografías de iNaturalist, adaptadas: '+['ocelote','mono','mono2','tamandua','zarigueya','iguana','lechuza','serpiente','perezoso','aves','cocodrilo','sapo','caiman','manglar','manglar2','pelicano2'].map(function(k){var p=PH[k];return '<a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.by)+'</a> ('+p.lic+')'}).join(', ')+' y <a href="https://www.inaturalist.org/observations/40709335" target="_blank" rel="noopener">Frank Dietze</a> (CC BY, pie de página).';
+
+/* «Teléfono»: en el celular llama; en una computadora, que casi nunca puede llamar, copia el número */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-tel]');if(!a||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;e.preventDefault();var n=a.getAttribute('data-tel');copy(n,'Número copiado: '+n)});

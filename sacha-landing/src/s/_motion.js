@@ -44,7 +44,7 @@ function initMotion(){
     de.classList.add('imm-on');
     var small=wide?'inset(23% 30% 15% 30% round 24px)':'inset(38% 8% 30% 8% round 18px)';
     var playing=false,wi=null;
-    var it=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#video',start:'top top',end:'+=95%',pin:'#immPin',scrub:.6,anticipatePin:1,
+    var it=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#video',start:'top top',end:'+=95%',scrub:.6,
       onUpdate:function(s){if(wi&&s.progress>.01&&wi.progress()<1)wi.progress(1);if(s.progress>.97&&!playing){playing=true;ivPlay()}else if(s.progress<.9&&playing){playing=false;ivStop()}}}});
     it.fromTo('#immFrame',{clipPath:small},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:2,ease:'power1.in'},0)
       .fromTo('#immVid',{scale:1.2},{scale:1,duration:2},0)
@@ -83,9 +83,9 @@ function initMotion(){
   /* ---- cómo trabajamos: la sección entra como telón y las etapas se apilan ---- */
   var pcs=$$('.pcard');
   if(M.scrolls&&wide){
-    de.classList.add('proc-on');
+    de.classList.add('proc-on');$('#proceso').style.setProperty('--tramo',pcs.length*42+'vh');
     gsap.set(pcs.slice(1),{yPercent:101});
-    var pt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#proceso',start:'top top',end:'+='+(pcs.length*42)+'%',pin:'#procPin',scrub:.6,anticipatePin:1,
+    var pt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#proceso',start:'top top',end:'+='+(pcs.length*42)+'%',scrub:.6,
       onUpdate:function(s){setProc(Math.min(pcs.length-1,Math.floor(s.progress*pcs.length*0.999)));procFill(s.progress)}}});
     window.__procST=pt.scrollTrigger;
     pcs.forEach(function(c,i){if(!i)return;pt.to(c,{yPercent:0,duration:1,ease:'power2.inOut'},i-1).to(pcs[i-1],{scale:.9,autoAlpha:.4,duration:1},i-1).fromTo($('img',c),{scale:1.25},{scale:1,duration:1},i-1)});

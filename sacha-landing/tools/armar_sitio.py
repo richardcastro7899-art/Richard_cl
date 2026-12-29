@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Prepara la carpeta que se sube al hosting: la web, sus fotos y videos, y la intranet del equipo de Sacha.
-Uso: python3 tools/armar_sitio.py <carpeta de destino> [--url https://dominio] [--zip]
+Uso: python3 tools/armar_sitio.py <carpeta de destino> [--url https://dominio] [--zip] [--entrada palabra] [--nube]
+  --entrada: la intranet se abre en /palabra.php y ninguna otra dirección lleva a ella (no anotes la palabra en el repositorio).
+  --nube: solo la web pública, para Cloudflare; el servidor y la intranet los pone nube/publicar.py.
 La versión de Claude es un solo archivo; aquí se separan estilos, código y fuentes para que carguen más rápido y el
 navegador los guarde. También añade lo que necesita una web publicada: título, imagen para compartir, ícono, datos
 para buscadores, página de «no encontrada» y reglas de velocidad y seguridad (.htaccess).
@@ -9,6 +11,9 @@ import hashlib, json, os, re, shutil, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 D = os.path.abspath(sys.argv[1])
 URL = (sys.argv[sys.argv.index('--url') + 1] if '--url' in sys.argv else 'https://proyectosacha.org').rstrip('/')
+NUBE = '--nube' in sys.argv
+ENTRADA = sys.argv[sys.argv.index('--entrada') + 1].lower() if '--entrada' in sys.argv else ''
+assert not ENTRADA or re.fullmatch(r'[a-z0-9][a-z0-9-]{5,39}', ENTRADA), 'la entrada: de 6 a 40 letras, números o guiones, sin espacios ni tildes'
 TIT = 'Fundación Proyecto Sacha | Cuidamos la fauna silvestre'
 def pon(n, t):
     os.makedirs(os.path.dirname(os.path.join(D, n)) or D, exist_ok=True); open(os.path.join(D, n), 'w', encoding='utf-8').write(t)
@@ -17,8 +22,8 @@ FUENTES = ['assets/fonts/OktahRound-web.woff2', 'assets/fonts/MyriadPro-Regular.
 usa = set(re.findall(r'assets/[\w./-]+\.\w{2,5}', h)) | {'assets/logo/sacha-logo-oro.svg', 'assets/logo/sacha-logo-arena.svg', 'assets/photos/ocelote-hero-2k.webp', 'assets/photos/ocelote-hero-m.webp', *FUENTES}
 for c in ('assets/photos/web', 'assets/redes', 'assets/og'):
     usa |= {os.path.relpath(os.path.join(d, f), R) for d, _, fs in os.walk(os.path.join(R, c)) for f in fs}
-usa |= {'intranet.php', 'enviar.php', 'panel/base.php', 'intranet/index.php', 'panel/index.php', 'panel/editor.js', 'panel/editor.css', 'panel/acceso.js', 'panel/acceso.css'}
-raiz = {'src/s/hosting/404.php': '404.php', 'src/s/hosting/htaccess.txt': '.htaccess', 'assets/og/favicon.svg': 'favicon.svg', 'assets/og/favicon.ico': 'favicon.ico', 'assets/og/apple-touch-icon.png': 'apple-touch-icon.png'}
+if not NUBE: usa |= {'enviar.php', 'panel/base.php', 'panel/editor.js', 'panel/editor.css', 'panel/acceso.js', 'panel/acceso.css'} | (set() if ENTRADA else {'intranet.php', 'intranet/index.php', 'panel/index.php'})
+raiz = {**({} if NUBE else {'src/s/hosting/404.php': '404.php', 'src/s/hosting/htaccess.txt': '.htaccess'}), **({'intranet.php': ENTRADA + '.php'} if ENTRADA else {}), 'assets/og/favicon.svg': 'favicon.svg', 'assets/og/favicon.ico': 'favicon.ico', 'assets/og/apple-touch-icon.png': 'apple-touch-icon.png'}
 usa -= {k for k in raiz}
 usa |= {x for x in ('assets/mascot/sacha-%s.webp' % m for m in re.findall(r"img:'([a-z-]+)'", h)) if os.path.isfile(os.path.join(R, x))}   # los ánimos de Sacha se piden por nombre desde el código
 falta = sorted(x for x in usa if not os.path.isfile(os.path.join(R, x)))
@@ -36,6 +41,9 @@ fuentes = iter(FUENTES); css = re.sub(r'url\(data:font/woff2;base64,[^)]+\)', la
 js = re.findall(r'<script>\n?(.*?)</script>', s, re.S)
 s = re.sub(r'<style>.*?</style>', '<!--CSS-->', s, count=1, flags=re.S); s = re.sub(r'<script>.*?</script>\n?', '', s, flags=re.S)
 js = '\n;\n'.join(x.strip() for x in js) + '\n'
+if NUBE:
+    assert js.count("'enviar.php'") == 1; js = js.replace("'enviar.php'", "'enviar'")
+    p = open(os.path.join(R, 'src/s/hosting/404.php'), encoding='utf-8').read(); pon('404.html', re.sub(r'<base href="[^\n]+">', '<base href="/">', p[p.index('<!doctype'):]))
 assert n == 1 and 'base64,d09G' not in css.split('Libre Caslon')[0] and '<script' not in s and not re.search(r'editor\.js|intranet\.php', s + js), 'la web pública no puede nombrar la intranet'
 ver = lambda t: hashlib.sha256(t.encode()).hexdigest()[:10]
 pon('web.css', css); pon('web.js', js)
